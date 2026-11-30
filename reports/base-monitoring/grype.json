@@ -2,180 +2,6 @@
   "matches": [
     {
       "vulnerability": {
-        "id": "CVE-2026-107494",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
-        "namespace": "nvd:cpe",
-        "severity": "High",
-        "urls": [
-          "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
-          "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
-          "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
-          "https://openssl-library.org/news/secadv/20261124.txt"
-        ],
-        "description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
-        "cvss": [
-          {
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "metrics": {
-              "baseScore": 7.5,
-              "exploitabilityScore": 3.9,
-              "impactScore": 3.6
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-107494",
-            "epss": 0.00778,
-            "percentile": 0.52354,
-            "date": "2026-11-27"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-107494",
-            "cwe": "CWE-770",
-            "source": "openssl-security@openssl.org",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": "unknown"
-        },
-        "advisories": [],
-        "risk": 0.5835
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:openssl:openssl:4.0.3:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "openssl-4.0",
-              "version": "4.0.3-r8"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-107494",
-            "versionConstraint": ">= 3.5.0, < 3.5.10,>= 4.0.0, < 4.0.4,>= 4.1.0, < 4.1.1 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "328c5e883714853d",
-        "name": "openssl-4.0",
-        "version": "4.0.3-r8",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "Apache-2.0"
-        ],
-        "cpes": [
-          "cpe:2.3:a:openssl-4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl-4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl_4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl_4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl-4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl_4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl:openssl:4.0.3-r8:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/openssl-4.0@4.0.3-r8?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "openssl-4.0"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/ssl"
-            },
-            {
-              "path": "/etc/ssl/certs"
-            },
-            {
-              "path": "/etc/ssl/misc"
-            },
-            {
-              "path": "/etc/ssl/misc/CA.pl"
-            },
-            {
-              "path": "/etc/ssl/misc/tsget"
-            },
-            {
-              "path": "/etc/ssl/misc/tsget.pl"
-            },
-            {
-              "path": "/etc/ssl/private"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/openssl"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/ossl-modules"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/openssl-4.0-4.0.3-r8.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
         "id": "CVE-2026-124709",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
         "namespace": "nvd:cpe",
@@ -205,8 +31,8 @@
           {
             "cve": "CVE-2026-124709",
             "epss": 0.00778,
-            "percentile": 0.52353,
-            "date": "2026-11-27"
+            "percentile": 0.52362,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -256,7 +82,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -350,21 +176,23 @@
     },
     {
       "vulnerability": {
-        "id": "GO-2026-6860",
-        "dataSource": "https://go.dev/cl/849365",
-        "namespace": "govulndb:language:go",
+        "id": "CVE-2026-107494",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
+        "namespace": "nvd:cpe",
         "severity": "High",
         "urls": [
-          "https://go.dev/issue/82224",
-          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+          "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
+          "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
+          "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+          "https://openssl-library.org/news/secadv/20261124.txt"
         ],
-        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+        "description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
         "cvss": [
           {
             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
             "type": "Secondary",
             "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "metrics": {
               "baseScore": 7.5,
               "exploitabilityScore": 3.9,
@@ -375,437 +203,148 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-78661",
-            "epss": 0.00508,
-            "percentile": 0.36679,
-            "date": "2026-11-27"
+            "cve": "CVE-2026-107494",
+            "epss": 0.00778,
+            "percentile": 0.52361,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-78661",
-            "cwe": "CWE-407",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "cve": "CVE-2026-107494",
+            "cwe": "CWE-770",
+            "source": "openssl-security@openssl.org",
             "type": "Secondary"
           }
         ],
         "fix": {
-          "versions": [
-            "0.62.0"
-          ],
-          "state": "fixed",
-          "available": [
-            {
-              "version": "0.62.0",
-              "date": "2026-10-27",
-              "kind": "advisory"
-            }
-          ]
+          "versions": [],
+          "state": "unknown"
         },
         "advisories": [],
-        "risk": 0.381
+        "risk": 0.5835
       },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-78661",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
-          "namespace": "nvd:cpe",
-          "severity": "High",
-          "urls": [
-            "https://go.dev/cl/849365",
-            "https://go.dev/issue/82224",
-            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
-            "https://pkg.go.dev/vuln/GO-2026-6860"
-          ],
-          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-          "cvss": [
-            {
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-              "metrics": {
-                "baseScore": 7.5,
-                "exploitabilityScore": 3.9,
-                "impactScore": 3.6
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-78661",
-              "epss": 0.00508,
-              "percentile": 0.36679,
-              "date": "2026-11-27"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-78661",
-              "cwe": "CWE-407",
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
+      "relatedVulnerabilities": [],
       "matchDetails": [
         {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
           "searchedBy": {
-            "language": "go",
-            "namespace": "govulndb:language:go",
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:openssl:openssl:4.0.3:*:*:*:*:*:*:*"
+            ],
             "package": {
-              "name": "golang.org/x/net",
-              "version": "v0.61.0"
+              "name": "openssl-4.0",
+              "version": "4.0.3-r8"
             }
           },
           "found": {
-            "vulnerabilityID": "GO-2026-6860",
-            "versionConstraint": "<0.62.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "0.62.0"
+            "vulnerabilityID": "CVE-2026-107494",
+            "versionConstraint": ">= 3.5.0, < 3.5.10,>= 4.0.0, < 4.0.4,>= 4.1.0, < 4.1.1 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
+            ]
           }
         }
       ],
       "artifact": {
-        "id": "fb64896702246c55",
-        "name": "golang.org/x/net",
-        "version": "v0.61.0",
-        "type": "go-module",
+        "id": "328c5e883714853d",
+        "name": "openssl-4.0",
+        "version": "4.0.3-r8",
+        "type": "apk",
         "locations": [
           {
-            "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
-            "accessPath": "/opt/monitoring/cortex/cortex",
+            "path": "/usr/lib/apk/db/installed",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
             }
           }
         ],
-        "language": "go",
-        "licenses": [],
+        "language": "",
+        "licenses": [
+          "Apache-2.0"
+        ],
         "cpes": [
-          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
+          "cpe:2.3:a:openssl-4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl-4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl_4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl_4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl-4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl_4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl:openssl:4.0.3-r8:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "mainModule": "github.com/cortexproject/cortex"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GO-2026-6860",
-        "dataSource": "https://go.dev/cl/849365",
-        "namespace": "govulndb:language:go",
-        "severity": "High",
-        "urls": [
-          "https://go.dev/issue/82224",
-          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
-        ],
-        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-        "cvss": [
+        "purl": "pkg:apk/wolfi/openssl-4.0@4.0.3-r8?arch=x86_64&distro=wolfi-20230201",
+        "upstreams": [
           {
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-            "metrics": {
-              "baseScore": 7.5,
-              "exploitabilityScore": 3.9,
-              "impactScore": 3.6
+            "name": "openssl-4.0"
+          }
+        ],
+        "metadataType": "ApkMetadata",
+        "metadata": {
+          "files": [
+            {
+              "path": "/etc"
             },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-78661",
-            "epss": 0.00508,
-            "percentile": 0.36679,
-            "date": "2026-11-27"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-78661",
-            "cwe": "CWE-407",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "0.62.0"
-          ],
-          "state": "fixed",
-          "available": [
             {
-              "version": "0.62.0",
-              "date": "2026-10-27",
-              "kind": "advisory"
-            }
-          ]
-        },
-        "advisories": [],
-        "risk": 0.381
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-78661",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
-          "namespace": "nvd:cpe",
-          "severity": "High",
-          "urls": [
-            "https://go.dev/cl/849365",
-            "https://go.dev/issue/82224",
-            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
-            "https://pkg.go.dev/vuln/GO-2026-6860"
-          ],
-          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-          "cvss": [
-            {
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-              "metrics": {
-                "baseScore": 7.5,
-                "exploitabilityScore": 3.9,
-                "impactScore": 3.6
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-78661",
-              "epss": 0.00508,
-              "percentile": 0.36679,
-              "date": "2026-11-27"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-78661",
-              "cwe": "CWE-407",
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "govulndb:language:go",
-            "package": {
-              "name": "golang.org/x/net",
-              "version": "v0.61.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GO-2026-6860",
-            "versionConstraint": "<0.62.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "0.62.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "d3d8a33d2e9ce5e3",
-        "name": "golang.org/x/net",
-        "version": "v0.61.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
-            "accessPath": "/opt/monitoring/prometheus/promtool",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
-        ],
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
-          "mainModule": "github.com/prometheus/prometheus"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GO-2026-6860",
-        "dataSource": "https://go.dev/cl/849365",
-        "namespace": "govulndb:language:go",
-        "severity": "High",
-        "urls": [
-          "https://go.dev/issue/82224",
-          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
-        ],
-        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-        "cvss": [
-          {
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-            "metrics": {
-              "baseScore": 7.5,
-              "exploitabilityScore": 3.9,
-              "impactScore": 3.6
+              "path": "/etc/ssl"
             },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-78661",
-            "epss": 0.00508,
-            "percentile": 0.36679,
-            "date": "2026-11-27"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-78661",
-            "cwe": "CWE-407",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "0.62.0"
-          ],
-          "state": "fixed",
-          "available": [
             {
-              "version": "0.62.0",
-              "date": "2026-10-27",
-              "kind": "advisory"
+              "path": "/etc/ssl/certs"
+            },
+            {
+              "path": "/etc/ssl/misc"
+            },
+            {
+              "path": "/etc/ssl/misc/CA.pl"
+            },
+            {
+              "path": "/etc/ssl/misc/tsget"
+            },
+            {
+              "path": "/etc/ssl/misc/tsget.pl"
+            },
+            {
+              "path": "/etc/ssl/private"
+            },
+            {
+              "path": "/usr"
+            },
+            {
+              "path": "/usr/bin"
+            },
+            {
+              "path": "/usr/bin/openssl"
+            },
+            {
+              "path": "/usr/lib"
+            },
+            {
+              "path": "/usr/lib/ossl-modules"
+            },
+            {
+              "path": "/usr/share"
+            },
+            {
+              "path": "/var"
+            },
+            {
+              "path": "/var/lib"
+            },
+            {
+              "path": "/var/lib/db"
+            },
+            {
+              "path": "/var/lib/db/sbom"
+            },
+            {
+              "path": "/var/lib/db/sbom/openssl-4.0-4.0.3-r8.spdx.json"
             }
           ]
-        },
-        "advisories": [],
-        "risk": 0.381
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-78661",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
-          "namespace": "nvd:cpe",
-          "severity": "High",
-          "urls": [
-            "https://go.dev/cl/849365",
-            "https://go.dev/issue/82224",
-            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
-            "https://pkg.go.dev/vuln/GO-2026-6860"
-          ],
-          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-          "cvss": [
-            {
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-              "metrics": {
-                "baseScore": 7.5,
-                "exploitabilityScore": 3.9,
-                "impactScore": 3.6
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-78661",
-              "epss": 0.00508,
-              "percentile": 0.36679,
-              "date": "2026-11-27"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-78661",
-              "cwe": "CWE-407",
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "govulndb:language:go",
-            "package": {
-              "name": "golang.org/x/net",
-              "version": "v0.61.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GO-2026-6860",
-            "versionConstraint": "<0.62.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "0.62.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "3e52565133b67567",
-        "name": "golang.org/x/net",
-        "version": "v0.61.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
-            "accessPath": "/opt/monitoring/prometheus/prometheus",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
-        ],
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
-          "mainModule": "github.com/prometheus/prometheus"
         }
       }
     },
@@ -840,8 +379,8 @@
           {
             "cve": "CVE-2026-121482",
             "epss": 0.00493,
-            "percentile": 0.35189,
-            "date": "2026-11-27"
+            "percentile": 0.35191,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -897,7 +436,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1020,8 +559,8 @@
           {
             "cve": "CVE-2026-84786",
             "epss": 0.00493,
-            "percentile": 0.35189,
-            "date": "2026-11-27"
+            "percentile": 0.35191,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1077,7 +616,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1171,6 +710,467 @@
     },
     {
       "vulnerability": {
+        "id": "GO-2026-6860",
+        "dataSource": "https://go.dev/cl/849365",
+        "namespace": "govulndb:language:go",
+        "severity": "High",
+        "urls": [
+          "https://go.dev/issue/82224",
+          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        ],
+        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+        "cvss": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-78661",
+            "epss": 0.00481,
+            "percentile": 0.33963,
+            "date": "2026-11-28"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-78661",
+            "cwe": "CWE-407",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "0.62.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "0.62.0",
+              "date": "2026-10-27",
+              "kind": "advisory"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.36075
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-78661",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://go.dev/cl/849365",
+            "https://go.dev/issue/82224",
+            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
+            "https://pkg.go.dev/vuln/GO-2026-6860"
+          ],
+          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-78661",
+              "epss": 0.00481,
+              "percentile": 0.33963,
+              "date": "2026-11-28"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-78661",
+              "cwe": "CWE-407",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
+          "searchedBy": {
+            "language": "go",
+            "namespace": "govulndb:language:go",
+            "package": {
+              "name": "golang.org/x/net",
+              "version": "v0.61.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GO-2026-6860",
+            "versionConstraint": "<0.62.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "0.62.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "fb64896702246c55",
+        "name": "golang.org/x/net",
+        "version": "v0.61.0",
+        "type": "go-module",
+        "locations": [
+          {
+            "path": "/opt/monitoring/cortex/cortex",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "accessPath": "/opt/monitoring/cortex/cortex",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "go",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
+        ],
+        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
+        "metadata": {
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "mainModule": "github.com/cortexproject/cortex"
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GO-2026-6860",
+        "dataSource": "https://go.dev/cl/849365",
+        "namespace": "govulndb:language:go",
+        "severity": "High",
+        "urls": [
+          "https://go.dev/issue/82224",
+          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        ],
+        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+        "cvss": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-78661",
+            "epss": 0.00481,
+            "percentile": 0.33963,
+            "date": "2026-11-28"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-78661",
+            "cwe": "CWE-407",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "0.62.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "0.62.0",
+              "date": "2026-10-27",
+              "kind": "advisory"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.36075
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-78661",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://go.dev/cl/849365",
+            "https://go.dev/issue/82224",
+            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
+            "https://pkg.go.dev/vuln/GO-2026-6860"
+          ],
+          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-78661",
+              "epss": 0.00481,
+              "percentile": 0.33963,
+              "date": "2026-11-28"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-78661",
+              "cwe": "CWE-407",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
+          "searchedBy": {
+            "language": "go",
+            "namespace": "govulndb:language:go",
+            "package": {
+              "name": "golang.org/x/net",
+              "version": "v0.61.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GO-2026-6860",
+            "versionConstraint": "<0.62.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "0.62.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "d3d8a33d2e9ce5e3",
+        "name": "golang.org/x/net",
+        "version": "v0.61.0",
+        "type": "go-module",
+        "locations": [
+          {
+            "path": "/opt/monitoring/prometheus/promtool",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "accessPath": "/opt/monitoring/prometheus/promtool",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "go",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
+        ],
+        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
+        "metadata": {
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
+          "mainModule": "github.com/prometheus/prometheus"
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GO-2026-6860",
+        "dataSource": "https://go.dev/cl/849365",
+        "namespace": "govulndb:language:go",
+        "severity": "High",
+        "urls": [
+          "https://go.dev/issue/82224",
+          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        ],
+        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+        "cvss": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-78661",
+            "epss": 0.00481,
+            "percentile": 0.33963,
+            "date": "2026-11-28"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-78661",
+            "cwe": "CWE-407",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "0.62.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "0.62.0",
+              "date": "2026-10-27",
+              "kind": "advisory"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.36075
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-78661",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://go.dev/cl/849365",
+            "https://go.dev/issue/82224",
+            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
+            "https://pkg.go.dev/vuln/GO-2026-6860"
+          ],
+          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-78661",
+              "epss": 0.00481,
+              "percentile": 0.33963,
+              "date": "2026-11-28"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-78661",
+              "cwe": "CWE-407",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
+          "searchedBy": {
+            "language": "go",
+            "namespace": "govulndb:language:go",
+            "package": {
+              "name": "golang.org/x/net",
+              "version": "v0.61.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GO-2026-6860",
+            "versionConstraint": "<0.62.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "0.62.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "3e52565133b67567",
+        "name": "golang.org/x/net",
+        "version": "v0.61.0",
+        "type": "go-module",
+        "locations": [
+          {
+            "path": "/opt/monitoring/prometheus/prometheus",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "accessPath": "/opt/monitoring/prometheus/prometheus",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "go",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
+        ],
+        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
+        "metadata": {
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
+          "mainModule": "github.com/prometheus/prometheus"
+        }
+      }
+    },
+    {
+      "vulnerability": {
         "id": "CVE-2025-15367",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2025-15367",
         "namespace": "nvd:cpe",
@@ -1198,8 +1198,8 @@
           {
             "cve": "CVE-2025-15367",
             "epss": 0.00641,
-            "percentile": 0.45315,
-            "date": "2026-11-27"
+            "percentile": 0.45323,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1270,7 +1270,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1384,8 +1384,8 @@
           {
             "cve": "CVE-2026-95692",
             "epss": 0.00449,
-            "percentile": 0.30928,
-            "date": "2026-11-27"
+            "percentile": 0.30926,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1435,7 +1435,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1558,8 +1558,8 @@
           {
             "cve": "CVE-2026-121481",
             "epss": 0.00588,
-            "percentile": 0.4211,
-            "date": "2026-11-27"
+            "percentile": 0.42118,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1609,7 +1609,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1731,8 +1731,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00617,
-            "percentile": 0.43891,
-            "date": "2026-11-27"
+            "percentile": 0.43896,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1796,8 +1796,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43891,
-              "date": "2026-11-27"
+              "percentile": 0.43896,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -1844,8 +1844,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43891,
-              "date": "2026-11-27"
+              "percentile": 0.43896,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -1893,7 +1893,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -1943,8 +1943,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00617,
-            "percentile": 0.43891,
-            "date": "2026-11-27"
+            "percentile": 0.43896,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2008,8 +2008,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43891,
-              "date": "2026-11-27"
+              "percentile": 0.43896,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2056,8 +2056,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43891,
-              "date": "2026-11-27"
+              "percentile": 0.43896,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2105,7 +2105,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -2156,8 +2156,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00617,
-            "percentile": 0.43891,
-            "date": "2026-11-27"
+            "percentile": 0.43896,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2221,8 +2221,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43891,
-              "date": "2026-11-27"
+              "percentile": 0.43896,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2269,8 +2269,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43891,
-              "date": "2026-11-27"
+              "percentile": 0.43896,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2318,7 +2318,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -2370,8 +2370,8 @@
           {
             "cve": "CVE-2026-107496",
             "epss": 0.00399,
-            "percentile": 0.25736,
-            "date": "2026-11-27"
+            "percentile": 0.25744,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2421,7 +2421,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2544,8 +2544,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37853,
-            "date": "2026-11-27"
+            "percentile": 0.37857,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2610,8 +2610,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37853,
-              "date": "2026-11-27"
+              "percentile": 0.37857,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2659,7 +2659,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -2713,8 +2713,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37853,
-            "date": "2026-11-27"
+            "percentile": 0.37857,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2779,8 +2779,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37853,
-              "date": "2026-11-27"
+              "percentile": 0.37857,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2828,7 +2828,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -2881,8 +2881,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37853,
-            "date": "2026-11-27"
+            "percentile": 0.37857,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2947,8 +2947,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37853,
-              "date": "2026-11-27"
+              "percentile": 0.37857,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -2996,7 +2996,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -3050,8 +3050,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37853,
-            "date": "2026-11-27"
+            "percentile": 0.37857,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3116,8 +3116,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37853,
-              "date": "2026-11-27"
+              "percentile": 0.37857,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -3165,7 +3165,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -3218,8 +3218,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37853,
-            "date": "2026-11-27"
+            "percentile": 0.37857,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3284,8 +3284,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37853,
-              "date": "2026-11-27"
+              "percentile": 0.37857,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -3333,7 +3333,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -3385,8 +3385,8 @@
           {
             "cve": "CVE-2026-121758",
             "epss": 0.00412,
-            "percentile": 0.27099,
-            "date": "2026-11-27"
+            "percentile": 0.271,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3436,7 +3436,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3608,8 +3608,8 @@
           {
             "cve": "CVE-2026-124024",
             "epss": 0.00412,
-            "percentile": 0.27093,
-            "date": "2026-11-27"
+            "percentile": 0.271,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3659,7 +3659,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3833,8 +3833,8 @@
           {
             "cve": "CVE-2026-95691",
             "epss": 0.00285,
-            "percentile": 0.1374,
-            "date": "2026-11-27"
+            "percentile": 0.13745,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3884,7 +3884,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4008,7 +4008,7 @@
             "cve": "CVE-2026-88823",
             "epss": 0.00267,
             "percentile": 0.11762,
-            "date": "2026-11-27"
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -4058,7 +4058,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4179,8 +4179,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00338,
-            "percentile": 0.19708,
-            "date": "2026-11-27"
+            "percentile": 0.19722,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -4238,8 +4238,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00338,
-              "percentile": 0.19708,
-              "date": "2026-11-27"
+              "percentile": 0.19722,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -4281,7 +4281,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -4333,8 +4333,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00338,
-            "percentile": 0.19708,
-            "date": "2026-11-27"
+            "percentile": 0.19722,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -4392,8 +4392,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00338,
-              "percentile": 0.19708,
-              "date": "2026-11-27"
+              "percentile": 0.19722,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -4435,7 +4435,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -4487,8 +4487,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00338,
-            "percentile": 0.19708,
-            "date": "2026-11-27"
+            "percentile": 0.19722,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -4546,8 +4546,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00338,
-              "percentile": 0.19708,
-              "date": "2026-11-27"
+              "percentile": 0.19722,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -4589,7 +4589,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -4640,8 +4640,8 @@
           {
             "cve": "CVE-2026-95690",
             "epss": 0.00322,
-            "percentile": 0.17754,
-            "date": "2026-11-27"
+            "percentile": 0.17767,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -4697,7 +4697,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4821,8 +4821,8 @@
           {
             "cve": "CVE-2026-124249",
             "epss": 0.00289,
-            "percentile": 0.14011,
-            "date": "2026-11-27"
+            "percentile": 0.14016,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -4893,7 +4893,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5006,8 +5006,8 @@
           {
             "cve": "CVE-2026-116566",
             "epss": 0.00302,
-            "percentile": 0.15396,
-            "date": "2026-11-27"
+            "percentile": 0.15405,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -5078,7 +5078,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5192,8 +5192,8 @@
           {
             "cve": "CVE-2026-88822",
             "epss": 0.0026,
-            "percentile": 0.10894,
-            "date": "2026-11-27"
+            "percentile": 0.10892,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -5243,7 +5243,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5367,7 +5367,7 @@
             "cve": "CVE-2026-126765",
             "epss": 0.00443,
             "percentile": 0.3041,
-            "date": "2026-11-27"
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -5417,7 +5417,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5589,7 +5589,7 @@
             "cve": "CVE-2026-16052",
             "epss": 0.00529,
             "percentile": 0.38227,
-            "date": "2026-11-27"
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -5660,7 +5660,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5774,8 +5774,8 @@
           {
             "cve": "CVE-2026-35190",
             "epss": 0.00265,
-            "percentile": 0.11457,
-            "date": "2026-11-27"
+            "percentile": 0.11456,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -5825,7 +5825,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5947,7 +5947,7 @@
             "cve": "CVE-2026-103995",
             "epss": 0.00499,
             "percentile": 0.35744,
-            "date": "2026-11-27"
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -6018,7 +6018,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6129,8 +6129,8 @@
           {
             "cve": "CVE-2026-115559",
             "epss": 0.00202,
-            "percentile": 0.05752,
-            "date": "2026-11-27"
+            "percentile": 0.0575,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -6201,7 +6201,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6315,8 +6315,8 @@
           {
             "cve": "CVE-2026-107493",
             "epss": 0.00148,
-            "percentile": 0.02021,
-            "date": "2026-11-27"
+            "percentile": 0.02035,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -6366,7 +6366,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6487,8 +6487,8 @@
           {
             "cve": "CVE-2026-115791",
             "epss": 0.00161,
-            "percentile": 0.02824,
-            "date": "2026-11-27"
+            "percentile": 0.02832,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -6559,7 +6559,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6674,8 +6674,8 @@
           {
             "cve": "CVE-2026-114437",
             "epss": 0.00135,
-            "percentile": 0.01452,
-            "date": "2026-11-27"
+            "percentile": 0.01459,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -6741,8 +6741,8 @@
             {
               "cve": "CVE-2026-114437",
               "epss": 0.00135,
-              "percentile": 0.01452,
-              "date": "2026-11-27"
+              "percentile": 0.01459,
+              "date": "2026-11-28"
             }
           ],
           "cwes": [
@@ -6784,7 +6784,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -6837,9 +6837,9 @@
         "epss": [
           {
             "cve": "CVE-2026-19552",
-            "epss": 0.00319,
-            "percentile": 0.17348,
-            "date": "2026-11-27"
+            "epss": 0.0029,
+            "percentile": 0.14153,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -6855,7 +6855,7 @@
           "state": "unknown"
         },
         "advisories": [],
-        "risk": 0.015950000000000002
+        "risk": 0.0145
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -6910,7 +6910,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -7050,7 +7050,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -7130,7 +7130,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -7210,7 +7210,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
+            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -7236,29 +7236,29 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:867c87f8f0beb057c87877070706c73febd8183e21ae03a96545fe5338eff16f",
-      "imageID": "sha256:d018a7d3bb99db670a40d01f6a5b3358bcc888b4b468115cc2287315d99a1e2c",
-      "manifestDigest": "sha256:e4916569a48af608a50c05b74694d6fb0483c5914f8aef51da34db261901837e",
+      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:9a89dd3c120c998c41f784af4bb17ef0b5fea59886f05a9c09344443891c30c0",
+      "imageID": "sha256:df1b50a8b5f4a440dda1775c937d5c282a45b1eb21e6d3bc01581174471f1544",
+      "manifestDigest": "sha256:9cff7cab5ed81a7e61441d5fe44503c50adb4ca2d3c48f001a8229b0de18cbbe",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
-      "imageSize": 581242066,
+      "imageSize": 581242353,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:5799666980d0e2190b00af74186f92b35964253e54456f9f9c08c9a6de2b04f0",
-          "size": 581242066
+          "digest": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+          "size": 581242353
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6ZDAxOGE3ZDNiYjk5ZGI2NzBhNDBkMDFmNmE1YjMzNThiY2M4ODhiNGI0NjgxMTVjYzIyODczMTVkOTlhMWUyYyJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU1Mjk0MDksImRpZ2VzdCI6InNoYTI1Njo1Nzk5NjY2OTgwZDBlMjE5MGIwMGFmNzQxODZmOTJiMzU5NjQyNTNlNTQ0NTZmOWY5YzA4YzlhNmRlMmIwNGYwIn1dfQ==",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTExLTI4VDIxOjM0OjAwWiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMS0yOFQyMTozNDowMFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1Njo1Nzk5NjY2OTgwZDBlMjE5MGIwMGFmNzQxODZmOTJiMzU5NjQyNTNlNTQ0NTZmOWY5YzA4YzlhNmRlMmIwNGYwIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMS0yOFQyMTozNDowMFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6ZGYxYjUwYThiNWY0YTQ0MGRkYTE3NzVjOTM3ZDVjMjgyYTQ1YjFlYjIxZTZkM2JjMDE1ODExNzQ0NzFmMTU0NCJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU0OTMzNzAsImRpZ2VzdCI6InNoYTI1NjpkMDQwN2FiMTE5YmYyZDg1ZWQyOWRiMzA3ZmI2YWFlZTNmZWE0YTJlNmE3ZjZmNTZhYmJjMWZiOTJmMTA2MWRhIn1dfQ==",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTExLTI5VDA4OjA1OjQ1WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMS0yOVQwODowNTo0NVoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjpkMDQwN2FiMTE5YmYyZDg1ZWQyOWRiMzA3ZmI2YWFlZTNmZWE0YTJlNmE3ZjZmNTZhYmJjMWZiOTJmMTA2MWRhIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMS0yOVQwODowNTo0NVoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
       "repoDigests": [
-        "ghcr.io/conduktor/base-monitoring@sha256:867c87f8f0beb057c87877070706c73febd8183e21ae03a96545fe5338eff16f"
+        "ghcr.io/conduktor/base-monitoring@sha256:9a89dd3c120c998c41f784af4bb17ef0b5fea59886f05a9c09344443891c30c0"
       ],
       "architecture": "amd64",
       "os": "linux",
       "labels": {
         "org.opencontainers.image.authors": "Conduktor <support@conduktor.io>",
-        "org.opencontainers.image.created": "2026-11-28T21:34:00Z",
+        "org.opencontainers.image.created": "2026-11-29T08:05:45Z",
         "org.opencontainers.image.description": "Minimal glibc/Wolfi base image with Conduktor's Prometheus and Cortex builds plus supervisord.",
         "org.opencontainers.image.licenses": "Apache-2.0",
         "org.opencontainers.image.source": "https://github.com/conduktor/container-images",
@@ -7279,7 +7279,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-EZBLVg/output",
+      "file": "/tmp/grype-63tH7N/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,

@@ -2,17 +2,17 @@
   "matches": [
     {
       "vulnerability": {
-        "id": "CVE-2026-107494",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
+        "id": "CVE-2026-124709",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
         "namespace": "nvd:cpe",
         "severity": "High",
         "urls": [
-          "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
-          "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
-          "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
-          "https://openssl-library.org/news/secadv/20261124.txt"
+          "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
+          "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
+          "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05",
+          "https://openssl-library.org/news/secadv/20261117.txt"
         ],
-        "description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
+        "description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
         "cvss": [
           {
             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
@@ -29,16 +29,16 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-107494",
+            "cve": "CVE-2026-124709",
             "epss": 0.00778,
-            "percentile": 0.52354,
-            "date": "2026-11-27"
+            "percentile": 0.52362,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-107494",
-            "cwe": "CWE-770",
+            "cve": "CVE-2026-124709",
+            "cwe": "CWE-401",
             "source": "openssl-security@openssl.org",
             "type": "Secondary"
           }
@@ -66,7 +66,7 @@
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-107494",
+            "vulnerabilityID": "CVE-2026-124709",
             "versionConstraint": ">= 3.5.0, < 3.5.10,>= 4.0.0, < 4.0.4,>= 4.1.0, < 4.1.1 (unknown)",
             "cpes": [
               "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
@@ -82,7 +82,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -176,17 +176,17 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-124709",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
+        "id": "CVE-2026-107494",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-107494",
         "namespace": "nvd:cpe",
         "severity": "High",
         "urls": [
-          "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2",
-          "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7",
-          "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05",
-          "https://openssl-library.org/news/secadv/20261117.txt"
+          "https://github.com/openssl/openssl/commit/734c6cd7444bdbf589bfec917e47598c1b21ddd3",
+          "https://github.com/openssl/openssl/commit/c94e74a0d6273109ac86ad98ce42354c60499d1d",
+          "https://github.com/openssl/openssl/commit/dec00b87a89e8f81cef0e50cbbecdfad4d377849",
+          "https://openssl-library.org/news/secadv/20261124.txt"
         ],
-        "description": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a STOP_SENDING frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the STOP_SENDING has been acknowledged. If the peer sends\nRESET_STREAM first, the reset cancels the pending STOP_SENDING, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+        "description": "Issue summary: The QUIC stack queues a RETIRE_CONNECTION_ID frame also for\nretransmitted NEW_CONNECTION_ID frames. This allows a remote malicious\nQUIC stack to queue an unlimited number of RETIRE_CONNECTION_ID frames.\n\nImpact summary: A malicious remote QUIC peer can trigger an out-of-memory\ncondition causing a Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The earlier fix for CVE-2026-84784 was not complete. It\nfailed to ignore retransmissions of the NEW_CONNECTION_ID frame. The QUIC\nimplementation created and inserted a RETIRE_CONNECTION_ID frame for every\nretransmitted NEW_CONNECTION_ID frame it received and there was no limit\non how many RETIRE_CONNECTION_ID frames were queued.\n\nThis issue allows a malicious remote QUIC stack to trigger an unbounded\nallocation of memory and eventually an out-of-memory (OOM) condition.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside the\nOpenSSL FIPS module boundary.",
         "cvss": [
           {
             "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
@@ -203,16 +203,16 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-124709",
+            "cve": "CVE-2026-107494",
             "epss": 0.00778,
-            "percentile": 0.52353,
-            "date": "2026-11-27"
+            "percentile": 0.52361,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-124709",
-            "cwe": "CWE-401",
+            "cve": "CVE-2026-107494",
+            "cwe": "CWE-770",
             "source": "openssl-security@openssl.org",
             "type": "Secondary"
           }
@@ -240,7 +240,7 @@
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-124709",
+            "vulnerabilityID": "CVE-2026-107494",
             "versionConstraint": ">= 3.5.0, < 3.5.10,>= 4.0.0, < 4.0.4,>= 4.1.0, < 4.1.1 (unknown)",
             "cpes": [
               "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
@@ -256,7 +256,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -379,8 +379,8 @@
           {
             "cve": "CVE-2026-121482",
             "epss": 0.00493,
-            "percentile": 0.35189,
-            "date": "2026-11-27"
+            "percentile": 0.35191,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -436,7 +436,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -559,8 +559,8 @@
           {
             "cve": "CVE-2026-84786",
             "epss": 0.00493,
-            "percentile": 0.35189,
-            "date": "2026-11-27"
+            "percentile": 0.35191,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -616,7 +616,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -739,8 +739,8 @@
           {
             "cve": "CVE-2026-95692",
             "epss": 0.00449,
-            "percentile": 0.30928,
-            "date": "2026-11-27"
+            "percentile": 0.30926,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -790,7 +790,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -913,8 +913,8 @@
           {
             "cve": "CVE-2026-121481",
             "epss": 0.00588,
-            "percentile": 0.4211,
-            "date": "2026-11-27"
+            "percentile": 0.42118,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -964,7 +964,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1087,8 +1087,8 @@
           {
             "cve": "CVE-2026-107496",
             "epss": 0.00399,
-            "percentile": 0.25736,
-            "date": "2026-11-27"
+            "percentile": 0.25744,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1138,7 +1138,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1259,8 +1259,8 @@
           {
             "cve": "CVE-2026-121758",
             "epss": 0.00412,
-            "percentile": 0.27099,
-            "date": "2026-11-27"
+            "percentile": 0.271,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1310,7 +1310,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1482,8 +1482,8 @@
           {
             "cve": "CVE-2026-124024",
             "epss": 0.00412,
-            "percentile": 0.27093,
-            "date": "2026-11-27"
+            "percentile": 0.271,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1533,7 +1533,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1707,8 +1707,8 @@
           {
             "cve": "CVE-2026-95691",
             "epss": 0.00285,
-            "percentile": 0.1374,
-            "date": "2026-11-27"
+            "percentile": 0.13745,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1758,7 +1758,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1882,7 +1882,7 @@
             "cve": "CVE-2026-88823",
             "epss": 0.00267,
             "percentile": 0.11762,
-            "date": "2026-11-27"
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -1932,7 +1932,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2053,8 +2053,8 @@
           {
             "cve": "CVE-2026-95690",
             "epss": 0.00322,
-            "percentile": 0.17754,
-            "date": "2026-11-27"
+            "percentile": 0.17767,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2110,7 +2110,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2233,8 +2233,8 @@
           {
             "cve": "CVE-2026-88822",
             "epss": 0.0026,
-            "percentile": 0.10894,
-            "date": "2026-11-27"
+            "percentile": 0.10892,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2284,7 +2284,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2408,7 +2408,7 @@
             "cve": "CVE-2026-126765",
             "epss": 0.00443,
             "percentile": 0.3041,
-            "date": "2026-11-27"
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2458,7 +2458,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2632,8 +2632,8 @@
           {
             "cve": "CVE-2026-35190",
             "epss": 0.00265,
-            "percentile": 0.11457,
-            "date": "2026-11-27"
+            "percentile": 0.11456,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2683,7 +2683,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2806,8 +2806,8 @@
           {
             "cve": "CVE-2026-107493",
             "epss": 0.00148,
-            "percentile": 0.02021,
-            "date": "2026-11-27"
+            "percentile": 0.02035,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -2857,7 +2857,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2991,8 +2991,8 @@
           {
             "cve": "CVE-2026-90781",
             "epss": 0.0017,
-            "percentile": 0.03684,
-            "date": "2026-11-27"
+            "percentile": 0.03694,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3042,7 +3042,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3409,8 +3409,8 @@
           {
             "cve": "CVE-2026-96674",
             "epss": 0.00166,
-            "percentile": 0.03317,
-            "date": "2026-11-27"
+            "percentile": 0.03318,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3460,7 +3460,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3825,8 +3825,8 @@
           {
             "cve": "CVE-2026-96675",
             "epss": 0.00158,
-            "percentile": 0.02545,
-            "date": "2026-11-27"
+            "percentile": 0.0256,
+            "date": "2026-11-28"
           }
         ],
         "cwes": [
@@ -3876,7 +3876,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
+            "layerID": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4204,29 +4204,29 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-jre-25@sha256:88e22eddd6cc22330361fab5d13d17aef9cea6e63e76a56a0e4656ac79084054",
-      "imageID": "sha256:6de74250b2bb8c835963f7b1d6423d7c453e7b2b2efab63b39ad7d85503dad42",
-      "manifestDigest": "sha256:8e24280e522fa6c3856bcd0e548d3fa00bae8f132b0029aeea721428a8d9bcdb",
+      "userInput": "ghcr.io/conduktor/base-jre-25@sha256:a1d01afa4f87ec121f40a9ba2814e990a478591d1c9f561b6937dfe1755a7591",
+      "imageID": "sha256:90370caec3a078ae4a433d5603f2fd16e0053510d49baf8312afa446826d5b56",
+      "manifestDigest": "sha256:c745158fd19aed1b7af62be51d5cdf84a0cf8491406a696f3f521be1c005943b",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
-      "imageSize": 282532579,
+      "imageSize": 282532967,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:c8ab55ce5b7b3879efb3adede0dd1dfab7c4d7659dca9997fb41af026a566138",
-          "size": 282532579
+          "digest": "sha256:eecf83de0b79cb3eac27b9eb17d6449a4666c4744965900005d8cf6bc1de84f6",
+          "size": 282532967
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTI5LCJkaWdlc3QiOiJzaGEyNTY6NmRlNzQyNTBiMmJiOGM4MzU5NjNmN2IxZDY0MjNkN2M0NTNlN2IyYjJlZmFiNjNiMzlhZDdkODU1MDNkYWQ0MiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoxMDExNjgyMDQsImRpZ2VzdCI6InNoYTI1NjpjOGFiNTVjZTViN2IzODc5ZWZiM2FkZWRlMGRkMWRmYWI3YzRkNzY1OWRjYTk5OTdmYjQxYWYwMjZhNTY2MTM4In1dfQ==",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTExLTI4VDIxOjM0OjAwWiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMS0yOFQyMTozNDowMFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgSlJFLTI1IGJhc2UgaW1hZ2UgKFdvbGZpL2Fwa28pIGJ5IENvbmR1a3RvciJ9XSwib3MiOiJsaW51eCIsInJvb3RmcyI6eyJ0eXBlIjoibGF5ZXJzIiwiZGlmZl9pZHMiOlsic2hhMjU2OmM4YWI1NWNlNWI3YjM4NzllZmIzYWRlZGUwZGQxZGZhYjdjNGQ3NjU5ZGNhOTk5N2ZiNDFhZjAyNmE1NjYxMzgiXX0sImNvbmZpZyI6eyJDbWQiOlsiL2Jpbi9iYXNoIl0sIkVudiI6WyJKQVZBX0hPTUU9L3Vzci9saWIvanZtL2phdmEtMjUtb3BlbmpkayIsIkxBTkc9Qy5VVEYtOCIsIlBBVEg9L3Vzci9saWIvanZtL2phdmEtMjUtb3Blbmpkay9iaW46L3Vzci9zYmluOi9zYmluOi91c3IvYmluOi9iaW4iLCJTU0xfQ0VSVF9GSUxFPS9ldGMvc3NsL2NlcnRzL2NhLWNlcnRpZmljYXRlcy5jcnQiLCJUWj1VVEMiXSwiTGFiZWxzIjp7Im9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5hdXRob3JzIjoiQ29uZHVrdG9yIFx1MDAzY3N1cHBvcnRAY29uZHVrdG9yLmlvXHUwMDNlIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmNyZWF0ZWQiOiIyMDI2LTExLTI4VDIxOjM0OjAwWiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5kZXNjcmlwdGlvbiI6Ik1pbmltYWwgZ2xpYmMvV29sZmkgYmFzZSBpbWFnZSB3aXRoIE9wZW5KREsgMjUgSlJFIGZvciBDb25kdWt0b3IgQ29uc29sZSBhbmQgR2F0ZXdheS4iLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UubGljZW5zZXMiOiJBcGFjaGUtMi4wIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6Imh0dHBzOi8vZ2l0aHViLmNvbS9jb25kdWt0b3IvY29udGFpbmVyLWltYWdlcyIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS50aXRsZSI6IkNvbmR1a3RvciBKUkUtMjUgYmFzZSBpbWFnZSAoV29sZmkvYXBrbykiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudmVuZG9yIjoiQ29uZHVrdG9yIn19fQ==",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTI5LCJkaWdlc3QiOiJzaGEyNTY6OTAzNzBjYWVjM2EwNzhhZTRhNDMzZDU2MDNmMmZkMTZlMDA1MzUxMGQ0OWJhZjgzMTJhZmE0NDY4MjZkNWI1NiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoxMDExNjI5NzcsImRpZ2VzdCI6InNoYTI1NjplZWNmODNkZTBiNzljYjNlYWMyN2I5ZWIxN2Q2NDQ5YTQ2NjZjNDc0NDk2NTkwMDAwNWQ4Y2Y2YmMxZGU4NGY2In1dfQ==",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTExLTI5VDA4OjA1OjQ1WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMS0yOVQwODowNTo0NVoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgSlJFLTI1IGJhc2UgaW1hZ2UgKFdvbGZpL2Fwa28pIGJ5IENvbmR1a3RvciJ9XSwib3MiOiJsaW51eCIsInJvb3RmcyI6eyJ0eXBlIjoibGF5ZXJzIiwiZGlmZl9pZHMiOlsic2hhMjU2OmVlY2Y4M2RlMGI3OWNiM2VhYzI3YjllYjE3ZDY0NDlhNDY2NmM0NzQ0OTY1OTAwMDA1ZDhjZjZiYzFkZTg0ZjYiXX0sImNvbmZpZyI6eyJDbWQiOlsiL2Jpbi9iYXNoIl0sIkVudiI6WyJKQVZBX0hPTUU9L3Vzci9saWIvanZtL2phdmEtMjUtb3BlbmpkayIsIkxBTkc9Qy5VVEYtOCIsIlBBVEg9L3Vzci9saWIvanZtL2phdmEtMjUtb3Blbmpkay9iaW46L3Vzci9zYmluOi9zYmluOi91c3IvYmluOi9iaW4iLCJTU0xfQ0VSVF9GSUxFPS9ldGMvc3NsL2NlcnRzL2NhLWNlcnRpZmljYXRlcy5jcnQiLCJUWj1VVEMiXSwiTGFiZWxzIjp7Im9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5hdXRob3JzIjoiQ29uZHVrdG9yIFx1MDAzY3N1cHBvcnRAY29uZHVrdG9yLmlvXHUwMDNlIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmNyZWF0ZWQiOiIyMDI2LTExLTI5VDA4OjA1OjQ1WiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5kZXNjcmlwdGlvbiI6Ik1pbmltYWwgZ2xpYmMvV29sZmkgYmFzZSBpbWFnZSB3aXRoIE9wZW5KREsgMjUgSlJFIGZvciBDb25kdWt0b3IgQ29uc29sZSBhbmQgR2F0ZXdheS4iLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UubGljZW5zZXMiOiJBcGFjaGUtMi4wIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnNvdXJjZSI6Imh0dHBzOi8vZ2l0aHViLmNvbS9jb25kdWt0b3IvY29udGFpbmVyLWltYWdlcyIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS50aXRsZSI6IkNvbmR1a3RvciBKUkUtMjUgYmFzZSBpbWFnZSAoV29sZmkvYXBrbykiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudmVuZG9yIjoiQ29uZHVrdG9yIn19fQ==",
       "repoDigests": [
-        "ghcr.io/conduktor/base-jre-25@sha256:88e22eddd6cc22330361fab5d13d17aef9cea6e63e76a56a0e4656ac79084054"
+        "ghcr.io/conduktor/base-jre-25@sha256:a1d01afa4f87ec121f40a9ba2814e990a478591d1c9f561b6937dfe1755a7591"
       ],
       "architecture": "amd64",
       "os": "linux",
       "labels": {
         "org.opencontainers.image.authors": "Conduktor <support@conduktor.io>",
-        "org.opencontainers.image.created": "2026-11-28T21:34:00Z",
+        "org.opencontainers.image.created": "2026-11-29T08:05:45Z",
         "org.opencontainers.image.description": "Minimal glibc/Wolfi base image with OpenJDK 25 JRE for Conduktor Console and Gateway.",
         "org.opencontainers.image.licenses": "Apache-2.0",
         "org.opencontainers.image.source": "https://github.com/conduktor/container-images",
@@ -4247,7 +4247,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-lxnF94/output",
+      "file": "/tmp/grype-Nh7liu/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,
