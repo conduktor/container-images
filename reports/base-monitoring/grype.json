@@ -31,8 +31,8 @@
           {
             "cve": "CVE-2026-124709",
             "epss": 0.00778,
-            "percentile": 0.52362,
-            "date": "2026-11-28"
+            "percentile": 0.52356,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -82,7 +82,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -205,8 +205,8 @@
           {
             "cve": "CVE-2026-107494",
             "epss": 0.00778,
-            "percentile": 0.52361,
-            "date": "2026-11-28"
+            "percentile": 0.52355,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -256,187 +256,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "Apache-2.0"
-        ],
-        "cpes": [
-          "cpe:2.3:a:openssl-4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl-4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl_4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl_4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl-4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl_4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
-          "cpe:2.3:a:openssl:openssl:4.0.3-r8:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/openssl-4.0@4.0.3-r8?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "openssl-4.0"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/ssl"
-            },
-            {
-              "path": "/etc/ssl/certs"
-            },
-            {
-              "path": "/etc/ssl/misc"
-            },
-            {
-              "path": "/etc/ssl/misc/CA.pl"
-            },
-            {
-              "path": "/etc/ssl/misc/tsget"
-            },
-            {
-              "path": "/etc/ssl/misc/tsget.pl"
-            },
-            {
-              "path": "/etc/ssl/private"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/openssl"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/ossl-modules"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/openssl-4.0-4.0.3-r8.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "CVE-2026-121482",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121482",
-        "namespace": "nvd:cpe",
-        "severity": "High",
-        "urls": [
-          "https://github.com/openssl/openssl/commit/14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
-          "https://github.com/openssl/openssl/commit/468c287cf451a834b370b69ab321b8ffdfac23aa",
-          "https://github.com/openssl/openssl/commit/c37874e29c43e86f5ed94d02275f1c31cf68afb3",
-          "https://openssl-library.org/news/secadv/20261124.txt"
-        ],
-        "description": "Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData\nmessage with CRL checking enabled may consume excessive CPU time, growing with\nthe square of the message size.\n\nImpact summary: An attacker who can submit a CMS or PKCS#7 SignedData message\nto an application that verifies it with CRL checking enabled can occupy a CPU\ncore for seconds to minutes, causing Denial of Service. Applications that\nleave CRL checking disabled are not affected.\n\nCWE: CWE-407: Inefficient Algorithmic Complexity\n\nDescription: With CRL checking enabled, OpenSSL compares each CRL distribution\npoint of a certificate against the issuing distribution point of every\ncandidate CRL. For a nameRelativeToCRLIssuer distribution point, the full name\nis the CRL issuer name with the relative name appended. Since the change that\ndeferred this computation, crl_crldp_check() rebuilds that full name for each\ncandidate CRL and frees it again.\n\nCMS_verify() and PKCS7_verify() take both the distribution points and the\ncandidate CRLs from the message, and this scoring runs before any signature is\nchecked. An application is exposed only if it sets X509_V_FLAG_CRL_CHECK on\nthe store and does not pass CMS_NOCRL or PKCS7_NOCRL; CRL checking is off by\ndefault. In TLS the CRLs come from the local store, so a peer controls only\nthe distribution point count.\n\nThe cost grows with the product of the distribution point count, the CRL count\nand the issuer name length, all chosen by the message author; a few hundred\nkilobytes can occupy a CPU core for tens of seconds. Verification still fails\nas it should, with no crash, no incorrect result and no memory growth.\nRequiring CRL checking is what limits the severity.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
-        "cvss": [
-          {
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-            "metrics": {
-              "baseScore": 7.5,
-              "exploitabilityScore": 3.9,
-              "impactScore": 3.6
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-121482",
-            "epss": 0.00493,
-            "percentile": 0.35191,
-            "date": "2026-11-28"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-121482",
-            "cwe": "CWE-407",
-            "source": "openssl-security@openssl.org",
-            "type": "Secondary"
-          },
-          {
-            "cve": "CVE-2026-121482",
-            "cwe": "CWE-400",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": "unknown"
-        },
-        "advisories": [],
-        "risk": 0.36975
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:openssl:openssl:4.0.3:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "openssl-4.0",
-              "version": "4.0.3-r8"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-121482",
-            "versionConstraint": ">= 3.5.0, < 3.5.10,>= 4.0.0, < 4.0.4,>= 4.1.0, < 4.1.1 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "328c5e883714853d",
-        "name": "openssl-4.0",
-        "version": "4.0.3-r8",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -559,8 +379,8 @@
           {
             "cve": "CVE-2026-84786",
             "epss": 0.00493,
-            "percentile": 0.35191,
-            "date": "2026-11-28"
+            "percentile": 0.35185,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -616,7 +436,187 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
+            "accessPath": "/usr/lib/apk/db/installed",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "",
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "cpes": [
+          "cpe:2.3:a:openssl-4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl-4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl_4.0:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl_4.0:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl-4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl:openssl-4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl:openssl_4.0:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl_4.0:openssl:4.0.3-r8:*:*:*:*:*:*:*",
+          "cpe:2.3:a:openssl:openssl:4.0.3-r8:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:apk/wolfi/openssl-4.0@4.0.3-r8?arch=x86_64&distro=wolfi-20230201",
+        "upstreams": [
+          {
+            "name": "openssl-4.0"
+          }
+        ],
+        "metadataType": "ApkMetadata",
+        "metadata": {
+          "files": [
+            {
+              "path": "/etc"
+            },
+            {
+              "path": "/etc/ssl"
+            },
+            {
+              "path": "/etc/ssl/certs"
+            },
+            {
+              "path": "/etc/ssl/misc"
+            },
+            {
+              "path": "/etc/ssl/misc/CA.pl"
+            },
+            {
+              "path": "/etc/ssl/misc/tsget"
+            },
+            {
+              "path": "/etc/ssl/misc/tsget.pl"
+            },
+            {
+              "path": "/etc/ssl/private"
+            },
+            {
+              "path": "/usr"
+            },
+            {
+              "path": "/usr/bin"
+            },
+            {
+              "path": "/usr/bin/openssl"
+            },
+            {
+              "path": "/usr/lib"
+            },
+            {
+              "path": "/usr/lib/ossl-modules"
+            },
+            {
+              "path": "/usr/share"
+            },
+            {
+              "path": "/var"
+            },
+            {
+              "path": "/var/lib"
+            },
+            {
+              "path": "/var/lib/db"
+            },
+            {
+              "path": "/var/lib/db/sbom"
+            },
+            {
+              "path": "/var/lib/db/sbom/openssl-4.0-4.0.3-r8.spdx.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-121482",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121482",
+        "namespace": "nvd:cpe",
+        "severity": "High",
+        "urls": [
+          "https://github.com/openssl/openssl/commit/14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6",
+          "https://github.com/openssl/openssl/commit/468c287cf451a834b370b69ab321b8ffdfac23aa",
+          "https://github.com/openssl/openssl/commit/c37874e29c43e86f5ed94d02275f1c31cf68afb3",
+          "https://openssl-library.org/news/secadv/20261124.txt"
+        ],
+        "description": "Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData\nmessage with CRL checking enabled may consume excessive CPU time, growing with\nthe square of the message size.\n\nImpact summary: An attacker who can submit a CMS or PKCS#7 SignedData message\nto an application that verifies it with CRL checking enabled can occupy a CPU\ncore for seconds to minutes, causing Denial of Service. Applications that\nleave CRL checking disabled are not affected.\n\nCWE: CWE-407: Inefficient Algorithmic Complexity\n\nDescription: With CRL checking enabled, OpenSSL compares each CRL distribution\npoint of a certificate against the issuing distribution point of every\ncandidate CRL. For a nameRelativeToCRLIssuer distribution point, the full name\nis the CRL issuer name with the relative name appended. Since the change that\ndeferred this computation, crl_crldp_check() rebuilds that full name for each\ncandidate CRL and frees it again.\n\nCMS_verify() and PKCS7_verify() take both the distribution points and the\ncandidate CRLs from the message, and this scoring runs before any signature is\nchecked. An application is exposed only if it sets X509_V_FLAG_CRL_CHECK on\nthe store and does not pass CMS_NOCRL or PKCS7_NOCRL; CRL checking is off by\ndefault. In TLS the CRLs come from the local store, so a peer controls only\nthe distribution point count.\n\nThe cost grows with the product of the distribution point count, the CRL count\nand the issuer name length, all chosen by the message author; a few hundred\nkilobytes can occupy a CPU core for tens of seconds. Verification still fails\nas it should, with no crash, no incorrect result and no memory growth.\nRequiring CRL checking is what limits the severity.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+        "cvss": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-121482",
+            "epss": 0.00493,
+            "percentile": 0.35184,
+            "date": "2026-11-29"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-121482",
+            "cwe": "CWE-407",
+            "source": "openssl-security@openssl.org",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2026-121482",
+            "cwe": "CWE-400",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [],
+          "state": "unknown"
+        },
+        "advisories": [],
+        "risk": 0.36975
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:openssl:openssl:4.0.3:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "openssl-4.0",
+              "version": "4.0.3-r8"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-121482",
+            "versionConstraint": ">= 3.5.0, < 3.5.10,>= 4.0.0, < 4.0.4,>= 4.1.0, < 4.1.1 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:openssl:openssl:*:*:*:*:*:*:*:*"
+            ]
+          }
+        }
+      ],
+      "artifact": {
+        "id": "328c5e883714853d",
+        "name": "openssl-4.0",
+        "version": "4.0.3-r8",
+        "type": "apk",
+        "locations": [
+          {
+            "path": "/usr/lib/apk/db/installed",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -737,8 +737,8 @@
           {
             "cve": "CVE-2026-78661",
             "epss": 0.00481,
-            "percentile": 0.33963,
-            "date": "2026-11-28"
+            "percentile": 0.33959,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -796,8 +796,8 @@
             {
               "cve": "CVE-2026-78661",
               "epss": 0.00481,
-              "percentile": 0.33963,
-              "date": "2026-11-28"
+              "percentile": 0.33959,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -839,7 +839,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -890,8 +890,8 @@
           {
             "cve": "CVE-2026-78661",
             "epss": 0.00481,
-            "percentile": 0.33963,
-            "date": "2026-11-28"
+            "percentile": 0.33959,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -949,8 +949,8 @@
             {
               "cve": "CVE-2026-78661",
               "epss": 0.00481,
-              "percentile": 0.33963,
-              "date": "2026-11-28"
+              "percentile": 0.33959,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -992,7 +992,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -1044,8 +1044,8 @@
           {
             "cve": "CVE-2026-78661",
             "epss": 0.00481,
-            "percentile": 0.33963,
-            "date": "2026-11-28"
+            "percentile": 0.33959,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -1103,8 +1103,8 @@
             {
               "cve": "CVE-2026-78661",
               "epss": 0.00481,
-              "percentile": 0.33963,
-              "date": "2026-11-28"
+              "percentile": 0.33959,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -1146,7 +1146,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -1198,8 +1198,8 @@
           {
             "cve": "CVE-2025-15367",
             "epss": 0.00641,
-            "percentile": 0.45323,
-            "date": "2026-11-28"
+            "percentile": 0.45316,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -1225,11 +1225,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -1246,11 +1246,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -1263,14 +1263,14 @@
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1282,29 +1282,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -1347,7 +1347,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -1384,8 +1384,8 @@
           {
             "cve": "CVE-2026-95692",
             "epss": 0.00449,
-            "percentile": 0.30926,
-            "date": "2026-11-28"
+            "percentile": 0.30916,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -1435,7 +1435,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1558,8 +1558,8 @@
           {
             "cve": "CVE-2026-121481",
             "epss": 0.00588,
-            "percentile": 0.42118,
-            "date": "2026-11-28"
+            "percentile": 0.42106,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -1609,7 +1609,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1731,8 +1731,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00617,
-            "percentile": 0.43896,
-            "date": "2026-11-28"
+            "percentile": 0.43889,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -1796,8 +1796,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43896,
-              "date": "2026-11-28"
+              "percentile": 0.43889,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -1844,8 +1844,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43896,
-              "date": "2026-11-28"
+              "percentile": 0.43889,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -1893,7 +1893,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -1943,8 +1943,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00617,
-            "percentile": 0.43896,
-            "date": "2026-11-28"
+            "percentile": 0.43889,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -2008,8 +2008,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43896,
-              "date": "2026-11-28"
+              "percentile": 0.43889,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2056,8 +2056,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43896,
-              "date": "2026-11-28"
+              "percentile": 0.43889,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2105,7 +2105,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -2156,8 +2156,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00617,
-            "percentile": 0.43896,
-            "date": "2026-11-28"
+            "percentile": 0.43889,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -2221,8 +2221,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43896,
-              "date": "2026-11-28"
+              "percentile": 0.43889,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2269,8 +2269,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00617,
-              "percentile": 0.43896,
-              "date": "2026-11-28"
+              "percentile": 0.43889,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2318,7 +2318,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -2370,8 +2370,8 @@
           {
             "cve": "CVE-2026-107496",
             "epss": 0.00399,
-            "percentile": 0.25744,
-            "date": "2026-11-28"
+            "percentile": 0.25736,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -2421,7 +2421,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2544,8 +2544,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37857,
-            "date": "2026-11-28"
+            "percentile": 0.37832,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -2610,8 +2610,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37857,
-              "date": "2026-11-28"
+              "percentile": 0.37832,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2659,7 +2659,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -2713,8 +2713,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37857,
-            "date": "2026-11-28"
+            "percentile": 0.37832,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -2779,8 +2779,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37857,
-              "date": "2026-11-28"
+              "percentile": 0.37832,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2828,7 +2828,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -2881,8 +2881,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37857,
-            "date": "2026-11-28"
+            "percentile": 0.37832,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -2947,8 +2947,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37857,
-              "date": "2026-11-28"
+              "percentile": 0.37832,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -2996,7 +2996,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -3050,8 +3050,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37857,
-            "date": "2026-11-28"
+            "percentile": 0.37832,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -3116,8 +3116,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37857,
-              "date": "2026-11-28"
+              "percentile": 0.37832,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -3165,7 +3165,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -3218,8 +3218,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00524,
-            "percentile": 0.37857,
-            "date": "2026-11-28"
+            "percentile": 0.37832,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -3284,8 +3284,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00524,
-              "percentile": 0.37857,
-              "date": "2026-11-28"
+              "percentile": 0.37832,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -3333,7 +3333,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -3358,15 +3358,15 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-121758",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
+        "id": "CVE-2026-124024",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
+          "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
+          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
         ],
-        "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+        "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
         "cvss": [
           {
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
@@ -3383,15 +3383,15 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-121758",
+            "cve": "CVE-2026-124024",
             "epss": 0.00412,
-            "percentile": 0.271,
-            "date": "2026-11-28"
+            "percentile": 0.27099,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-121758",
+            "cve": "CVE-2026-124024",
             "cwe": "CWE-126",
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
             "type": "Secondary"
@@ -3420,8 +3420,8 @@
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-121758",
-            "versionConstraint": ">= 2.2, <= 2.44 (unknown)",
+            "vulnerabilityID": "CVE-2026-124024",
+            "versionConstraint": ">= 2.3.3, <= 2.44 (unknown)",
             "cpes": [
               "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
             ]
@@ -3436,7 +3436,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3581,15 +3581,15 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-124024",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
+        "id": "CVE-2026-121758",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
+          "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
+          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
         ],
-        "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+        "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
         "cvss": [
           {
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
@@ -3606,15 +3606,15 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-124024",
+            "cve": "CVE-2026-121758",
             "epss": 0.00412,
-            "percentile": 0.271,
-            "date": "2026-11-28"
+            "percentile": 0.27097,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-124024",
+            "cve": "CVE-2026-121758",
             "cwe": "CWE-126",
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
             "type": "Secondary"
@@ -3643,8 +3643,8 @@
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-124024",
-            "versionConstraint": ">= 2.3.3, <= 2.44 (unknown)",
+            "vulnerabilityID": "CVE-2026-121758",
+            "versionConstraint": ">= 2.2, <= 2.44 (unknown)",
             "cpes": [
               "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
             ]
@@ -3659,7 +3659,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3833,8 +3833,8 @@
           {
             "cve": "CVE-2026-95691",
             "epss": 0.00285,
-            "percentile": 0.13745,
-            "date": "2026-11-28"
+            "percentile": 0.13742,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -3884,7 +3884,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4007,8 +4007,8 @@
           {
             "cve": "CVE-2026-88823",
             "epss": 0.00267,
-            "percentile": 0.11762,
-            "date": "2026-11-28"
+            "percentile": 0.1176,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -4058,7 +4058,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4179,8 +4179,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00338,
-            "percentile": 0.19722,
-            "date": "2026-11-28"
+            "percentile": 0.19718,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -4238,8 +4238,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00338,
-              "percentile": 0.19722,
-              "date": "2026-11-28"
+              "percentile": 0.19718,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -4281,7 +4281,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -4333,8 +4333,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00338,
-            "percentile": 0.19722,
-            "date": "2026-11-28"
+            "percentile": 0.19718,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -4392,8 +4392,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00338,
-              "percentile": 0.19722,
-              "date": "2026-11-28"
+              "percentile": 0.19718,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -4435,7 +4435,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -4487,8 +4487,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00338,
-            "percentile": 0.19722,
-            "date": "2026-11-28"
+            "percentile": 0.19718,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -4546,8 +4546,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00338,
-              "percentile": 0.19722,
-              "date": "2026-11-28"
+              "percentile": 0.19718,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -4589,7 +4589,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -4640,8 +4640,8 @@
           {
             "cve": "CVE-2026-95690",
             "epss": 0.00322,
-            "percentile": 0.17767,
-            "date": "2026-11-28"
+            "percentile": 0.1776,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -4697,7 +4697,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4821,8 +4821,8 @@
           {
             "cve": "CVE-2026-124249",
             "epss": 0.00289,
-            "percentile": 0.14016,
-            "date": "2026-11-28"
+            "percentile": 0.1401,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -4848,11 +4848,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -4869,11 +4869,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -4886,14 +4886,14 @@
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4905,29 +4905,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -4970,7 +4970,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -5006,8 +5006,8 @@
           {
             "cve": "CVE-2026-116566",
             "epss": 0.00302,
-            "percentile": 0.15405,
-            "date": "2026-11-28"
+            "percentile": 0.15387,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -5033,11 +5033,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -5054,11 +5054,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -5071,14 +5071,14 @@
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5090,29 +5090,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -5155,7 +5155,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -5193,7 +5193,7 @@
             "cve": "CVE-2026-88822",
             "epss": 0.0026,
             "percentile": 0.10892,
-            "date": "2026-11-28"
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -5243,7 +5243,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5366,8 +5366,8 @@
           {
             "cve": "CVE-2026-126765",
             "epss": 0.00443,
-            "percentile": 0.3041,
-            "date": "2026-11-28"
+            "percentile": 0.30399,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -5417,7 +5417,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5588,8 +5588,8 @@
           {
             "cve": "CVE-2026-16052",
             "epss": 0.00529,
-            "percentile": 0.38227,
-            "date": "2026-11-28"
+            "percentile": 0.38218,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -5615,32 +5615,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-16052",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        },
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -5650,17 +5629,38 @@
               "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
             ]
           }
+        },
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261130-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-16052",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+            ]
+          }
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5672,29 +5672,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -5737,7 +5737,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -5774,8 +5774,8 @@
           {
             "cve": "CVE-2026-35190",
             "epss": 0.00265,
-            "percentile": 0.11456,
-            "date": "2026-11-28"
+            "percentile": 0.11455,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -5825,7 +5825,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -5946,8 +5946,8 @@
           {
             "cve": "CVE-2026-103995",
             "epss": 0.00499,
-            "percentile": 0.35744,
-            "date": "2026-11-28"
+            "percentile": 0.35734,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -5973,32 +5973,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-103995",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        },
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -6008,17 +5987,38 @@
               "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
             ]
           }
+        },
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261130-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-103995",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+            ]
+          }
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6030,29 +6030,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -6095,7 +6095,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -6129,8 +6129,8 @@
           {
             "cve": "CVE-2026-115559",
             "epss": 0.00202,
-            "percentile": 0.0575,
-            "date": "2026-11-28"
+            "percentile": 0.05744,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -6156,32 +6156,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-115559",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        },
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -6191,17 +6170,38 @@
               "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
             ]
           }
+        },
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261130-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-115559",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
+            ]
+          }
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6213,29 +6213,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -6278,7 +6278,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -6315,8 +6315,8 @@
           {
             "cve": "CVE-2026-107493",
             "epss": 0.00148,
-            "percentile": 0.02035,
-            "date": "2026-11-28"
+            "percentile": 0.02034,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -6366,7 +6366,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6487,8 +6487,8 @@
           {
             "cve": "CVE-2026-115791",
             "epss": 0.00161,
-            "percentile": 0.02832,
-            "date": "2026-11-28"
+            "percentile": 0.02827,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -6514,11 +6514,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -6535,11 +6535,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -6552,14 +6552,14 @@
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6571,29 +6571,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -6636,7 +6636,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -6674,8 +6674,8 @@
           {
             "cve": "CVE-2026-114437",
             "epss": 0.00135,
-            "percentile": 0.01459,
-            "date": "2026-11-28"
+            "percentile": 0.01458,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -6741,8 +6741,8 @@
             {
               "cve": "CVE-2026-114437",
               "epss": 0.00135,
-              "percentile": 0.01459,
-              "date": "2026-11-28"
+              "percentile": 0.01458,
+              "date": "2026-11-29"
             }
           ],
           "cwes": [
@@ -6784,7 +6784,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -6838,8 +6838,8 @@
           {
             "cve": "CVE-2026-19552",
             "epss": 0.0029,
-            "percentile": 0.14153,
-            "date": "2026-11-28"
+            "percentile": 0.14147,
+            "date": "2026-11-29"
           }
         ],
         "cwes": [
@@ -6865,11 +6865,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -6886,11 +6886,11 @@
           "searchedBy": {
             "namespace": "nvd:cpe",
             "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122:*:*:*:*:*:*:*"
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130:*:*:*:*:*:*:*"
             ],
             "package": {
               "name": "python-3.13",
-              "version": "3.13.18_git20261122-r0"
+              "version": "3.13.18_git20261130-r0"
             }
           },
           "found": {
@@ -6903,14 +6903,14 @@
         }
       ],
       "artifact": {
-        "id": "0660e8ef9a3ab5c5",
+        "id": "7b7dd6579ebbf534",
         "name": "python-3.13",
-        "version": "3.13.18_git20261122-r0",
+        "version": "3.13.18_git20261130-r0",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -6922,29 +6922,29 @@
           "PSF-2.0"
         ],
         "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261122-r0:*:*:*:*:*:*:*"
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261130-r0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261122-r0?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261130-r0?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "python-3.13"
@@ -6987,7 +6987,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261122-r0.spdx.json"
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261130-r0.spdx.json"
             }
           ]
         }
@@ -7050,7 +7050,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -7130,7 +7130,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -7210,7 +7210,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
+            "layerID": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -7236,29 +7236,29 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:9a89dd3c120c998c41f784af4bb17ef0b5fea59886f05a9c09344443891c30c0",
-      "imageID": "sha256:df1b50a8b5f4a440dda1775c937d5c282a45b1eb21e6d3bc01581174471f1544",
-      "manifestDigest": "sha256:9cff7cab5ed81a7e61441d5fe44503c50adb4ca2d3c48f001a8229b0de18cbbe",
+      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:3120d82006497edf76310c92af1d39c363c229985d6803d338dbd94a88773b19",
+      "imageID": "sha256:20135a43d426fc595bee21b20bc6216e98ec4a63d9f2467d711e2e0454923712",
+      "manifestDigest": "sha256:6d1d2459ddd1bf371fb03a7145994f80e5ea8b055790eda8a7238ac0e254aec3",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
-      "imageSize": 581242353,
+      "imageSize": 581234365,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:d0407ab119bf2d85ed29db307fb6aaee3fea4a2e6a7f6f56abbc1fb92f1061da",
-          "size": 581242353
+          "digest": "sha256:0372a0fe005239fb6c60551b342da8cf76de6c2eb3176c16546d13fd15267532",
+          "size": 581234365
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6ZGYxYjUwYThiNWY0YTQ0MGRkYTE3NzVjOTM3ZDVjMjgyYTQ1YjFlYjIxZTZkM2JjMDE1ODExNzQ0NzFmMTU0NCJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU0OTMzNzAsImRpZ2VzdCI6InNoYTI1NjpkMDQwN2FiMTE5YmYyZDg1ZWQyOWRiMzA3ZmI2YWFlZTNmZWE0YTJlNmE3ZjZmNTZhYmJjMWZiOTJmMTA2MWRhIn1dfQ==",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTExLTI5VDA4OjA1OjQ1WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMS0yOVQwODowNTo0NVoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjpkMDQwN2FiMTE5YmYyZDg1ZWQyOWRiMzA3ZmI2YWFlZTNmZWE0YTJlNmE3ZjZmNTZhYmJjMWZiOTJmMTA2MWRhIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMS0yOVQwODowNTo0NVoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6MjAxMzVhNDNkNDI2ZmM1OTViZWUyMWIyMGJjNjIxNmU5OGVjNGE2M2Q5ZjI0NjdkNzExZTJlMDQ1NDkyMzcxMiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU0NzEzOTMsImRpZ2VzdCI6InNoYTI1NjowMzcyYTBmZTAwNTIzOWZiNmM2MDU1MWIzNDJkYThjZjc2ZGU2YzJlYjMxNzZjMTY1NDZkMTNmZDE1MjY3NTMyIn1dfQ==",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTExLTMwVDIxOjUwOjA3WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMS0zMFQyMTo1MDowN1oiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjowMzcyYTBmZTAwNTIzOWZiNmM2MDU1MWIzNDJkYThjZjc2ZGU2YzJlYjMxNzZjMTY1NDZkMTNmZDE1MjY3NTMyIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMS0zMFQyMTo1MDowN1oiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
       "repoDigests": [
-        "ghcr.io/conduktor/base-monitoring@sha256:9a89dd3c120c998c41f784af4bb17ef0b5fea59886f05a9c09344443891c30c0"
+        "ghcr.io/conduktor/base-monitoring@sha256:3120d82006497edf76310c92af1d39c363c229985d6803d338dbd94a88773b19"
       ],
       "architecture": "amd64",
       "os": "linux",
       "labels": {
         "org.opencontainers.image.authors": "Conduktor <support@conduktor.io>",
-        "org.opencontainers.image.created": "2026-11-29T08:05:45Z",
+        "org.opencontainers.image.created": "2026-11-30T21:50:07Z",
         "org.opencontainers.image.description": "Minimal glibc/Wolfi base image with Conduktor's Prometheus and Cortex builds plus supervisord.",
         "org.opencontainers.image.licenses": "Apache-2.0",
         "org.opencontainers.image.source": "https://github.com/conduktor/container-images",
@@ -7279,7 +7279,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-63tH7N/output",
+      "file": "/tmp/grype-m0K6IC/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,
