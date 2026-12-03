@@ -2,15 +2,15 @@
   "matches": [
     {
       "vulnerability": {
-        "id": "CVE-2026-124024",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
+        "id": "CVE-2026-121758",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
+          "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
+          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
         ],
-        "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+        "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
         "cvss": [
           {
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
@@ -27,15 +27,15 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-124024",
-            "epss": 0.00412,
-            "percentile": 0.27082,
-            "date": "2026-11-30"
+            "cve": "CVE-2026-121758",
+            "epss": 0.00455,
+            "percentile": 0.41206,
+            "date": "2026-12-01"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-124024",
+            "cve": "CVE-2026-121758",
             "cwe": "CWE-126",
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
             "type": "Secondary"
@@ -46,7 +46,7 @@
           "state": ""
         },
         "advisories": [],
-        "risk": 0.22454000000000002
+        "risk": 0.24797500000000003
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -64,8 +64,8 @@
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-124024",
-            "versionConstraint": ">= 2.3.3, <= 2.44 (unknown)",
+            "vulnerabilityID": "CVE-2026-121758",
+            "versionConstraint": ">= 2.2, <= 2.44 (unknown)",
             "cpes": [
               "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
             ]
@@ -225,15 +225,15 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-121758",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
+        "id": "CVE-2026-124024",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
+          "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
+          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
         ],
-        "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+        "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
         "cvss": [
           {
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
@@ -250,15 +250,15 @@
         ],
         "epss": [
           {
-            "cve": "CVE-2026-121758",
-            "epss": 0.00412,
-            "percentile": 0.27079,
-            "date": "2026-11-30"
+            "cve": "CVE-2026-124024",
+            "epss": 0.00455,
+            "percentile": 0.41206,
+            "date": "2026-12-01"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-121758",
+            "cve": "CVE-2026-124024",
             "cwe": "CWE-126",
             "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
             "type": "Secondary"
@@ -269,7 +269,7 @@
           "state": ""
         },
         "advisories": [],
-        "risk": 0.22454000000000002
+        "risk": 0.24797500000000003
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -287,8 +287,8 @@
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-121758",
-            "versionConstraint": ">= 2.2, <= 2.44 (unknown)",
+            "vulnerabilityID": "CVE-2026-124024",
+            "versionConstraint": ">= 2.3.3, <= 2.44 (unknown)",
             "cpes": [
               "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
             ]
@@ -476,9 +476,9 @@
         "epss": [
           {
             "cve": "CVE-2026-126765",
-            "epss": 0.00443,
-            "percentile": 0.30394,
-            "date": "2026-11-30"
+            "epss": 0.00452,
+            "percentile": 0.40953,
+            "date": "2026-12-01"
           }
         ],
         "cwes": [
@@ -494,7 +494,7 @@
           "state": ""
         },
         "advisories": [],
-        "risk": 0.14840499999999998
+        "risk": 0.15141999999999997
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -718,7 +718,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-LT253o/output",
+      "file": "/tmp/grype-rLRFV0/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,
