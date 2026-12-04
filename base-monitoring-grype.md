@@ -11,27 +11,11 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 3 | 18 | 2 | 27 |
+| 0 | 0 | 5 | 2 | 8 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
-| :orange_circle: high | [`GO-2026-6860`](https://go.dev/cl/849365) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :orange_circle: high | [`GO-2026-6860`](https://go.dev/cl/849365) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :orange_circle: high | [`GO-2026-6860`](https://go.dev/cl/849365) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :yellow_circle: medium | [`GHSA-j6qf-3m9c-vwj3`](https://github.com/advisories/GHSA-j6qf-3m9c-vwj3) | `github.com/go-chi/chi/v5` | `v5.3.0` | `5.4.0` |
-| :yellow_circle: medium | [`GO-2026-6975`](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj) | `go.opentelemetry.io/otel` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GO-2026-6975`](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj) | `go.opentelemetry.io/otel` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GO-2026-6975`](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj) | `go.opentelemetry.io/otel` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GHSA-q7gw-24fr-5p69`](https://github.com/advisories/GHSA-q7gw-24fr-5p69) | `go.opentelemetry.io/otel/sdk` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GHSA-q7gw-24fr-5p69`](https://github.com/advisories/GHSA-q7gw-24fr-5p69) | `go.opentelemetry.io/otel/sdk` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GHSA-q7gw-24fr-5p69`](https://github.com/advisories/GHSA-q7gw-24fr-5p69) | `go.opentelemetry.io/otel/trace` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GHSA-q7gw-24fr-5p69`](https://github.com/advisories/GHSA-q7gw-24fr-5p69) | `go.opentelemetry.io/otel/trace` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GHSA-q7gw-24fr-5p69`](https://github.com/advisories/GHSA-q7gw-24fr-5p69) | `go.opentelemetry.io/otel/trace` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`GO-2026-6866`](https://go.dev/cl/855121) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :yellow_circle: medium | [`GO-2026-6866`](https://go.dev/cl/855121) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :yellow_circle: medium | [`GO-2026-6866`](https://go.dev/cl/855121) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
 | :yellow_circle: medium | [`CVE-2025-15367`](https://nvd.nist.gov/vuln/detail/CVE-2025-15367) | `python-3.13` | `3.13.18_git20261130-r0` | — |
-| :yellow_circle: medium | [`CVE-2026-107784`](https://nvd.nist.gov/vuln/detail/CVE-2026-107784) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-115559`](https://nvd.nist.gov/vuln/detail/CVE-2026-115559) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-115791`](https://nvd.nist.gov/vuln/detail/CVE-2026-115791) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-116566`](https://nvd.nist.gov/vuln/detail/CVE-2026-116566) | `python-3.13` | `3.13.18_git20261130-r0` | — |
@@ -39,6 +23,3 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 | :white_circle: low | [`CVE-2026-103995`](https://nvd.nist.gov/vuln/detail/CVE-2026-103995) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :white_circle: low | [`CVE-2026-16052`](https://nvd.nist.gov/vuln/detail/CVE-2026-16052) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :black_circle: negligible | [`CVE-2026-19552`](https://nvd.nist.gov/vuln/detail/CVE-2026-19552) | `python-3.13` | `3.13.18_git20261130-r0` | — |
-| :black_circle: unknown | [`GO-2026-5932`](https://go.dev/issue/44226) | `golang.org/x/crypto` | `v0.58.0` | `0.58.1-0.20261009181718-2f1f834330b2` |
-| :black_circle: unknown | [`GO-2026-5932`](https://go.dev/issue/44226) | `golang.org/x/crypto` | `v0.58.0` | `0.58.1-0.20261009181718-2f1f834330b2` |
-| :black_circle: unknown | [`GO-2026-5932`](https://go.dev/issue/44226) | `golang.org/x/crypto` | `v0.58.0` | `0.58.1-0.20261009181718-2f1f834330b2` |

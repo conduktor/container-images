@@ -11,21 +11,9 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 3 | 11 | 0 | 14 |
+| 0 | 0 | 2 | 0 | 2 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
-| :orange_circle: high | [`CVE-2026-78661`](https://avd.aquasec.com/nvd/cve-2026-78661) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :orange_circle: high | [`CVE-2026-78661`](https://avd.aquasec.com/nvd/cve-2026-78661) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :orange_circle: high | [`CVE-2026-78661`](https://avd.aquasec.com/nvd/cve-2026-78661) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :yellow_circle: medium | [`CVE-2026-114437`](https://avd.aquasec.com/nvd/cve-2026-114437) | `github.com/go-chi/chi/v5` | `v5.3.0` | `5.4.0` |
 | :yellow_circle: medium | [`CVE-2026-40179`](https://avd.aquasec.com/nvd/cve-2026-40179) | `github.com/prometheus/prometheus` | `3.8.1` | `3.5.2, 3.11.2, 0.311.2-0.20260410083055-07c6232d159b` |
 | :yellow_circle: medium | [`CVE-2026-40179`](https://avd.aquasec.com/nvd/cve-2026-40179) | `github.com/prometheus/prometheus` | `3.8.1` | `3.5.2, 3.11.2, 0.311.2-0.20260410083055-07c6232d159b` |
-| :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/sdk` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/sdk` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/trace` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/trace` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/trace` | `v1.45.0` | `1.47.0` |
-| :yellow_circle: medium | [`CVE-2026-97045`](https://avd.aquasec.com/nvd/cve-2026-97045) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :yellow_circle: medium | [`CVE-2026-97045`](https://avd.aquasec.com/nvd/cve-2026-97045) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
-| :yellow_circle: medium | [`CVE-2026-97045`](https://avd.aquasec.com/nvd/cve-2026-97045) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
