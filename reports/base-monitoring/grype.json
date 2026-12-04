@@ -29,8 +29,8 @@
           {
             "cve": "CVE-2026-107784",
             "epss": 0.01198,
-            "percentile": 0.68995,
-            "date": "2026-12-01"
+            "percentile": 0.69033,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -107,7 +107,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -219,8 +219,8 @@
           {
             "cve": "CVE-2026-78661",
             "epss": 0.00481,
-            "percentile": 0.43108,
-            "date": "2026-12-01"
+            "percentile": 0.43106,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -278,161 +278,8 @@
             {
               "cve": "CVE-2026-78661",
               "epss": 0.00481,
-              "percentile": 0.43108,
-              "date": "2026-12-01"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-78661",
-              "cwe": "CWE-407",
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "govulndb:language:go",
-            "package": {
-              "name": "golang.org/x/net",
-              "version": "v0.61.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GO-2026-6860",
-            "versionConstraint": "<0.62.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "0.62.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "fb64896702246c55",
-        "name": "golang.org/x/net",
-        "version": "v0.61.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/opt/monitoring/cortex/cortex",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
-        ],
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "mainModule": "github.com/cortexproject/cortex"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GO-2026-6860",
-        "dataSource": "https://go.dev/cl/849365",
-        "namespace": "govulndb:language:go",
-        "severity": "High",
-        "urls": [
-          "https://go.dev/issue/82224",
-          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
-        ],
-        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-        "cvss": [
-          {
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-            "metrics": {
-              "baseScore": 7.5,
-              "exploitabilityScore": 3.9,
-              "impactScore": 3.6
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-78661",
-            "epss": 0.00481,
-            "percentile": 0.43108,
-            "date": "2026-12-01"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-78661",
-            "cwe": "CWE-407",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "0.62.0"
-          ],
-          "state": "fixed",
-          "available": [
-            {
-              "version": "0.62.0",
-              "date": "2026-10-27",
-              "kind": "advisory"
-            }
-          ]
-        },
-        "advisories": [],
-        "risk": 0.36075
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-78661",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
-          "namespace": "nvd:cpe",
-          "severity": "High",
-          "urls": [
-            "https://go.dev/cl/849365",
-            "https://go.dev/issue/82224",
-            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
-            "https://pkg.go.dev/vuln/GO-2026-6860"
-          ],
-          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
-          "cvss": [
-            {
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-              "metrics": {
-                "baseScore": 7.5,
-                "exploitabilityScore": 3.9,
-                "impactScore": 3.6
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-78661",
-              "epss": 0.00481,
-              "percentile": 0.43108,
-              "date": "2026-12-01"
+              "percentile": 0.43106,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -474,7 +321,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -526,8 +373,8 @@
           {
             "cve": "CVE-2026-78661",
             "epss": 0.00481,
-            "percentile": 0.43108,
-            "date": "2026-12-01"
+            "percentile": 0.43106,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -585,8 +432,8 @@
             {
               "cve": "CVE-2026-78661",
               "epss": 0.00481,
-              "percentile": 0.43108,
-              "date": "2026-12-01"
+              "percentile": 0.43106,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -628,7 +475,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -648,6 +495,159 @@
           "architecture": "amd64",
           "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
           "mainModule": "github.com/prometheus/prometheus"
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GO-2026-6860",
+        "dataSource": "https://go.dev/cl/849365",
+        "namespace": "govulndb:language:go",
+        "severity": "High",
+        "urls": [
+          "https://go.dev/issue/82224",
+          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        ],
+        "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies.\n\nAccumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+        "cvss": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "metrics": {
+              "baseScore": 7.5,
+              "exploitabilityScore": 3.9,
+              "impactScore": 3.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-78661",
+            "epss": 0.00481,
+            "percentile": 0.43106,
+            "date": "2026-12-02"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-78661",
+            "cwe": "CWE-407",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "0.62.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "0.62.0",
+              "date": "2026-10-27",
+              "kind": "advisory"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.36075
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-78661",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-78661",
+          "namespace": "nvd:cpe",
+          "severity": "High",
+          "urls": [
+            "https://go.dev/cl/849365",
+            "https://go.dev/issue/82224",
+            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
+            "https://pkg.go.dev/vuln/GO-2026-6860"
+          ],
+          "description": "When coalescing adjacent text nodes in addText and fosterParent, appending to an existing TextNode's Data via string concatenation (n.Data += text) reallocated and copied the accumulated string on every token. Inputs containing many short text runs separated by ignored end tags (such as \"a</x>\") caused O(n^2) allocations and byte copies. Accumulate coalesced text in per-node byte slices during parsing and materialize Data strings once at the end of parse.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+              "metrics": {
+                "baseScore": 7.5,
+                "exploitabilityScore": 3.9,
+                "impactScore": 3.6
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-78661",
+              "epss": 0.00481,
+              "percentile": 0.43106,
+              "date": "2026-12-02"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-78661",
+              "cwe": "CWE-407",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
+          "searchedBy": {
+            "language": "go",
+            "namespace": "govulndb:language:go",
+            "package": {
+              "name": "golang.org/x/net",
+              "version": "v0.61.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GO-2026-6860",
+            "versionConstraint": "<0.62.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "0.62.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "fb64896702246c55",
+        "name": "golang.org/x/net",
+        "version": "v0.61.0",
+        "type": "go-module",
+        "locations": [
+          {
+            "path": "/opt/monitoring/cortex/cortex",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
+            "accessPath": "/opt/monitoring/cortex/cortex",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "go",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
+        ],
+        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
+        "metadata": {
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "mainModule": "github.com/cortexproject/cortex"
         }
       }
     },
@@ -682,8 +682,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00536,
-            "percentile": 0.46661,
-            "date": "2026-12-01"
+            "percentile": 0.46669,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -748,8 +748,176 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00536,
-              "percentile": 0.46661,
-              "date": "2026-12-01"
+              "percentile": 0.46669,
+              "date": "2026-12-02"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-128085",
+              "cwe": "CWE-135",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2026-128085",
+              "cwe": "CWE-770",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
+          "searchedBy": {
+            "language": "go",
+            "namespace": "github:language:go",
+            "package": {
+              "name": "go.opentelemetry.io/otel/sdk",
+              "version": "v1.45.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GHSA-q7gw-24fr-5p69",
+            "versionConstraint": ">=1.33.0,<1.47.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "1.47.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "77ac17c501e35dd7",
+        "name": "go.opentelemetry.io/otel/sdk",
+        "version": "v1.45.0",
+        "type": "go-module",
+        "locations": [
+          {
+            "path": "/opt/monitoring/cortex/cortex",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
+            "accessPath": "/opt/monitoring/cortex/cortex",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "go",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:otel:sdk:v1.45.0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.45.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
+        "metadata": {
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "mainModule": "github.com/cortexproject/cortex"
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GHSA-q7gw-24fr-5p69",
+        "dataSource": "https://github.com/advisories/GHSA-q7gw-24fr-5p69",
+        "namespace": "github:language:go",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
+          "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0"
+        ],
+        "description": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
+        "cvss": [
+          {
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "metrics": {
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-128085",
+            "epss": 0.00536,
+            "percentile": 0.46669,
+            "date": "2026-12-02"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-128085",
+            "cwe": "CWE-135",
+            "source": "security-advisories@github.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2026-128085",
+            "cwe": "CWE-770",
+            "source": "security-advisories@github.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "1.47.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.47.0",
+              "date": "2026-11-14",
+              "kind": "first-observed"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.27604
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-128085",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-128085",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69"
+          ],
+          "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
+          "cvss": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-128085",
+              "epss": 0.00536,
+              "percentile": 0.46669,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -797,7 +965,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -851,8 +1019,8 @@
           {
             "cve": "CVE-2026-128085",
             "epss": 0.00536,
-            "percentile": 0.46661,
-            "date": "2026-12-01"
+            "percentile": 0.46669,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -917,514 +1085,8 @@
             {
               "cve": "CVE-2026-128085",
               "epss": 0.00536,
-              "percentile": 0.46661,
-              "date": "2026-12-01"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-128085",
-              "cwe": "CWE-135",
-              "source": "security-advisories@github.com",
-              "type": "Secondary"
-            },
-            {
-              "cve": "CVE-2026-128085",
-              "cwe": "CWE-770",
-              "source": "security-advisories@github.com",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "github:language:go",
-            "package": {
-              "name": "go.opentelemetry.io/otel/sdk",
-              "version": "v1.45.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GHSA-q7gw-24fr-5p69",
-            "versionConstraint": ">=1.33.0,<1.47.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "1.47.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "77ac17c501e35dd7",
-        "name": "go.opentelemetry.io/otel/sdk",
-        "version": "v1.45.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/opt/monitoring/cortex/cortex",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:otel:sdk:v1.45.0:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:golang/go.opentelemetry.io/otel/sdk@v1.45.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "mainModule": "github.com/cortexproject/cortex"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GHSA-q7gw-24fr-5p69",
-        "dataSource": "https://github.com/advisories/GHSA-q7gw-24fr-5p69",
-        "namespace": "github:language:go",
-        "severity": "Medium",
-        "urls": [
-          "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
-          "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0"
-        ],
-        "description": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
-        "cvss": [
-          {
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "metrics": {
-              "baseScore": 5.3,
-              "exploitabilityScore": 3.9,
-              "impactScore": 1.5
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-128085",
-            "epss": 0.00536,
-            "percentile": 0.46661,
-            "date": "2026-12-01"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-128085",
-            "cwe": "CWE-135",
-            "source": "security-advisories@github.com",
-            "type": "Secondary"
-          },
-          {
-            "cve": "CVE-2026-128085",
-            "cwe": "CWE-770",
-            "source": "security-advisories@github.com",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "1.47.0"
-          ],
-          "state": "fixed",
-          "available": [
-            {
-              "version": "1.47.0",
-              "date": "2026-11-14",
-              "kind": "first-observed"
-            }
-          ]
-        },
-        "advisories": [],
-        "risk": 0.27604
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-128085",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-128085",
-          "namespace": "nvd:cpe",
-          "severity": "Medium",
-          "urls": [
-            "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69"
-          ],
-          "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
-          "cvss": [
-            {
-              "source": "security-advisories@github.com",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-              "metrics": {
-                "baseScore": 5.3,
-                "exploitabilityScore": 3.9,
-                "impactScore": 1.5
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-128085",
-              "epss": 0.00536,
-              "percentile": 0.46661,
-              "date": "2026-12-01"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-128085",
-              "cwe": "CWE-135",
-              "source": "security-advisories@github.com",
-              "type": "Secondary"
-            },
-            {
-              "cve": "CVE-2026-128085",
-              "cwe": "CWE-770",
-              "source": "security-advisories@github.com",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "github:language:go",
-            "package": {
-              "name": "go.opentelemetry.io/otel/trace",
-              "version": "v1.45.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GHSA-q7gw-24fr-5p69",
-            "versionConstraint": ">=1.35.0,<1.47.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "1.47.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "966875bf3af59a2e",
-        "name": "go.opentelemetry.io/otel/trace",
-        "version": "v1.45.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/opt/monitoring/prometheus/promtool",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:otel:trace:v1.45.0:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.45.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "h1Digest": "h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=",
-          "mainModule": "github.com/prometheus/prometheus"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GHSA-q7gw-24fr-5p69",
-        "dataSource": "https://github.com/advisories/GHSA-q7gw-24fr-5p69",
-        "namespace": "github:language:go",
-        "severity": "Medium",
-        "urls": [
-          "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
-          "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0"
-        ],
-        "description": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
-        "cvss": [
-          {
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "metrics": {
-              "baseScore": 5.3,
-              "exploitabilityScore": 3.9,
-              "impactScore": 1.5
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-128085",
-            "epss": 0.00536,
-            "percentile": 0.46661,
-            "date": "2026-12-01"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-128085",
-            "cwe": "CWE-135",
-            "source": "security-advisories@github.com",
-            "type": "Secondary"
-          },
-          {
-            "cve": "CVE-2026-128085",
-            "cwe": "CWE-770",
-            "source": "security-advisories@github.com",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "1.47.0"
-          ],
-          "state": "fixed",
-          "available": [
-            {
-              "version": "1.47.0",
-              "date": "2026-11-14",
-              "kind": "first-observed"
-            }
-          ]
-        },
-        "advisories": [],
-        "risk": 0.27604
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-128085",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-128085",
-          "namespace": "nvd:cpe",
-          "severity": "Medium",
-          "urls": [
-            "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69"
-          ],
-          "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
-          "cvss": [
-            {
-              "source": "security-advisories@github.com",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-              "metrics": {
-                "baseScore": 5.3,
-                "exploitabilityScore": 3.9,
-                "impactScore": 1.5
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-128085",
-              "epss": 0.00536,
-              "percentile": 0.46661,
-              "date": "2026-12-01"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-128085",
-              "cwe": "CWE-135",
-              "source": "security-advisories@github.com",
-              "type": "Secondary"
-            },
-            {
-              "cve": "CVE-2026-128085",
-              "cwe": "CWE-770",
-              "source": "security-advisories@github.com",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "github:language:go",
-            "package": {
-              "name": "go.opentelemetry.io/otel/trace",
-              "version": "v1.45.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GHSA-q7gw-24fr-5p69",
-            "versionConstraint": ">=1.35.0,<1.47.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "1.47.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "1280ca00fb015037",
-        "name": "go.opentelemetry.io/otel/trace",
-        "version": "v1.45.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/opt/monitoring/prometheus/prometheus",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:otel:trace:v1.45.0:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.45.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "h1Digest": "h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=",
-          "mainModule": "github.com/prometheus/prometheus"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GHSA-q7gw-24fr-5p69",
-        "dataSource": "https://github.com/advisories/GHSA-q7gw-24fr-5p69",
-        "namespace": "github:language:go",
-        "severity": "Medium",
-        "urls": [
-          "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
-          "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
-          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0"
-        ],
-        "description": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
-        "cvss": [
-          {
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "metrics": {
-              "baseScore": 5.3,
-              "exploitabilityScore": 3.9,
-              "impactScore": 1.5
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-128085",
-            "epss": 0.00536,
-            "percentile": 0.46661,
-            "date": "2026-12-01"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-128085",
-            "cwe": "CWE-135",
-            "source": "security-advisories@github.com",
-            "type": "Secondary"
-          },
-          {
-            "cve": "CVE-2026-128085",
-            "cwe": "CWE-770",
-            "source": "security-advisories@github.com",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "1.47.0"
-          ],
-          "state": "fixed",
-          "available": [
-            {
-              "version": "1.47.0",
-              "date": "2026-11-14",
-              "kind": "first-observed"
-            }
-          ]
-        },
-        "advisories": [],
-        "risk": 0.27604
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-128085",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-128085",
-          "namespace": "nvd:cpe",
-          "severity": "Medium",
-          "urls": [
-            "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0",
-            "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69"
-          ],
-          "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
-          "cvss": [
-            {
-              "source": "security-advisories@github.com",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-              "metrics": {
-                "baseScore": 5.3,
-                "exploitabilityScore": 3.9,
-                "impactScore": 1.5
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-128085",
-              "epss": 0.00536,
-              "percentile": 0.46661,
-              "date": "2026-12-01"
+              "percentile": 0.46669,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -1472,7 +1134,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -1496,447 +1158,339 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-121758",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-121758",
-        "namespace": "nvd:cpe",
+        "id": "GHSA-q7gw-24fr-5p69",
+        "dataSource": "https://github.com/advisories/GHSA-q7gw-24fr-5p69",
+        "namespace": "github:language:go",
         "severity": "Medium",
         "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34774",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00230"
+          "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
+          "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0"
         ],
-        "description": "Converting crafted ISO-2022-CN-EXT input in the GNU C Library version 2.2 through 2.44 may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen the ISO-2022-CN-EXT decoder encounters an invalid input byte sequence like '\\x0e' it ends up advancing the pointer tracking the read buffer position twice.  If this sequence is at the end of the input buffer, the decoder may then end up reading past the bounds of the input buffer.  To exploit this, the input and encoding needs to be attacker controlled.",
+        "description": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
         "cvss": [
           {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
             "type": "Secondary",
             "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
             "metrics": {
-              "baseScore": 5.9,
-              "exploitabilityScore": 2.3,
-              "impactScore": 3.6
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
             },
             "vendorMetadata": {}
           }
         ],
         "epss": [
           {
-            "cve": "CVE-2026-121758",
-            "epss": 0.00455,
-            "percentile": 0.41206,
-            "date": "2026-12-01"
+            "cve": "CVE-2026-128085",
+            "epss": 0.00536,
+            "percentile": 0.46669,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-121758",
-            "cwe": "CWE-126",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
+            "cve": "CVE-2026-128085",
+            "cwe": "CWE-135",
+            "source": "security-advisories@github.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2026-128085",
+            "cwe": "CWE-770",
+            "source": "security-advisories@github.com",
             "type": "Secondary"
           }
         ],
         "fix": {
-          "versions": [],
-          "state": ""
+          "versions": [
+            "1.47.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.47.0",
+              "date": "2026-11-14",
+              "kind": "first-observed"
+            }
+          ]
         },
         "advisories": [],
-        "risk": 0.24797500000000003
+        "risk": 0.27604
       },
-      "relatedVulnerabilities": [],
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-128085",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-128085",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69"
+          ],
+          "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
+          "cvss": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-128085",
+              "epss": 0.00536,
+              "percentile": 0.46669,
+              "date": "2026-12-02"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-128085",
+              "cwe": "CWE-135",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2026-128085",
+              "cwe": "CWE-770",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
       "matchDetails": [
         {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
           "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
+            "language": "go",
+            "namespace": "github:language:go",
             "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r31"
+              "name": "go.opentelemetry.io/otel/trace",
+              "version": "v1.45.0"
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-121758",
-            "versionConstraint": ">= 2.2, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
+            "vulnerabilityID": "GHSA-q7gw-24fr-5p69",
+            "versionConstraint": ">=1.35.0,<1.47.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "1.47.0"
           }
         }
       ],
       "artifact": {
-        "id": "d84bb9b1cffca8bb",
-        "name": "glibc-2.44",
-        "version": "2.44-r31",
-        "type": "apk",
+        "id": "1280ca00fb015037",
+        "name": "go.opentelemetry.io/otel/trace",
+        "version": "v1.45.0",
+        "type": "go-module",
         "locations": [
           {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/usr/lib/apk/db/installed",
+            "path": "/opt/monitoring/prometheus/prometheus",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
+            "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
             }
           }
         ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
+        "language": "go",
+        "licenses": [],
         "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r31:*:*:*:*:*:*:*"
+          "cpe:2.3:a:otel:trace:v1.45.0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.45.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
         "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r31.spdx.json"
-            }
-          ]
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "h1Digest": "h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=",
+          "mainModule": "github.com/prometheus/prometheus"
         }
       }
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-124024",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-124024",
-        "namespace": "nvd:cpe",
+        "id": "GHSA-q7gw-24fr-5p69",
+        "dataSource": "https://github.com/advisories/GHSA-q7gw-24fr-5p69",
+        "namespace": "github:language:go",
         "severity": "Medium",
         "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34914",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-00231"
+          "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69",
+          "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
+          "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0"
         ],
-        "description": "Converting crafted input from UCS-4 to IBM1390 or IBM1399 character encoding, in the GNU C Library version 2.3.3 and later may result in the converter reading past the end of the input buffer, causing the calling application to crash.\n\nWhen converting from UCS-4, these encoders may encounter a combining base such as U+00E6 and jump ahead by 4 bytes to check the next UCS-4 code point.  The check for end of buffer however does not account for this, which may result in a buffer overread if the following code point has less than 4 bytes remaining.  Exploitation of this bug not only requires attacker control of input and encoding, but also strict control over layout of the input in memory.",
+        "description": "opentelemetry-go: AttributeValueLengthLimit is fully bypassed by attribute values composed of valid U+FFFD runes",
         "cvss": [
           {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
             "type": "Secondary",
             "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
             "metrics": {
-              "baseScore": 5.9,
-              "exploitabilityScore": 2.3,
-              "impactScore": 3.6
+              "baseScore": 5.3,
+              "exploitabilityScore": 3.9,
+              "impactScore": 1.5
             },
             "vendorMetadata": {}
           }
         ],
         "epss": [
           {
-            "cve": "CVE-2026-124024",
-            "epss": 0.00455,
-            "percentile": 0.41206,
-            "date": "2026-12-01"
+            "cve": "CVE-2026-128085",
+            "epss": 0.00536,
+            "percentile": 0.46669,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
           {
-            "cve": "CVE-2026-124024",
-            "cwe": "CWE-126",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
+            "cve": "CVE-2026-128085",
+            "cwe": "CWE-135",
+            "source": "security-advisories@github.com",
+            "type": "Secondary"
+          },
+          {
+            "cve": "CVE-2026-128085",
+            "cwe": "CWE-770",
+            "source": "security-advisories@github.com",
             "type": "Secondary"
           }
         ],
         "fix": {
-          "versions": [],
-          "state": ""
+          "versions": [
+            "1.47.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "1.47.0",
+              "date": "2026-11-14",
+              "kind": "first-observed"
+            }
+          ]
         },
         "advisories": [],
-        "risk": 0.24797500000000003
+        "risk": 0.27604
       },
-      "relatedVulnerabilities": [],
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-128085",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-128085",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://github.com/open-telemetry/opentelemetry-go/commit/017b08c7f1018b619991aaf6b2299d4beb9da1d3",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/log/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/sdk/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/releases/tag/trace/v1.47.0",
+            "https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-q7gw-24fr-5p69"
+          ],
+          "description": "OpenTelemetry-Go is the Go implementation of OpenTelemetry. From SDK version 1.33.0, SDK log version 0.9.0, and trace version 1.35.0 until version 1.47.0, the AttributeValueLengthLimit and WithAttributeValueLengthLimit truncation paths in sdk/internal/attrnorm, sdk/log/internal/attrnorm, and trace/auto.go do not count valid U+FFFD replacement characters. This is a distinct incomplete-fix defect in the replacement truncation code introduced by the remediation for CVE-2026-81869. Values composed of or dominated by those characters can therefore exceed the configured character and memory bound in span, log-record, and auto-instrumentation trace attributes. Attacker-controlled telemetry attributes can increase retained memory and pipeline pressure, while confidentiality and integrity are not affected. This issue is fixed in version 1.47.0.",
+          "cvss": [
+            {
+              "source": "security-advisories@github.com",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+              "metrics": {
+                "baseScore": 5.3,
+                "exploitabilityScore": 3.9,
+                "impactScore": 1.5
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-128085",
+              "epss": 0.00536,
+              "percentile": 0.46669,
+              "date": "2026-12-02"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-128085",
+              "cwe": "CWE-135",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            },
+            {
+              "cve": "CVE-2026-128085",
+              "cwe": "CWE-770",
+              "source": "security-advisories@github.com",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
       "matchDetails": [
         {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
           "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
+            "language": "go",
+            "namespace": "github:language:go",
             "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r31"
+              "name": "go.opentelemetry.io/otel/trace",
+              "version": "v1.45.0"
             }
           },
           "found": {
-            "vulnerabilityID": "CVE-2026-124024",
-            "versionConstraint": ">= 2.3.3, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
+            "vulnerabilityID": "GHSA-q7gw-24fr-5p69",
+            "versionConstraint": ">=1.35.0,<1.47.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "1.47.0"
           }
         }
       ],
       "artifact": {
-        "id": "d84bb9b1cffca8bb",
-        "name": "glibc-2.44",
-        "version": "2.44-r31",
-        "type": "apk",
+        "id": "966875bf3af59a2e",
+        "name": "go.opentelemetry.io/otel/trace",
+        "version": "v1.45.0",
+        "type": "go-module",
         "locations": [
           {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/usr/lib/apk/db/installed",
+            "path": "/opt/monitoring/prometheus/promtool",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
+            "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
             }
           }
         ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
+        "language": "go",
+        "licenses": [],
         "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r31:*:*:*:*:*:*:*"
+          "cpe:2.3:a:otel:trace:v1.45.0:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
+        "purl": "pkg:golang/go.opentelemetry.io/otel/trace@v1.45.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
         "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r31.spdx.json"
-            }
-          ]
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "h1Digest": "h1:l/mP6Uv7oNO7/TblbhpbgMidxhq1uO/rPsikOyVhxag=",
+          "mainModule": "github.com/prometheus/prometheus"
         }
       }
     },
@@ -1970,8 +1524,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00462,
-            "percentile": 0.4173,
-            "date": "2026-12-01"
+            "percentile": 0.41719,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -2035,8 +1589,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00462,
-              "percentile": 0.4173,
-              "date": "2026-12-01"
+              "percentile": 0.41719,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -2083,8 +1637,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00462,
-              "percentile": 0.4173,
-              "date": "2026-12-01"
+              "percentile": 0.41719,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -2132,7 +1686,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -2183,8 +1737,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00462,
-            "percentile": 0.4173,
-            "date": "2026-12-01"
+            "percentile": 0.41719,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -2248,8 +1802,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00462,
-              "percentile": 0.4173,
-              "date": "2026-12-01"
+              "percentile": 0.41719,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -2296,8 +1850,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00462,
-              "percentile": 0.4173,
-              "date": "2026-12-01"
+              "percentile": 0.41719,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -2345,7 +1899,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -2396,8 +1950,8 @@
           {
             "cve": "CVE-2026-128086",
             "epss": 0.00462,
-            "percentile": 0.4173,
-            "date": "2026-12-01"
+            "percentile": 0.41719,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -2461,8 +2015,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00462,
-              "percentile": 0.4173,
-              "date": "2026-12-01"
+              "percentile": 0.41719,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -2509,8 +2063,8 @@
             {
               "cve": "CVE-2026-128086",
               "epss": 0.00462,
-              "percentile": 0.4173,
-              "date": "2026-12-01"
+              "percentile": 0.41719,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -2558,7 +2112,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -2607,8 +2161,8 @@
           {
             "cve": "CVE-2025-15367",
             "epss": 0.00377,
-            "percentile": 0.33755,
-            "date": "2026-12-01"
+            "percentile": 0.33733,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -2679,7 +2233,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2791,8 +2345,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00322,
-            "percentile": 0.27194,
-            "date": "2026-12-01"
+            "percentile": 0.27161,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -2850,162 +2404,8 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00322,
-              "percentile": 0.27194,
-              "date": "2026-12-01"
-            }
-          ],
-          "cwes": [
-            {
-              "cve": "CVE-2026-97045",
-              "cwe": "CWE-79",
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary"
-            }
-          ]
-        }
-      ],
-      "matchDetails": [
-        {
-          "type": "exact-direct-match",
-          "matcher": "go-module-matcher",
-          "searchedBy": {
-            "language": "go",
-            "namespace": "govulndb:language:go",
-            "package": {
-              "name": "golang.org/x/net",
-              "version": "v0.61.0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "GO-2026-6866",
-            "versionConstraint": "<0.62.0 (go)"
-          },
-          "fix": {
-            "suggestedVersion": "0.62.0"
-          }
-        }
-      ],
-      "artifact": {
-        "id": "d3d8a33d2e9ce5e3",
-        "name": "golang.org/x/net",
-        "version": "v0.61.0",
-        "type": "go-module",
-        "locations": [
-          {
-            "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/opt/monitoring/prometheus/promtool",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "go",
-        "licenses": [],
-        "cpes": [
-          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
-        ],
-        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
-        "upstreams": [],
-        "metadataType": "GolangBinMetadata",
-        "metadata": {
-          "goCompiledVersion": "go1.26.11",
-          "architecture": "amd64",
-          "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
-          "mainModule": "github.com/prometheus/prometheus"
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "GO-2026-6866",
-        "dataSource": "https://go.dev/cl/855121",
-        "namespace": "govulndb:language:go",
-        "severity": "Medium",
-        "urls": [
-          "https://go.dev/issue/82622",
-          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
-        ],
-        "description": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> fostered under <mtext>), causing a parser to resolve the subtree in a different foreign namespace upon re-parsing the rendered output.\n\nContinue walking the full ancestor chain and verify that every transition from a non-empty namespace occurs at an HTML integration point before emitting literal text.",
-        "cvss": [
-          {
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-            "metrics": {
-              "baseScore": 6.1,
-              "exploitabilityScore": 2.9,
-              "impactScore": 2.8
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-97045",
-            "epss": 0.00322,
-            "percentile": 0.27194,
-            "date": "2026-12-01"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-97045",
-            "cwe": "CWE-79",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [
-            "0.62.0"
-          ],
-          "state": "fixed",
-          "available": [
-            {
-              "version": "0.62.0",
-              "date": "2026-10-27",
-              "kind": "advisory"
-            }
-          ]
-        },
-        "advisories": [],
-        "risk": 0.17871
-      },
-      "relatedVulnerabilities": [
-        {
-          "id": "CVE-2026-97045",
-          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-97045",
-          "namespace": "nvd:cpe",
-          "severity": "Medium",
-          "urls": [
-            "https://go.dev/cl/855121",
-            "https://go.dev/issue/82622",
-            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
-            "https://pkg.go.dev/vuln/GO-2026-6866"
-          ],
-          "description": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> fostered under <mtext>), causing a parser to resolve the subtree in a different foreign namespace upon re-parsing the rendered output. Continue walking the full ancestor chain and verify that every transition from a non-empty namespace occurs at an HTML integration point before emitting literal text.",
-          "cvss": [
-            {
-              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-              "type": "Secondary",
-              "version": "3.1",
-              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-              "metrics": {
-                "baseScore": 6.1,
-                "exploitabilityScore": 2.9,
-                "impactScore": 2.8
-              },
-              "vendorMetadata": {}
-            }
-          ],
-          "epss": [
-            {
-              "cve": "CVE-2026-97045",
-              "epss": 0.00322,
-              "percentile": 0.27194,
-              "date": "2026-12-01"
+              "percentile": 0.27161,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -3047,7 +2447,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -3099,8 +2499,8 @@
           {
             "cve": "CVE-2026-97045",
             "epss": 0.00322,
-            "percentile": 0.27194,
-            "date": "2026-12-01"
+            "percentile": 0.27161,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -3158,8 +2558,162 @@
             {
               "cve": "CVE-2026-97045",
               "epss": 0.00322,
-              "percentile": 0.27194,
-              "date": "2026-12-01"
+              "percentile": 0.27161,
+              "date": "2026-12-02"
+            }
+          ],
+          "cwes": [
+            {
+              "cve": "CVE-2026-97045",
+              "cwe": "CWE-79",
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary"
+            }
+          ]
+        }
+      ],
+      "matchDetails": [
+        {
+          "type": "exact-direct-match",
+          "matcher": "go-module-matcher",
+          "searchedBy": {
+            "language": "go",
+            "namespace": "govulndb:language:go",
+            "package": {
+              "name": "golang.org/x/net",
+              "version": "v0.61.0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "GO-2026-6866",
+            "versionConstraint": "<0.62.0 (go)"
+          },
+          "fix": {
+            "suggestedVersion": "0.62.0"
+          }
+        }
+      ],
+      "artifact": {
+        "id": "d3d8a33d2e9ce5e3",
+        "name": "golang.org/x/net",
+        "version": "v0.61.0",
+        "type": "go-module",
+        "locations": [
+          {
+            "path": "/opt/monitoring/prometheus/promtool",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
+            "accessPath": "/opt/monitoring/prometheus/promtool",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "go",
+        "licenses": [],
+        "cpes": [
+          "cpe:2.3:a:golang:networking:v0.61.0:*:*:*:*:go:*:*"
+        ],
+        "purl": "pkg:golang/golang.org/x/net@v0.61.0",
+        "upstreams": [],
+        "metadataType": "GolangBinMetadata",
+        "metadata": {
+          "goCompiledVersion": "go1.26.11",
+          "architecture": "amd64",
+          "h1Digest": "h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=",
+          "mainModule": "github.com/prometheus/prometheus"
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "GO-2026-6866",
+        "dataSource": "https://go.dev/cl/855121",
+        "namespace": "govulndb:language:go",
+        "severity": "Medium",
+        "urls": [
+          "https://go.dev/issue/82622",
+          "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs"
+        ],
+        "description": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> fostered under <mtext>), causing a parser to resolve the subtree in a different foreign namespace upon re-parsing the rendered output.\n\nContinue walking the full ancestor chain and verify that every transition from a non-empty namespace occurs at an HTML integration point before emitting literal text.",
+        "cvss": [
+          {
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+            "metrics": {
+              "baseScore": 6.1,
+              "exploitabilityScore": 2.9,
+              "impactScore": 2.8
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-97045",
+            "epss": 0.00322,
+            "percentile": 0.27161,
+            "date": "2026-12-02"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-97045",
+            "cwe": "CWE-79",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [
+            "0.62.0"
+          ],
+          "state": "fixed",
+          "available": [
+            {
+              "version": "0.62.0",
+              "date": "2026-10-27",
+              "kind": "advisory"
+            }
+          ]
+        },
+        "advisories": [],
+        "risk": 0.17871
+      },
+      "relatedVulnerabilities": [
+        {
+          "id": "CVE-2026-97045",
+          "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-97045",
+          "namespace": "nvd:cpe",
+          "severity": "Medium",
+          "urls": [
+            "https://go.dev/cl/855121",
+            "https://go.dev/issue/82622",
+            "https://groups.google.com/g/golang-announce/c/sqrs2vTx_Xs",
+            "https://pkg.go.dev/vuln/GO-2026-6866"
+          ],
+          "description": "In childTextNodesAreLiteral, walking up the tree previously stopped at the nearest foreign ancestor once an HTML integration point was found. However, that integration point may itself be a descendant of an element that was foster-parented into a foreign namespace (such as <mglyph> or <malignmark> fostered under <mtext>), causing a parser to resolve the subtree in a different foreign namespace upon re-parsing the rendered output. Continue walking the full ancestor chain and verify that every transition from a non-empty namespace occurs at an HTML integration point before emitting literal text.",
+          "cvss": [
+            {
+              "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+              "type": "Secondary",
+              "version": "3.1",
+              "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+              "metrics": {
+                "baseScore": 6.1,
+                "exploitabilityScore": 2.9,
+                "impactScore": 2.8
+              },
+              "vendorMetadata": {}
+            }
+          ],
+          "epss": [
+            {
+              "cve": "CVE-2026-97045",
+              "epss": 0.00322,
+              "percentile": 0.27161,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -3201,7 +2755,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -3255,8 +2809,8 @@
           {
             "cve": "CVE-2026-124249",
             "epss": 0.00272,
-            "percentile": 0.20927,
-            "date": "2026-12-01"
+            "percentile": 0.20901,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -3327,7 +2881,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3412,231 +2966,6 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-126765",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-126765",
-        "namespace": "nvd:cpe",
-        "severity": "Low",
-        "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=34993",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0032",
-          "https://sourceware.org/pipermail/libc-alpha/2026-November/182067.html",
-          "http://www.openwall.com/lists/oss-security/2026/11/19/9"
-        ],
-        "description": "The glob functions in the GNU C Library versions 2.44 and earlier may free the same heap block twice when a memory allocation fails while glob prepends the directory name to the names it matched.  The names already rewritten are freed, but their pointers stay in the result vector, and the error path frees them again with globfree.\n\nThe allocation must fail after at least one name has been rewritten, so the issue can only be reached when the process is already close to its memory limit, for example under an address space limit (RLIMIT_AS) or on a 32-bit system.  The attacker needs control to make the result large enough to make the program or service run out of memory, either by controlling the glob pattern and having knowledge of the filesystem layout or through other means.  This issue affects all architectures and ABIs supported by the GNU C Library.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "metrics": {
-              "baseScore": 3.7,
-              "exploitabilityScore": 2.3,
-              "impactScore": 1.5
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-126765",
-            "epss": 0.00452,
-            "percentile": 0.40953,
-            "date": "2026-12-01"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-126765",
-            "cwe": "CWE-415",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.15141999999999997
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r31"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-126765",
-            "versionConstraint": "<= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "d84bb9b1cffca8bb",
-        "name": "glibc-2.44",
-        "version": "2.44-r31",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r31:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r31:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r31?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r31.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
         "id": "CVE-2026-116566",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-116566",
         "namespace": "nvd:cpe",
@@ -3665,8 +2994,8 @@
           {
             "cve": "CVE-2026-116566",
             "epss": 0.00258,
-            "percentile": 0.18692,
-            "date": "2026-12-01"
+            "percentile": 0.18666,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -3737,7 +3066,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -3848,8 +3177,8 @@
           {
             "cve": "CVE-2026-115559",
             "epss": 0.00201,
-            "percentile": 0.10567,
-            "date": "2026-12-01"
+            "percentile": 0.10555,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -3920,7 +3249,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4031,8 +3360,8 @@
           {
             "cve": "CVE-2026-16052",
             "epss": 0.00376,
-            "percentile": 0.33677,
-            "date": "2026-12-01"
+            "percentile": 0.33656,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -4103,7 +3432,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4215,8 +3544,8 @@
           {
             "cve": "CVE-2026-103995",
             "epss": 0.00388,
-            "percentile": 0.35083,
-            "date": "2026-12-01"
+            "percentile": 0.3506,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -4287,7 +3616,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4399,8 +3728,8 @@
           {
             "cve": "CVE-2026-115791",
             "epss": 0.00167,
-            "percentile": 0.06284,
-            "date": "2026-12-01"
+            "percentile": 0.06268,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -4471,7 +3800,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4586,8 +3915,8 @@
           {
             "cve": "CVE-2026-114437",
             "epss": 0.00129,
-            "percentile": 0.02791,
-            "date": "2026-12-01"
+            "percentile": 0.02789,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -4653,8 +3982,8 @@
             {
               "cve": "CVE-2026-114437",
               "epss": 0.00129,
-              "percentile": 0.02791,
-              "date": "2026-12-01"
+              "percentile": 0.02789,
+              "date": "2026-12-02"
             }
           ],
           "cwes": [
@@ -4696,7 +4025,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -4750,8 +4079,8 @@
           {
             "cve": "CVE-2026-19552",
             "epss": 0.0029,
-            "percentile": 0.23234,
-            "date": "2026-12-01"
+            "percentile": 0.23199,
+            "date": "2026-12-02"
           }
         ],
         "cwes": [
@@ -4822,7 +4151,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -4962,7 +4291,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/promtool",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/promtool",
             "annotations": {
               "evidence": "primary"
@@ -5042,7 +4371,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/prometheus/prometheus",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/prometheus/prometheus",
             "annotations": {
               "evidence": "primary"
@@ -5122,7 +4451,7 @@
         "locations": [
           {
             "path": "/opt/monitoring/cortex/cortex",
-            "layerID": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
+            "layerID": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
             "accessPath": "/opt/monitoring/cortex/cortex",
             "annotations": {
               "evidence": "primary"
@@ -5148,29 +4477,29 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:b08318f840617913e7f99f8e8752cbc3e6dbf75a3a52ef668d1a4840948e55e4",
-      "imageID": "sha256:336cf7a2c8b5a73a9276cceaca8fbc2cc499337579768a748eab2db797357b09",
-      "manifestDigest": "sha256:b55259e083d59b437b038a6ba930b1ff4672d10bc81011fec9da4178dad35f04",
+      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:79cc067c338ca359fac03967bb70f8868db13dbd3e6dcbd28e3e23333bf72096",
+      "imageID": "sha256:85e6185df1609817d9b1a92005b5ca99a8f8be731a643db55d3d7ae6815364c7",
+      "manifestDigest": "sha256:fc6e843078a982add88a45cfba775ae53c61353fe67a658fe826914da6f38be2",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
-      "imageSize": 581288473,
+      "imageSize": 581323454,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:e06663bc3e5f44b39b317cf747f6e095209f93bceb2d93ab5426d42cbe62f6ec",
-          "size": 581288473
+          "digest": "sha256:960450360c0d82ad82ecc87fc705d7309444f138c41244a77c503341fb835701",
+          "size": 581323454
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6MzM2Y2Y3YTJjOGI1YTczYTkyNzZjY2VhY2E4ZmJjMmNjNDk5MzM3NTc5NzY4YTc0OGVhYjJkYjc5NzM1N2IwOSJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU0OTY3MDgsImRpZ2VzdCI6InNoYTI1NjplMDY2NjNiYzNlNWY0NGIzOWIzMTdjZjc0N2Y2ZTA5NTIwOWY5M2JjZWIyZDkzYWI1NDI2ZDQyY2JlNjJmNmVjIn1dfQ==",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTAyVDIwOjQxOjQ0WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0wMlQyMDo0MTo0NFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjplMDY2NjNiYzNlNWY0NGIzOWIzMTdjZjc0N2Y2ZTA5NTIwOWY5M2JjZWIyZDkzYWI1NDI2ZDQyY2JlNjJmNmVjIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0wMlQyMDo0MTo0NFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6ODVlNjE4NWRmMTYwOTgxN2Q5YjFhOTIwMDViNWNhOTlhOGY4YmU3MzFhNjQzZGI1NWQzZDdhZTY4MTUzNjRjNyJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU1MDE3NDUsImRpZ2VzdCI6InNoYTI1Njo5NjA0NTAzNjBjMGQ4MmFkODJlY2M4N2ZjNzA1ZDczMDk0NDRmMTM4YzQxMjQ0YTc3YzUwMzM0MWZiODM1NzAxIn1dfQ==",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTAzVDIxOjMzOjQ5WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0wM1QyMTozMzo0OVoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1Njo5NjA0NTAzNjBjMGQ4MmFkODJlY2M4N2ZjNzA1ZDczMDk0NDRmMTM4YzQxMjQ0YTc3YzUwMzM0MWZiODM1NzAxIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0wM1QyMTozMzo0OVoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
       "repoDigests": [
-        "ghcr.io/conduktor/base-monitoring@sha256:b08318f840617913e7f99f8e8752cbc3e6dbf75a3a52ef668d1a4840948e55e4"
+        "ghcr.io/conduktor/base-monitoring@sha256:79cc067c338ca359fac03967bb70f8868db13dbd3e6dcbd28e3e23333bf72096"
       ],
       "architecture": "amd64",
       "os": "linux",
       "labels": {
         "org.opencontainers.image.authors": "Conduktor <support@conduktor.io>",
-        "org.opencontainers.image.created": "2026-12-02T20:41:44Z",
+        "org.opencontainers.image.created": "2026-12-03T21:33:49Z",
         "org.opencontainers.image.description": "Minimal glibc/Wolfi base image with Conduktor's Prometheus and Cortex builds plus supervisord.",
         "org.opencontainers.image.licenses": "Apache-2.0",
         "org.opencontainers.image.source": "https://github.com/conduktor/container-images",
@@ -5191,7 +4520,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-fYpsLq/output",
+      "file": "/tmp/grype-YLmrwQ/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,

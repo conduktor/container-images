@@ -11,10 +11,6 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-os/trivy
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 0 | 2 | 1 | 3 |
+| 0 | 0 | 0 | 0 | 0 |
 
-| Severity | ID | Package | Installed | Fixed in |
-|----------|----|---------|-----------|----------|
-| :yellow_circle: medium | [`CVE-2026-121758`](https://nvd.nist.gov/vuln/detail/CVE-2026-121758) | `glibc-2.44` | `2.44-r31` | — |
-| :yellow_circle: medium | [`CVE-2026-124024`](https://nvd.nist.gov/vuln/detail/CVE-2026-124024) | `glibc-2.44` | `2.44-r31` | — |
-| :white_circle: low | [`CVE-2026-126765`](https://nvd.nist.gov/vuln/detail/CVE-2026-126765) | `glibc-2.44` | `2.44-r31` | — |
+No vulnerabilities reported.

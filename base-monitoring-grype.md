@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 3 | 20 | 3 | 30 |
+| 0 | 3 | 18 | 2 | 27 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -19,8 +19,6 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 | :orange_circle: high | [`GO-2026-6860`](https://go.dev/cl/849365) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
 | :orange_circle: high | [`GO-2026-6860`](https://go.dev/cl/849365) | `golang.org/x/net` | `v0.61.0` | `0.62.0` |
 | :yellow_circle: medium | [`GHSA-j6qf-3m9c-vwj3`](https://github.com/advisories/GHSA-j6qf-3m9c-vwj3) | `github.com/go-chi/chi/v5` | `v5.3.0` | `5.4.0` |
-| :yellow_circle: medium | [`CVE-2026-121758`](https://nvd.nist.gov/vuln/detail/CVE-2026-121758) | `glibc-2.44` | `2.44-r31` | — |
-| :yellow_circle: medium | [`CVE-2026-124024`](https://nvd.nist.gov/vuln/detail/CVE-2026-124024) | `glibc-2.44` | `2.44-r31` | — |
 | :yellow_circle: medium | [`GO-2026-6975`](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj) | `go.opentelemetry.io/otel` | `v1.45.0` | `1.47.0` |
 | :yellow_circle: medium | [`GO-2026-6975`](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj) | `go.opentelemetry.io/otel` | `v1.45.0` | `1.47.0` |
 | :yellow_circle: medium | [`GO-2026-6975`](https://github.com/open-telemetry/opentelemetry-go/security/advisories/GHSA-rrfc-gjm9-cgrj) | `go.opentelemetry.io/otel` | `v1.45.0` | `1.47.0` |
@@ -38,7 +36,6 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 | :yellow_circle: medium | [`CVE-2026-115791`](https://nvd.nist.gov/vuln/detail/CVE-2026-115791) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-116566`](https://nvd.nist.gov/vuln/detail/CVE-2026-116566) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-124249`](https://nvd.nist.gov/vuln/detail/CVE-2026-124249) | `python-3.13` | `3.13.18_git20261130-r0` | — |
-| :white_circle: low | [`CVE-2026-126765`](https://nvd.nist.gov/vuln/detail/CVE-2026-126765) | `glibc-2.44` | `2.44-r31` | — |
 | :white_circle: low | [`CVE-2026-103995`](https://nvd.nist.gov/vuln/detail/CVE-2026-103995) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :white_circle: low | [`CVE-2026-16052`](https://nvd.nist.gov/vuln/detail/CVE-2026-16052) | `python-3.13` | `3.13.18_git20261130-r0` | — |
 | :black_circle: negligible | [`CVE-2026-19552`](https://nvd.nist.gov/vuln/detail/CVE-2026-19552) | `python-3.13` | `3.13.18_git20261130-r0` | — |
