@@ -157,7 +157,7 @@ jobs:
       # (scripts/melange-index.sh). It cannot be skipped here — melange-build-pkg
       # adds `--keyring-append <key>.pub` for every config after the first.
       - name: Generate a temporary melange signing key
-        uses: chainguard-dev/actions/melange-keygen@2993c8809dbe6a42dd25a9029084911611d971d2 # v1.8.3
+        uses: chainguard-dev/actions/melange-keygen@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
         with:
           # Absolute paths so the key and the packages land where apko.yaml's
           # `@local ./packages` and `./melange.rsa.pub` resolve from the image dir.
