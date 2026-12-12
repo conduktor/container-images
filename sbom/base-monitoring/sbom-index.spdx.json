@@ -1,0 +1,100 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sbom-sha256:1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-12-11T18:36:40Z",
+    "creators": [
+      "Tool: apko (v1.2.30)",
+      "Organization: Chainguard, Inc"
+    ],
+    "licenseListVersion": "3.27"
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/apko/",
+  "documentDescribes": [
+    "SPDXRef-Package-sha256-1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766"
+  ],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-sha256-1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766",
+      "name": "sha256:1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766",
+      "versionInfo": "sha256:1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766",
+      "filesAnalyzed": false,
+      "description": "Multi-arch image index",
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Chainguard, Inc.",
+      "sourceInfo": "Generated at image build time by apko",
+      "primaryPackagePurpose": "CONTAINER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/base-monitoring@sha256:1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766?mediaType=application%2Fvnd.oci.image.index.v1%2Bjson",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-sha256-0cbfd49c422a8a31670a43d5f20e06ae02ba8c10e1735721ac86a3f1a5fa73ca",
+      "name": "sha256:0cbfd49c422a8a31670a43d5f20e06ae02ba8c10e1735721ac86a3f1a5fa73ca",
+      "versionInfo": "sha256:0cbfd49c422a8a31670a43d5f20e06ae02ba8c10e1735721ac86a3f1a5fa73ca",
+      "filesAnalyzed": false,
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Chainguard, Inc.",
+      "primaryPackagePurpose": "CONTAINER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0cbfd49c422a8a31670a43d5f20e06ae02ba8c10e1735721ac86a3f1a5fa73ca"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/base-monitoring@sha256:0cbfd49c422a8a31670a43d5f20e06ae02ba8c10e1735721ac86a3f1a5fa73ca?arch=amd64\u0026mediaType=application%2Fvnd.oci.image.manifest.v1%2Bjson\u0026os=linux",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-sha256-b450f4ddaf1a405ed8f52680ee3c37d762a1bcf70bb4027cbe0dd285738d23e6",
+      "name": "sha256:b450f4ddaf1a405ed8f52680ee3c37d762a1bcf70bb4027cbe0dd285738d23e6",
+      "versionInfo": "sha256:b450f4ddaf1a405ed8f52680ee3c37d762a1bcf70bb4027cbe0dd285738d23e6",
+      "filesAnalyzed": false,
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Chainguard, Inc.",
+      "primaryPackagePurpose": "CONTAINER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b450f4ddaf1a405ed8f52680ee3c37d762a1bcf70bb4027cbe0dd285738d23e6"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/base-monitoring@sha256:b450f4ddaf1a405ed8f52680ee3c37d762a1bcf70bb4027cbe0dd285738d23e6?arch=arm64\u0026mediaType=application%2Fvnd.oci.image.manifest.v1%2Bjson\u0026os=linux",
+          "referenceType": "purl"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Package-sha256-1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766",
+      "relationshipType": "VARIANT_OF",
+      "relatedSpdxElement": "SPDXRef-Package-sha256-0cbfd49c422a8a31670a43d5f20e06ae02ba8c10e1735721ac86a3f1a5fa73ca"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-sha256-1586dcb32f7f86be841a2ca89274bfa15f1dd7a423672d191acd30145de9e766",
+      "relationshipType": "VARIANT_OF",
+      "relatedSpdxElement": "SPDXRef-Package-sha256-b450f4ddaf1a405ed8f52680ee3c37d762a1bcf70bb4027cbe0dd285738d23e6"
+    }
+  ]
+}
