@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 4 | 116 | 57 | 8 | 270 |
+| 4 | 121 | 57 | 9 | 270 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -30,6 +30,8 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`GO-2026-6611`](https://go.dev/cl/847186) | `golang.org/x/net` | `v0.55.0` | `0.60.0` |
 | :orange_circle: high | [`GO-2026-6617`](https://go.dev/cl/847188) | `golang.org/x/net` | `v0.55.0` | `0.60.0` |
 | :orange_circle: high | [`GO-2026-6860`](https://go.dev/cl/849365) | `golang.org/x/net` | `v0.55.0` | `0.62.0` |
+| :orange_circle: high | [`GO-2026-7051`](https://go.dev/cl/851666) | `golang.org/x/net` | `v0.55.0` | `0.64.0` |
+| :orange_circle: high | [`GO-2026-7052`](https://go.dev/cl/862201) | `golang.org/x/net` | `v0.55.0` | `0.64.0` |
 | :orange_circle: high | [`GO-2026-5970`](https://go.dev/issue/80142) | `golang.org/x/text` | `v0.37.0` | `0.39.0` |
 | :orange_circle: high | [`GO-2026-6629`](https://go.dev/cl/793360) | `golang.org/x/text` | `v0.37.0` | `0.41.0` |
 | :orange_circle: high | [`GHSA-2v4p-qf9q-27wj`](https://github.com/advisories/GHSA-2v4p-qf9q-27wj) | `google.golang.org/grpc` | `v1.82.1` | `1.82.2` |
@@ -135,6 +137,9 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`GO-2026-6611`](https://go.dev/cl/847186) | `stdlib` | `go1.25.12` | `1.26.9` |
 | :orange_circle: high | [`GO-2026-6613`](https://go.dev/cl/847311) | `stdlib` | `go1.25.12` | `1.26.9, 1.27.2` |
 | :orange_circle: high | [`GO-2026-6617`](https://go.dev/cl/847188) | `stdlib` | `go1.25.12` | `1.26.9` |
+| :orange_circle: high | [`GO-2026-7037`](https://go.dev/cl/870223) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`GO-2026-7051`](https://go.dev/cl/851666) | `stdlib` | `go1.25.12` | `1.26.12` |
+| :orange_circle: high | [`GO-2026-7052`](https://go.dev/cl/862201) | `stdlib` | `go1.25.12` | `1.26.12` |
 | :yellow_circle: medium | [`CVE-2026-90781`](https://nvd.nist.gov/vuln/detail/CVE-2026-90781) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96674`](https://nvd.nist.gov/vuln/detail/CVE-2026-96674) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96675`](https://nvd.nist.gov/vuln/detail/CVE-2026-96675) | `alsa-lib` | `1.2.16.1-r6` | — |
@@ -200,10 +205,9 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :white_circle: low | [`CVE-2026-6469`](https://images.chainguard.dev/security/CVE-2026-6469) | `postgresql-17-client` | `17.10-r1` | `17.11-r0` |
 | :white_circle: low | [`CVE-2026-16241`](https://images.chainguard.dev/security/CVE-2026-16241) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :white_circle: low | [`CVE-2026-6469`](https://images.chainguard.dev/security/CVE-2026-6469) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
+| :white_circle: low | [`GO-2026-7049`](https://go.dev/cl/865947) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :black_circle: unknown | [`GO-2026-6813`](https://github.com/go-jose/go-jose/security/advisories/GHSA-6mp9-8xrw-74r4) | `github.com/go-jose/go-jose/v4` | `v4.1.4` | `4.1.5` |
 | :black_circle: unknown | [`GO-2026-5932`](https://go.dev/issue/44226) | `golang.org/x/crypto` | `v0.52.0` | `0.58.1-0.20261009181718-2f1f834330b2` |
-| :black_circle: unknown | [`GO-2026-7051`](https://go.dev/cl/851666) | `golang.org/x/net` | `v0.55.0` | `0.64.0` |
-| :black_circle: unknown | [`GO-2026-7052`](https://go.dev/cl/862201) | `golang.org/x/net` | `v0.55.0` | `0.64.0` |
 | :black_circle: unknown | [`GHSA-2pm8-9426-243p`](https://images.chainguard.dev/security/GHSA-2pm8-9426-243p) | `libpq-17` | `17.10-r1` | `17.11-r0` |
 | :black_circle: unknown | [`GHSA-3v2h-jgrj-9jmm`](https://images.chainguard.dev/security/GHSA-3v2h-jgrj-9jmm) | `libpq-17` | `17.10-r1` | `17.11-r0` |
 | :black_circle: unknown | [`GHSA-4g6h-pg6m-qwgx`](https://images.chainguard.dev/security/GHSA-4g6h-pg6m-qwgx) | `libpq-17` | `17.10-r1` | `17.11-r0` |
@@ -280,8 +284,4 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :black_circle: unknown | [`GHSA-v5vg-62mg-4ccv`](https://images.chainguard.dev/security/GHSA-v5vg-62mg-4ccv) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :black_circle: unknown | [`GHSA-v76f-gmv6-95jw`](https://images.chainguard.dev/security/GHSA-v76f-gmv6-95jw) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :black_circle: unknown | [`GHSA-xxfm-85xf-vx5m`](https://images.chainguard.dev/security/GHSA-xxfm-85xf-vx5m) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
-| :black_circle: unknown | [`GO-2026-7037`](https://go.dev/cl/870223) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :black_circle: unknown | [`GO-2026-7039`](https://go.dev/cl/870224) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
-| :black_circle: unknown | [`GO-2026-7049`](https://go.dev/cl/865947) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
-| :black_circle: unknown | [`GO-2026-7051`](https://go.dev/cl/851666) | `stdlib` | `go1.25.12` | `1.26.12` |
-| :black_circle: unknown | [`GO-2026-7052`](https://go.dev/cl/862201) | `stdlib` | `go1.25.12` | `1.26.12` |
