@@ -125,7 +125,7 @@ step, and supports `--dry-run`; its header lists every option.
 
 Run it from the
 [`update-monitoring-forks-go`](../../.github/workflows/update-monitoring-forks-go.yml)
-workflow (same inputs, conduktor-bot identity, signed commits and tags), or
+workflow (same inputs, ConduktorBot identity, signed commits and tags), or
 locally with `git` able to push to the forks and to this repo, and `gh`
 authenticated:
 

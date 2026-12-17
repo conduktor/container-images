@@ -5,10 +5,11 @@ name: update-monitoring-forks-go
 # commits and opens a PR here pinning those tags in the melange recipes. That
 # PR's CI builds the image and reports its CVEs.
 #
-# The work is done by images/base-monitoring/update-forks-go.sh, which can also be
-# run locally. This workflow only provides the bot identity: the conduktor-bot
-# token is needed because GITHUB_TOKEN can push neither to the fork repos nor a
-# PR branch that triggers pr.yml.
+# The work is done by images/base-monitoring/update-forks-go.sh, which can
+# also be run locally. This workflow only provides the ConduktorBot identity:
+# GITHUB_TOKEN can push neither to the fork repos nor a PR branch that triggers
+# pr.yml. Its secrets live in the `monitoring-forks` environment, restricted to
+# `main`, so a workflow pushed on another branch cannot read them.
 on:
   workflow_dispatch:
     inputs:
@@ -48,8 +49,7 @@ jobs:
   update-forks:
     runs-on: ubuntu-latest
     timeout-minutes: 60
-    env:
-      GH_TOKEN: ${{ secrets.CONDUKTORBOT_GHCR_RW }}
+    environment: monitoring-forks
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,14 +60,25 @@ jobs:
         with:
           go-version: stable
 
-      - name: Set up conduktor-bot GPG
+      - name: Set up ConduktorBot GPG
         id: gpg
         uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7.1.0
         with:
-          gpg_private_key: ${{ secrets.CONDUKTOR_BOT_GPG_PRIVATE_KEY }}
+          gpg_private_key: ${{ secrets.CONDUKTORBOT_GPG_PRIVATE_KEY }}
           git_user_signingkey: true
           git_commit_gpgsign: true
           git_tag_gpgsign: true
+
+      - name: Create ConduktorBot token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.CONDUKTORBOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CONDUKTORBOT_APP_PRIVATE_KEY }}
+          owner: conduktor
+          repositories: prometheus,cortex,container-images
+          permission-contents: write
+          permission-pull-requests: write
 
       # Global, so the clones the script creates under /tmp inherit the bot
       # identity, GPG signing and push credentials.
@@ -76,6 +87,7 @@ jobs:
           GIT_NAME: ${{ steps.gpg.outputs.name }}
           GIT_EMAIL: ${{ steps.gpg.outputs.email }}
           GIT_SIGNINGKEY: ${{ steps.gpg.outputs.keyid }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           git config --global user.name "${GIT_NAME}"
           git config --global user.email "${GIT_EMAIL}"
@@ -87,6 +99,7 @@ jobs:
       - name: Update forks and open the base-monitoring PR
         id: update
         env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GO_VERSION: ${{ inputs.go_version }}
           GO_DEPS: ${{ inputs.go_deps }}
           PROMETHEUS_GO_DEPS: ${{ inputs.prometheus_go_deps }}
