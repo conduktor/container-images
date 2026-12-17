@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 82 | 56 | 9 | 147 |
+| 0 | 89 | 56 | 9 | 154 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -27,6 +27,8 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`CVE-2026-46600`](https://avd.aquasec.com/nvd/cve-2026-46600) | `golang.org/x/net` | `v0.55.0` | `0.56.0` |
 | :orange_circle: high | [`CVE-2026-78661`](https://avd.aquasec.com/nvd/cve-2026-78661) | `golang.org/x/net` | `v0.55.0` | `0.62.0` |
 | :orange_circle: high | [`CVE-2026-78669`](https://avd.aquasec.com/nvd/cve-2026-78669) | `golang.org/x/net` | `v0.55.0` | `0.60.0` |
+| :orange_circle: high | [`CVE-2026-97044`](https://avd.aquasec.com/nvd/cve-2026-97044) | `golang.org/x/net` | `v0.55.0` | `0.64.0` |
+| :orange_circle: high | [`CVE-2026-97047`](https://avd.aquasec.com/nvd/cve-2026-97047) | `golang.org/x/net` | `v0.55.0` | `0.64.0` |
 | :orange_circle: high | [`CVE-2026-56851`](https://avd.aquasec.com/nvd/cve-2026-56851) | `golang.org/x/text` | `v0.37.0` | `0.41.0` |
 | :orange_circle: high | [`CVE-2026-56852`](https://avd.aquasec.com/nvd/cve-2026-56852) | `golang.org/x/text` | `v0.37.0` | `0.39.0` |
 | :orange_circle: high | [`CVE-2026-84304`](https://avd.aquasec.com/nvd/cve-2026-84304) | `google.golang.org/grpc` | `v1.82.1` | `1.83.1` |
@@ -97,6 +99,11 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`CVE-2026-78667`](https://avd.aquasec.com/nvd/cve-2026-78667) | `stdlib` | `v1.25.12` | `1.26.9, 1.27.2` |
 | :orange_circle: high | [`CVE-2026-78669`](https://avd.aquasec.com/nvd/cve-2026-78669) | `stdlib` | `v1.25.12` | `1.26.9, 1.27.2` |
 | :orange_circle: high | [`CVE-2026-97031`](https://avd.aquasec.com/nvd/cve-2026-97031) | `stdlib` | `v1.25.12` | `1.26.9, 1.27.2` |
+| :orange_circle: high | [`CVE-2026-97044`](https://avd.aquasec.com/nvd/cve-2026-97044) | `stdlib` | `v1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`CVE-2026-97047`](https://avd.aquasec.com/nvd/cve-2026-97047) | `stdlib` | `v1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`CVE-2026-97048`](https://avd.aquasec.com/nvd/cve-2026-97048) | `stdlib` | `v1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`CVE-2026-97049`](https://avd.aquasec.com/nvd/cve-2026-97049) | `stdlib` | `v1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`CVE-2026-97053`](https://avd.aquasec.com/nvd/cve-2026-97053) | `stdlib` | `v1.25.12` | `1.26.12, 1.27.5` |
 | :yellow_circle: medium | [`CVE-2026-106450`](https://avd.aquasec.com/nvd/cve-2026-106450) | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.4` |
 | :yellow_circle: medium | [`CVE-2026-106452`](https://avd.aquasec.com/nvd/cve-2026-106452) | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.2` |
 | :yellow_circle: medium | [`CVE-2026-106453`](https://avd.aquasec.com/nvd/cve-2026-106453) | `at.yawk.lz4:lz4-java` | `1.10.2` | `1.11.2` |
