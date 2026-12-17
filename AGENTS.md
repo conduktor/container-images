@@ -76,6 +76,13 @@ the repo hints at it) or a contract with something outside this repo.
   **write on `conduktor/conduktor-debug` only**. Do not widen its scope, reuse it
   elsewhere, or reach for `secrets: inherit` — `nightly.yml` names the secrets it
   passes so a called workflow never receives more than it needs.
+- The ConduktorBot app key is a secret of the `monitoring-forks` environment,
+  deployable from `main` only, never a repo or org secret: shared with this
+  public repo, any branch could read it. Only `update-monitoring-forks-go.yml`
+  uses that environment, and it narrows the app token to the repos and
+  permissions it needs. Keep it that way. The ConduktorBot GPG key
+  (`CONDUKTOR_BOT_GPG_PRIVATE_KEY`) is deliberately the org secret shared with
+  Conduktor's other public repos, so it rotates in one place.
 - **Mirror inside the single `apko publish` call**, both refs passed as
   arguments, then sign per registry. A later `cosign copy` or registry
   replication hop can drop the cosign accessories and silently break the
