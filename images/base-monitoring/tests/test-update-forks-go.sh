@@ -52,6 +52,30 @@ sed -i -E '/^[[:space:]]+- go-[0-9]+\.[0-9]+$/d' "${TMP}/${CORTEX_MELANGE}"
 ( pin_melange "${CORTEX_MELANGE}" "cdk-test-2099.01.02-0123456789" "${new_sha}" >/dev/null 2>&1 ) \
   && fail "pin_melange must fail when the recipe has no go-X.Y package"
 
+# --- --no-pr edits the script's own checkout, the PR mode a fresh clone ---
+assert_eq "--no-pr CI_DIR" "${REPO_ROOT}" "$(unset CONTAINER_IMAGES_DIR; parse_args 1.2.3 --no-pr; echo "${CI_DIR}")"
+assert_eq "PR mode CI_DIR" "/w/container-images" "$(unset CONTAINER_IMAGES_DIR; WORK_DIR=/w parse_args 1.2.3; echo "${CI_DIR}")"
+
+# --- --no-pr leaves only the recipe edits, uncommitted and unstaged ---
+CI_DIR="${TMP}/checkout"
+mkdir -p "${CI_DIR}/${BASE_MONITORING_DIR}"
+cp "${REPO_ROOT}/${PROMETHEUS_MELANGE}" "${REPO_ROOT}/${CORTEX_MELANGE}" "${CI_DIR}/${BASE_MONITORING_DIR}/"
+git -C "${CI_DIR}" init --quiet
+git -C "${CI_DIR}" add .
+git -C "${CI_DIR}" -c user.name=test -c user.email=test@example.invalid -c commit.gpgsign=false commit --quiet -m init
+touch "${CI_DIR}/unrelated"
+head_before="$(git -C "${CI_DIR}" rev-parse HEAD)"
+(
+  OPEN_PR=false DRY_RUN=false GO_VERSION=9.99.0 GO_MINOR=9.99
+  PROM_TAG="cdk-p-2099.01.01-0123456789" PROM_SHA="${new_sha}"
+  CORTEX_TAG="cdk-c-2099.01.01-0123456789" CORTEX_SHA="${new_sha}"
+  step_base_monitoring >/dev/null 2>&1
+) || fail "step_base_monitoring --no-pr"
+assert_eq "--no-pr HEAD" "${head_before}" "$(git -C "${CI_DIR}" rev-parse HEAD)"
+assert_eq "--no-pr index" "" "$(git -C "${CI_DIR}" diff --cached --name-only)"
+assert_eq "--no-pr changes" "${CORTEX_MELANGE} ${PROMETHEUS_MELANGE}" "$(git -C "${CI_DIR}" diff --name-only | sort | xargs)"
+assert_eq "--no-pr prometheus tag" "cdk-p-2099.01.01-0123456789" "$(read_melange "${PROMETHEUS_MELANGE}" tag)"
+
 if [ "${fails}" -gt 0 ]; then
   echo "update-forks-go: ${fails}/${checks} failed" >&2
   exit 1

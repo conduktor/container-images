@@ -16,6 +16,8 @@
 #     git-checkout `tag` / `expected-commit` (and the Wolfi `go-X.Y` build
 #     package) in images/base-monitoring/melange-{prometheus,cortex}.yaml.
 #     That PR's CI builds the image and posts the Trivy/Grype CVE report.
+#     With --no-pr, those recipe edits are instead left uncommitted in the
+#     checkout this script runs from, for the caller to commit and push.
 #
 # The fork repos and branches are read from the melange recipes on
 # container-images `main`: the branch is the pinned tag minus its
@@ -42,14 +44,18 @@
 # Usage:
 #   images/base-monitoring/update-forks-go.sh <go_version>
 #   images/base-monitoring/update-forks-go.sh <go_version> --dry-run
+#   images/base-monitoring/update-forks-go.sh <go_version> --no-pr
 #   GO_VERSION=1.26.4 images/base-monitoring/update-forks-go.sh
 #
 # Common env overrides:
 #   DRY_RUN=true                         preview only: apply edits + show diffs,
 #                                        never commit/push/open a PR
+#   OPEN_PR=false                        same as --no-pr: still push and tag the forks, but
+#                                        only edit the recipes of this checkout (no commit/PR)
 #   WORK_DIR=/path                       where repos are cloned (default /tmp/monitoring-forks-update-go-<version>)
 #   PROMETHEUS_DIR / CORTEX_DIR / CONTAINER_IMAGES_DIR
 #                                        reuse an existing local checkout instead of cloning
+#                                        (CONTAINER_IMAGES_DIR is reset to origin/main unless --no-pr)
 #   PROMETHEUS_BRANCH / CORTEX_BRANCH    fork branch to work on (default: derived from the pinned tag)
 #   CHECK_GO_VERSION=true|false          verify the Go version exists on go.dev/dl first (default true)
 #   SIGN_COMMIT=true|false               GPG-sign the commits and tags (default false)
@@ -90,6 +96,8 @@ CORTEX_MELANGE="${BASE_MONITORING_DIR}/melange-cortex.yaml"
 CHECK_GO_VERSION="${CHECK_GO_VERSION:-true}"
 SIGN_COMMIT="${SIGN_COMMIT:-false}"
 DRY_RUN="${DRY_RUN:-false}"
+OPEN_PR="${OPEN_PR:-true}"
+SCRIPT_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 ###############################################################################
 # Argument parsing
@@ -100,6 +108,7 @@ parse_args() {
   for arg in "$@"; do
     case "$arg" in
       --dry-run) DRY_RUN=true ;;
+      --no-pr)   OPEN_PR=false ;;
       -h|--help) awk 'NR>1 { if (/^#/) print; else exit }' "$0"; exit 0 ;;
       --*)       die "Unknown flag: $arg" ;;
       *)         positional+=("$arg") ;;
@@ -117,7 +126,11 @@ parse_args() {
   WORK_DIR="${WORK_DIR:-/tmp/monitoring-forks-update-go-${GO_VERSION}}"
   PROM_DIR="${PROMETHEUS_DIR:-${WORK_DIR}/prometheus}"
   CORTEX_DIR="${CORTEX_DIR:-${WORK_DIR}/cortex}"
-  CI_DIR="${CONTAINER_IMAGES_DIR:-${WORK_DIR}/container-images}"
+  if [ "$OPEN_PR" = true ]; then
+    CI_DIR="${CONTAINER_IMAGES_DIR:-${WORK_DIR}/container-images}"
+  else
+    CI_DIR="${CONTAINER_IMAGES_DIR:-${SCRIPT_REPO_ROOT}}"
+  fi
 }
 
 # Optional Go dependency bumps (e.g. to fix CVEs), applied via `go get` before
@@ -328,8 +341,12 @@ branch_of_tag() {
 }
 
 read_pins() {
-  group "Reading fork pins from ${CONTAINER_IMAGES_REPO} (${CONTAINER_IMAGES_BRANCH})"
-  prepare_repo "$CI_DIR" "$CONTAINER_IMAGES_REPO" "$CONTAINER_IMAGES_BRANCH"
+  if [ "$OPEN_PR" = true ]; then
+    group "Reading fork pins from ${CONTAINER_IMAGES_REPO} (${CONTAINER_IMAGES_BRANCH})"
+    prepare_repo "$CI_DIR" "$CONTAINER_IMAGES_REPO" "$CONTAINER_IMAGES_BRANCH"
+  else
+    group "Reading fork pins from ${CI_DIR}"
+  fi
   PROMETHEUS_REPO="$(read_melange "$PROMETHEUS_MELANGE" repository)"
   CORTEX_REPO="$(read_melange "$CORTEX_MELANGE" repository)"
   OLD_PROM_TAG="$(read_melange "$PROMETHEUS_MELANGE" tag)"
@@ -348,9 +365,10 @@ pin_melange() {
   sed_i "s#^([[:space:]]+tag:[[:space:]]+).*#\1${tag}#" "$file"
   sed_i "s#^([[:space:]]+expected-commit:[[:space:]]+).*#\1${sha}#" "$file"
   sed_i "s#^([[:space:]]+- go-)[0-9]+\.[0-9]+\$#\1${GO_MINOR}#" "$file"
-  [ "$(read_melange "$1" tag)" = "$tag" ] && [ "$(read_melange "$1" expected-commit)" = "$sha" ] \
-    && grep -Eq "^[[:space:]]+- go-${GO_MINOR}\$" "$file" \
-    || die "Failed to pin ${1} to ${tag} / ${sha} / go-${GO_MINOR}: the recipe format may have changed, update pin_melange"
+  if [ "$(read_melange "$1" tag)" != "$tag" ] || [ "$(read_melange "$1" expected-commit)" != "$sha" ] \
+    || ! grep -Eq "^[[:space:]]+- go-${GO_MINOR}\$" "$file"; then
+    die "Failed to pin ${1} to ${tag} / ${sha} / go-${GO_MINOR}: the recipe format may have changed, update pin_melange"
+  fi
 }
 
 ###############################################################################
@@ -459,25 +477,31 @@ EOF
 }
 
 step_base_monitoring() {
-  group "STEP 3/3 — Pin forks in ${CONTAINER_IMAGES_REPO} ${BASE_MONITORING_DIR}"
+  group "STEP 3/3 — Pin forks in ${CI_DIR}/${BASE_MONITORING_DIR}"
   pin_melange "$PROMETHEUS_MELANGE" "$PROM_TAG" "$PROM_SHA"
   pin_melange "$CORTEX_MELANGE" "$CORTEX_TAG" "$CORTEX_SHA"
 
-  git -C "$CI_DIR" add -A
-  if git -C "$CI_DIR" diff --cached --quiet; then
+  # Only the recipes: with --no-pr, CI_DIR is the caller's own checkout.
+  local recipes=("$PROMETHEUS_MELANGE" "$CORTEX_MELANGE")
+  if git -C "$CI_DIR" diff --quiet -- "${recipes[@]}"; then
     log "base-monitoring already pins ${PROM_TAG} and ${CORTEX_TAG} — no PR needed"
     return 0
   fi
   group "Pending changes for container-images"
-  git -C "$CI_DIR" --no-pager diff --cached >&2
+  git -C "$CI_DIR" --no-pager diff -- "${recipes[@]}" >&2
 
   if [ "$DRY_RUN" = true ]; then
     warn "DRY_RUN — not committing, pushing ${PR_BRANCH} or opening a PR"
     return 0
   fi
+  if [ "$OPEN_PR" = false ]; then
+    log "--no-pr — recipe changes left uncommitted in ${CI_DIR}"
+    return 0
+  fi
 
   local title="fix(base-monitoring): bump Prometheus & Cortex forks to Go ${GO_VERSION}"
   git -C "$CI_DIR" checkout --quiet -B "$PR_BRANCH"
+  git -C "$CI_DIR" add -- "${recipes[@]}"
   if [ "$SIGN_COMMIT" = true ]; then
     git -C "$CI_DIR" commit -S --quiet -m "$title"
   else

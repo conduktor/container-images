@@ -135,6 +135,10 @@ images/base-monitoring/update-forks-go.sh 1.26.4
 
 # also bump Go dependencies to fix CVEs (pin exact versions; applied via `go get`)
 GO_DEPS="golang.org/x/net@v0.40.0" images/base-monitoring/update-forks-go.sh 1.26.4
+
+# push and tag the forks, but only pin them in this checkout's recipes, left
+# uncommitted, instead of opening the PR (e.g. for an agent to commit and push)
+images/base-monitoring/update-forks-go.sh 1.26.4 --no-pr
 ```
 
 Use `GO_DEPS` for both forks, or `PROMETHEUS_GO_DEPS` / `CORTEX_GO_DEPS` to
