@@ -76,6 +76,10 @@ the repo hints at it) or a contract with something outside this repo.
   **write on `conduktor/conduktor-debug` only**. Do not widen its scope, reuse it
   elsewhere, or reach for `secrets: inherit` — `nightly.yml` names the secrets it
   passes so a called workflow never receives more than it needs.
+- The conduktor-bot token and GPG key are used by `update-monitoring-forks-go.yml`
+  only, a `workflow_dispatch` that pushes to the `conduktor/prometheus` and
+  `conduktor/cortex` forks and opens the base-monitoring PR here. Never use them
+  in a workflow that runs on `pull_request` or `schedule`.
 - **Mirror inside the single `apko publish` call**, both refs passed as
   arguments, then sign per registry. A later `cosign copy` or registry
   replication hop can drop the cosign accessories and silently break the
