@@ -11,10 +11,14 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-jre-25/t
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 0 | 3 | 0 | 3 |
+| 0 | 3 | 3 | 1 | 7 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
+| :orange_circle: high | [`CVE-2026-136270`](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | `glibc-2.44` | `2.44-r37` | — |
+| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r37` | — |
+| :orange_circle: high | [`CVE-2026-146838`](https://nvd.nist.gov/vuln/detail/CVE-2026-146838) | `glibc-2.44` | `2.44-r37` | — |
 | :yellow_circle: medium | [`CVE-2026-90781`](https://nvd.nist.gov/vuln/detail/CVE-2026-90781) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96674`](https://nvd.nist.gov/vuln/detail/CVE-2026-96674) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96675`](https://nvd.nist.gov/vuln/detail/CVE-2026-96675) | `alsa-lib` | `1.2.16.1-r6` | — |
+| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r37` | — |
