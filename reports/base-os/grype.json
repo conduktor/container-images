@@ -29,8 +29,8 @@
           {
             "cve": "CVE-2026-146837",
             "epss": 0.00357,
-            "percentile": 0.31166,
-            "date": "2026-12-17"
+            "percentile": 0.31174,
+            "date": "2026-12-18"
           }
         ],
         "cwes": [
@@ -60,7 +60,7 @@
             ],
             "package": {
               "name": "glibc-2.44",
-              "version": "2.44-r37"
+              "version": "2.44-r38"
             }
           },
           "found": {
@@ -73,14 +73,14 @@
         }
       ],
       "artifact": {
-        "id": "b50a3a88dd83886a",
+        "id": "79de97a5cb452b1e",
         "name": "glibc-2.44",
-        "version": "2.44-r37",
+        "version": "2.44-r38",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:a75f24fe2a5ef06527e7fa5cc81f2e5bba811e7f2ec32ebed6d1624918edf623",
+            "layerID": "sha256:44fa2674c24dc68aac86f9e7c891bef79d2c2a90f1819ec1709575df78c3c5b6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -92,20 +92,20 @@
           "LGPL-2.1-or-later"
         ],
         "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r37:*:*:*:*:*:*:*"
+          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc-2.44:glibc:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc_2.44:glibc:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:gnu:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:gnu:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc:glibc:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:gnu:glibc:2.44-r38:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r37?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r38?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "glibc-2.44"
@@ -217,459 +217,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r37.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "CVE-2026-136270",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-136270",
-        "namespace": "nvd:cpe",
-        "severity": "High",
-        "urls": [
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0033;hb=HEAD",
-          "https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7"
-        ],
-        "description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influence the environment on the target system to exploit this, and must also have access to execute standard setuid programs on that system.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "metrics": {
-              "baseScore": 7.8,
-              "exploitabilityScore": 1.9,
-              "impactScore": 5.9
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-136270",
-            "epss": 0.00238,
-            "percentile": 0.15501,
-            "date": "2026-12-17"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-136270",
-            "cwe": "CWE-184",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          },
-          {
-            "cve": "CVE-2026-136270",
-            "cwe": "CWE-270",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.18207
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r37"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-136270",
-            "versionConstraint": ">= 2.2, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "b50a3a88dd83886a",
-        "name": "glibc-2.44",
-        "version": "2.44-r37",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:a75f24fe2a5ef06527e7fa5cc81f2e5bba811e7f2ec32ebed6d1624918edf623",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r37:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r37?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r37.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "CVE-2026-146838",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-146838",
-        "namespace": "nvd:cpe",
-        "severity": "High",
-        "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=35092",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0036;hb=HEAD"
-        ],
-        "description": "MB_CUR_MAX is incorrectly set to 1 for the CP1255 character set, due to which calling wcrtomb or wcsrtombs with an input encoded this charset in the GNU C Library version 2.0 to 2.44 may result in a buffer overflow when the output buffer is calculated using MB_CUR_MAX.\n\nThis character set is only used by the yi_US locale.  The CP1258 character set also has the same issue, but is not supported by any locale.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "metrics": {
-              "baseScore": 7.4,
-              "exploitabilityScore": 1.5,
-              "impactScore": 5.9
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-146838",
-            "epss": 0.00198,
-            "percentile": 0.0982,
-            "date": "2026-12-17"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-146838",
-            "cwe": "CWE-122",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.14751
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r37"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-146838",
-            "versionConstraint": ">= 2.0, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "b50a3a88dd83886a",
-        "name": "glibc-2.44",
-        "version": "2.44-r37",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:a75f24fe2a5ef06527e7fa5cc81f2e5bba811e7f2ec32ebed6d1624918edf623",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r37:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r37?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r37.spdx.json"
+              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r38.spdx.json"
             }
           ]
         }
@@ -704,8 +252,8 @@
           {
             "cve": "CVE-2026-145112",
             "epss": 0.00388,
-            "percentile": 0.34887,
-            "date": "2026-12-17"
+            "percentile": 0.34896,
+            "date": "2026-12-18"
           }
         ],
         "cwes": [
@@ -735,7 +283,7 @@
             ],
             "package": {
               "name": "glibc-2.44",
-              "version": "2.44-r37"
+              "version": "2.44-r38"
             }
           },
           "found": {
@@ -748,14 +296,14 @@
         }
       ],
       "artifact": {
-        "id": "b50a3a88dd83886a",
+        "id": "79de97a5cb452b1e",
         "name": "glibc-2.44",
-        "version": "2.44-r37",
+        "version": "2.44-r38",
         "type": "apk",
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:a75f24fe2a5ef06527e7fa5cc81f2e5bba811e7f2ec32ebed6d1624918edf623",
+            "layerID": "sha256:44fa2674c24dc68aac86f9e7c891bef79d2c2a90f1819ec1709575df78c3c5b6",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -767,20 +315,20 @@
           "LGPL-2.1-or-later"
         ],
         "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r37:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r37:*:*:*:*:*:*:*"
+          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc-2.44:glibc:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc_2.44:glibc:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:gnu:glibc-2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:gnu:glibc_2.44:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:glibc:glibc:2.44-r38:*:*:*:*:*:*:*",
+          "cpe:2.3:a:gnu:glibc:2.44-r38:*:*:*:*:*:*:*"
         ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r37?arch=x86_64&distro=wolfi-20230201",
+        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r38?arch=x86_64&distro=wolfi-20230201",
         "upstreams": [
           {
             "name": "glibc-2.44"
@@ -892,7 +440,7 @@
               "path": "/var/lib/db/sbom"
             },
             {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r37.spdx.json"
+              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r38.spdx.json"
             }
           ]
         }
@@ -902,29 +450,29 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-os@sha256:6043e2dce611c148a19f6d628ccc015425c61411aac98aaabc89b3e6f3c74c4c",
-      "imageID": "sha256:bf83b4e67a6c88e1f57c02ce64adcf2da6702b7e1d417a9f1b8dcf975692e8ad",
-      "manifestDigest": "sha256:11edbcd0e221b5976a85cbc9babd8b309582ccf574c12a9f2a6e6c425d6bce28",
+      "userInput": "ghcr.io/conduktor/base-os@sha256:e2e12c96281343c9fbb1fb8c0c354439c9ee3d8103ed3a0839dfc92e06821cd4",
+      "imageID": "sha256:7998ac34d829a2ff12a4ba8c79f492c0de09a482d46fa96da747469be54b8d07",
+      "manifestDigest": "sha256:7bcd1499e0f1a822503b56744ea2096da25fbb13d10c1e4a89363b90ea6e593c",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
       "imageSize": 9634091,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:a75f24fe2a5ef06527e7fa5cc81f2e5bba811e7f2ec32ebed6d1624918edf623",
+          "digest": "sha256:44fa2674c24dc68aac86f9e7c891bef79d2c2a90f1819ec1709575df78c3c5b6",
           "size": 9634091
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMDU1LCJkaWdlc3QiOiJzaGEyNTY6YmY4M2I0ZTY3YTZjODhlMWY1N2MwMmNlNjRhZGNmMmRhNjcwMmI3ZTFkNDE3YTlmMWI4ZGNmOTc1NjkyZThhZCJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjo0NDM4MDY3LCJkaWdlc3QiOiJzaGEyNTY6YTc1ZjI0ZmUyYTVlZjA2NTI3ZTdmYTVjYzgxZjJlNWJiYTgxMWU3ZjJlYzMyZWJlZDZkMTYyNDkxOGVkZjYyMyJ9XX0=",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTE3VDE4OjAyOjMzWiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0xN1QxODowMjozM1oiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgT1MgYmFzZSBpbWFnZSAoV29sZmkvYXBrbykgYnkgQ29uZHVrdG9yIn1dLCJvcyI6ImxpbnV4Iiwicm9vdGZzIjp7InR5cGUiOiJsYXllcnMiLCJkaWZmX2lkcyI6WyJzaGEyNTY6YTc1ZjI0ZmUyYTVlZjA2NTI3ZTdmYTVjYzgxZjJlNWJiYTgxMWU3ZjJlYzMyZWJlZDZkMTYyNDkxOGVkZjYyMyJdfSwiY29uZmlnIjp7IkNtZCI6WyIvYmluL3NoIl0sIkVudiI6WyJMQU5HPUMuVVRGLTgiLCJQQVRIPS91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0xN1QxODowMjozM1oiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCB0aGUgY29uZHVrdG9yLXBsYXRmb3JtIGFjY291bnQuIE5vIEpWTSwgbm8gcGFja2FnZSBtYW5hZ2VyLiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5saWNlbnNlcyI6IkFwYWNoZS0yLjAiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2Uuc291cmNlIjoiaHR0cHM6Ly9naXRodWIuY29tL2NvbmR1a3Rvci9jb250YWluZXItaW1hZ2VzIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnRpdGxlIjoiQ29uZHVrdG9yIE9TIGJhc2UgaW1hZ2UgKFdvbGZpL2Fwa28pIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnZlbmRvciI6IkNvbmR1a3RvciJ9fX0=",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMDU1LCJkaWdlc3QiOiJzaGEyNTY6Nzk5OGFjMzRkODI5YTJmZjEyYTRiYThjNzlmNDkyYzBkZTA5YTQ4MmQ0NmZhOTZkYTc0NzQ2OWJlNTRiOGQwNyJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjo0NDM4MDM1LCJkaWdlc3QiOiJzaGEyNTY6NDRmYTI2NzRjMjRkYzY4YWFjODZmOWU3Yzg5MWJlZjc5ZDJjMmE5MGYxODE5ZWMxNzA5NTc1ZGY3OGMzYzViNiJ9XX0=",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTE5VDAxOjQ3OjQ4WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0xOVQwMTo0Nzo0OFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgT1MgYmFzZSBpbWFnZSAoV29sZmkvYXBrbykgYnkgQ29uZHVrdG9yIn1dLCJvcyI6ImxpbnV4Iiwicm9vdGZzIjp7InR5cGUiOiJsYXllcnMiLCJkaWZmX2lkcyI6WyJzaGEyNTY6NDRmYTI2NzRjMjRkYzY4YWFjODZmOWU3Yzg5MWJlZjc5ZDJjMmE5MGYxODE5ZWMxNzA5NTc1ZGY3OGMzYzViNiJdfSwiY29uZmlnIjp7IkNtZCI6WyIvYmluL3NoIl0sIkVudiI6WyJMQU5HPUMuVVRGLTgiLCJQQVRIPS91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0xOVQwMTo0Nzo0OFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCB0aGUgY29uZHVrdG9yLXBsYXRmb3JtIGFjY291bnQuIE5vIEpWTSwgbm8gcGFja2FnZSBtYW5hZ2VyLiIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5saWNlbnNlcyI6IkFwYWNoZS0yLjAiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2Uuc291cmNlIjoiaHR0cHM6Ly9naXRodWIuY29tL2NvbmR1a3Rvci9jb250YWluZXItaW1hZ2VzIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnRpdGxlIjoiQ29uZHVrdG9yIE9TIGJhc2UgaW1hZ2UgKFdvbGZpL2Fwa28pIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLnZlbmRvciI6IkNvbmR1a3RvciJ9fX0=",
       "repoDigests": [
-        "ghcr.io/conduktor/base-os@sha256:6043e2dce611c148a19f6d628ccc015425c61411aac98aaabc89b3e6f3c74c4c"
+        "ghcr.io/conduktor/base-os@sha256:e2e12c96281343c9fbb1fb8c0c354439c9ee3d8103ed3a0839dfc92e06821cd4"
       ],
       "architecture": "amd64",
       "os": "linux",
       "labels": {
         "org.opencontainers.image.authors": "Conduktor <support@conduktor.io>",
-        "org.opencontainers.image.created": "2026-12-17T18:02:33Z",
+        "org.opencontainers.image.created": "2026-12-19T01:47:48Z",
         "org.opencontainers.image.description": "Minimal glibc/Wolfi base image with the conduktor-platform account. No JVM, no package manager.",
         "org.opencontainers.image.licenses": "Apache-2.0",
         "org.opencontainers.image.source": "https://github.com/conduktor/container-images",
@@ -945,7 +493,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-stlmVH/output",
+      "file": "/tmp/grype-e6WQnK/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,

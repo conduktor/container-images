@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 4 | 124 | 58 | 11 | 275 |
+| 4 | 125 | 59 | 12 | 278 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -20,9 +20,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :red_circle: critical | [`GO-2026-6604`](https://go.dev/cl/847305) | `stdlib` | `go1.25.12` | `1.26.9, 1.27.2` |
 | :red_circle: critical | [`GO-2026-6612`](https://go.dev/cl/847187) | `stdlib` | `go1.25.12` | `1.26.9` |
 | :orange_circle: high | [`GHSA-mgcc-cww5-fp2q`](https://github.com/advisories/GHSA-mgcc-cww5-fp2q) | `github.com/go-jose/go-jose/v4` | `v4.1.4` | `4.1.6` |
-| :orange_circle: high | [`CVE-2026-136270`](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | `glibc-2.44` | `2.44-r37` | — |
-| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r37` | — |
-| :orange_circle: high | [`CVE-2026-146838`](https://nvd.nist.gov/vuln/detail/CVE-2026-146838) | `glibc-2.44` | `2.44-r37` | — |
+| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r38` | — |
 | :orange_circle: high | [`GO-2026-6303`](https://go.dev/issue/80213) | `golang.org/x/crypto` | `v0.52.0` | `0.55.0` |
 | :orange_circle: high | [`GO-2026-6354`](https://go.dev/issue/81316) | `golang.org/x/crypto` | `v0.52.0` | `0.56.0` |
 | :orange_circle: high | [`GO-2026-6355`](https://go.dev/issue/81317) | `golang.org/x/crypto` | `v0.52.0` | `0.56.0` |
@@ -126,6 +124,9 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`CVE-2026-97038`](https://nvd.nist.gov/vuln/detail/CVE-2026-97038) | `stdlib` | `go1.25.12` | `1.26.11, 1.27.4` |
 | :orange_circle: high | [`CVE-2026-97039`](https://nvd.nist.gov/vuln/detail/CVE-2026-97039) | `stdlib` | `go1.25.12` | `1.26.11, 1.27.4` |
 | :orange_circle: high | [`CVE-2026-97043`](https://nvd.nist.gov/vuln/detail/CVE-2026-97043) | `stdlib` | `go1.25.12` | `1.26.11, 1.27.4` |
+| :orange_circle: high | [`CVE-2026-97044`](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`CVE-2026-97047`](https://nvd.nist.gov/vuln/detail/CVE-2026-97047) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
+| :orange_circle: high | [`CVE-2026-97048`](https://nvd.nist.gov/vuln/detail/CVE-2026-97048) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :orange_circle: high | [`GO-2026-5026`](https://go.dev/cl/767220) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :orange_circle: high | [`GO-2026-5972`](https://go.dev/issue/80405) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :orange_circle: high | [`GO-2026-6088`](https://go.dev/issue/80481) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
@@ -193,6 +194,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`CVE-2026-56860`](https://nvd.nist.gov/vuln/detail/CVE-2026-56860) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :yellow_circle: medium | [`CVE-2026-94448`](https://nvd.nist.gov/vuln/detail/CVE-2026-94448) | `stdlib` | `go1.25.12` | `1.26.9, 1.27.2` |
 | :yellow_circle: medium | [`CVE-2026-97030`](https://nvd.nist.gov/vuln/detail/CVE-2026-97030) | `stdlib` | `go1.25.12` | `1.26.9, 1.27.2` |
+| :yellow_circle: medium | [`CVE-2026-97049`](https://nvd.nist.gov/vuln/detail/CVE-2026-97049) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :yellow_circle: medium | [`CVE-2026-97054`](https://nvd.nist.gov/vuln/detail/CVE-2026-97054) | `stdlib` | `go1.25.12` | `1.26.11, 1.27.4` |
 | :yellow_circle: medium | [`GO-2026-6091`](https://go.dev/issue/80435) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :yellow_circle: medium | [`GO-2026-6218`](https://go.dev/cl/803681) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
@@ -201,7 +203,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`GO-2026-6809`](https://go.dev/cl/851047) | `stdlib` | `go1.25.12` | `1.26.10, 1.27.3` |
 | :yellow_circle: medium | [`GO-2026-6859`](https://go.dev/cl/862185) | `stdlib` | `go1.25.12` | `1.26.11, 1.27.4` |
 | :yellow_circle: medium | [`GO-2026-7039`](https://go.dev/cl/870224) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
-| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r37` | — |
+| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r38` | — |
 | :white_circle: low | [`GHSA-8wmf-6v46-5gfg`](https://github.com/advisories/GHSA-8wmf-6v46-5gfg) | `go.opentelemetry.io/otel/sdk` | `v1.43.0` | `1.45.0` |
 | :white_circle: low | [`GO-2025-3547`](https://github.com/advisories/GHSA-r56h-j38w-hrqq) | `k8s.io/kubernetes` | `v1.38.0+dirty` | — |
 | :white_circle: low | [`CVE-2026-16241`](https://images.chainguard.dev/security/CVE-2026-16241) | `libpq-17` | `17.10-r1` | `17.11-r0` |
@@ -211,6 +213,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :white_circle: low | [`CVE-2026-6469`](https://images.chainguard.dev/security/CVE-2026-6469) | `postgresql-17-client` | `17.10-r1` | `17.11-r0` |
 | :white_circle: low | [`CVE-2026-16241`](https://images.chainguard.dev/security/CVE-2026-16241) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :white_circle: low | [`CVE-2026-6469`](https://images.chainguard.dev/security/CVE-2026-6469) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
+| :white_circle: low | [`CVE-2026-97053`](https://nvd.nist.gov/vuln/detail/CVE-2026-97053) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :white_circle: low | [`GO-2026-7049`](https://go.dev/cl/865947) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :black_circle: unknown | [`GO-2026-6813`](https://github.com/go-jose/go-jose/security/advisories/GHSA-6mp9-8xrw-74r4) | `github.com/go-jose/go-jose/v4` | `v4.1.4` | `4.1.5` |
 | :black_circle: unknown | [`GO-2026-5932`](https://go.dev/issue/44226) | `golang.org/x/crypto` | `v0.52.0` | `0.58.1-0.20261009181718-2f1f834330b2` |

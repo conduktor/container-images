@@ -11,19 +11,18 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 3 | 5 | 3 | 12 |
+| 0 | 1 | 6 | 3 | 11 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
-| :orange_circle: high | [`CVE-2026-136270`](https://nvd.nist.gov/vuln/detail/CVE-2026-136270) | `glibc-2.44` | `2.44-r37` | — |
-| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r37` | — |
-| :orange_circle: high | [`CVE-2026-146838`](https://nvd.nist.gov/vuln/detail/CVE-2026-146838) | `glibc-2.44` | `2.44-r37` | — |
+| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r38` | — |
 | :yellow_circle: medium | [`CVE-2025-15367`](https://nvd.nist.gov/vuln/detail/CVE-2025-15367) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-115559`](https://nvd.nist.gov/vuln/detail/CVE-2026-115559) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-115791`](https://nvd.nist.gov/vuln/detail/CVE-2026-115791) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-116566`](https://nvd.nist.gov/vuln/detail/CVE-2026-116566) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-124249`](https://nvd.nist.gov/vuln/detail/CVE-2026-124249) | `python-3.13` | `3.13.18_git20261215-r0` | — |
-| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r37` | — |
+| :yellow_circle: medium | [`CVE-2026-147483`](https://nvd.nist.gov/vuln/detail/CVE-2026-147483) | `python-3.13` | `3.13.18_git20261215-r0` | — |
+| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r38` | — |
 | :white_circle: low | [`CVE-2026-103995`](https://nvd.nist.gov/vuln/detail/CVE-2026-103995) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :white_circle: low | [`CVE-2026-16052`](https://nvd.nist.gov/vuln/detail/CVE-2026-16052) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :black_circle: negligible | [`CVE-2026-19552`](https://nvd.nist.gov/vuln/detail/CVE-2026-19552) | `python-3.13` | `3.13.18_git20261215-r0` | — |
