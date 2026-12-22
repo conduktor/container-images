@@ -20,7 +20,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :red_circle: critical | [`GO-2026-6604`](https://go.dev/cl/847305) | `stdlib` | `go1.25.12` | `1.26.9, 1.27.2` |
 | :red_circle: critical | [`GO-2026-6612`](https://go.dev/cl/847187) | `stdlib` | `go1.25.12` | `1.26.9` |
 | :orange_circle: high | [`GHSA-mgcc-cww5-fp2q`](https://github.com/advisories/GHSA-mgcc-cww5-fp2q) | `github.com/go-jose/go-jose/v4` | `v4.1.4` | `4.1.6` |
-| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r38` | — |
+| :orange_circle: high | [`CVE-2026-146837`](https://nvd.nist.gov/vuln/detail/CVE-2026-146837) | `glibc-2.44` | `2.44-r39` | — |
 | :orange_circle: high | [`GO-2026-6303`](https://go.dev/issue/80213) | `golang.org/x/crypto` | `v0.52.0` | `0.55.0` |
 | :orange_circle: high | [`GO-2026-6354`](https://go.dev/issue/81316) | `golang.org/x/crypto` | `v0.52.0` | `0.56.0` |
 | :orange_circle: high | [`GO-2026-6355`](https://go.dev/issue/81317) | `golang.org/x/crypto` | `v0.52.0` | `0.56.0` |
@@ -203,7 +203,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`GO-2026-6809`](https://go.dev/cl/851047) | `stdlib` | `go1.25.12` | `1.26.10, 1.27.3` |
 | :yellow_circle: medium | [`GO-2026-6859`](https://go.dev/cl/862185) | `stdlib` | `go1.25.12` | `1.26.11, 1.27.4` |
 | :yellow_circle: medium | [`GO-2026-7039`](https://go.dev/cl/870224) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
-| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r38` | — |
+| :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r39` | — |
 | :white_circle: low | [`GHSA-8wmf-6v46-5gfg`](https://github.com/advisories/GHSA-8wmf-6v46-5gfg) | `go.opentelemetry.io/otel/sdk` | `v1.43.0` | `1.45.0` |
 | :white_circle: low | [`GO-2025-3547`](https://github.com/advisories/GHSA-r56h-j38w-hrqq) | `k8s.io/kubernetes` | `v1.38.0+dirty` | — |
 | :white_circle: low | [`CVE-2026-16241`](https://images.chainguard.dev/security/CVE-2026-16241) | `libpq-17` | `17.10-r1` | `17.11-r0` |
