@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-jre-25/t
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 1 | 3 | 1 | 5 |
+| 0 | 1 | 4 | 1 | 6 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -19,4 +19,5 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-jre-25/t
 | :yellow_circle: medium | [`CVE-2026-90781`](https://nvd.nist.gov/vuln/detail/CVE-2026-90781) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96674`](https://nvd.nist.gov/vuln/detail/CVE-2026-96674) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96675`](https://nvd.nist.gov/vuln/detail/CVE-2026-96675) | `alsa-lib` | `1.2.16.1-r6` | — |
+| :yellow_circle: medium | [`CVE-2026-152923`](https://nvd.nist.gov/vuln/detail/CVE-2026-152923) | `sqlite-libs` | `3.55.0-r0` | — |
 | :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r39` | — |

@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 4 | 125 | 59 | 12 | 278 |
+| 4 | 125 | 60 | 11 | 278 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -189,6 +189,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`CVE-2026-18024`](https://images.chainguard.dev/security/CVE-2026-18024) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :yellow_circle: medium | [`CVE-2026-6470`](https://images.chainguard.dev/security/CVE-2026-6470) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :yellow_circle: medium | [`GHSA-xqrx-qh46-34m7`](https://github.com/advisories/GHSA-xqrx-qh46-34m7) | `snappy-java` | `1.1.10.7` | `1.1.10.9` |
+| :yellow_circle: medium | [`CVE-2026-152923`](https://nvd.nist.gov/vuln/detail/CVE-2026-152923) | `sqlite-libs` | `3.55.0-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-111943`](https://nvd.nist.gov/vuln/detail/CVE-2026-111943) | `stdlib` | `go1.25.12` | `1.26.10, 1.27.3` |
 | :yellow_circle: medium | [`CVE-2026-56858`](https://nvd.nist.gov/vuln/detail/CVE-2026-56858) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :yellow_circle: medium | [`CVE-2026-56860`](https://nvd.nist.gov/vuln/detail/CVE-2026-56860) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
@@ -205,7 +206,6 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`GO-2026-7039`](https://go.dev/cl/870224) | `stdlib` | `go1.25.12` | `1.26.12, 1.27.5` |
 | :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r39` | — |
 | :white_circle: low | [`GHSA-8wmf-6v46-5gfg`](https://github.com/advisories/GHSA-8wmf-6v46-5gfg) | `go.opentelemetry.io/otel/sdk` | `v1.43.0` | `1.45.0` |
-| :white_circle: low | [`GO-2025-3547`](https://github.com/advisories/GHSA-r56h-j38w-hrqq) | `k8s.io/kubernetes` | `v1.38.0+dirty` | — |
 | :white_circle: low | [`CVE-2026-16241`](https://images.chainguard.dev/security/CVE-2026-16241) | `libpq-17` | `17.10-r1` | `17.11-r0` |
 | :white_circle: low | [`CVE-2026-6469`](https://images.chainguard.dev/security/CVE-2026-6469) | `libpq-17` | `17.10-r1` | `17.11-r0` |
 | :white_circle: low | [`GHSA-343h-94h5-c4wr`](https://github.com/advisories/GHSA-343h-94h5-c4wr) | `lz4-java` | `1.10.2` | `1.11.4` |

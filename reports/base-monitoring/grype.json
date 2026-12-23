@@ -31,8 +31,8 @@
           {
             "cve": "CVE-2026-147483",
             "epss": 0.00772,
-            "percentile": 0.57516,
-            "date": "2026-12-20"
+            "percentile": 0.57527,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -103,7 +103,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -215,8 +215,8 @@
           {
             "cve": "CVE-2026-146837",
             "epss": 0.00357,
-            "percentile": 0.31108,
-            "date": "2026-12-20"
+            "percentile": 0.31113,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -266,7 +266,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -437,9 +437,9 @@
         "epss": [
           {
             "cve": "CVE-2025-15367",
-            "epss": 0.00377,
-            "percentile": 0.33488,
-            "date": "2026-12-20"
+            "epss": 0.00404,
+            "percentile": 0.36548,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -455,7 +455,7 @@
           "state": "unknown"
         },
         "advisories": [],
-        "risk": 0.20546500000000004
+        "risk": 0.22018000000000004
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -510,7 +510,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -627,8 +627,8 @@
           {
             "cve": "CVE-2026-124249",
             "epss": 0.00306,
-            "percentile": 0.24769,
-            "date": "2026-12-20"
+            "percentile": 0.24778,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -699,7 +699,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -784,12 +784,169 @@
     },
     {
       "vulnerability": {
+        "id": "CVE-2026-152923",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-152923",
+        "namespace": "nvd:cpe",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L2983-L3005",
+          "https://github.com/sqlite/sqlite/blob/version-3.55.0/ext/fts5/fts5_main.c#L898-L906",
+          "https://github.com/sqlite/sqlite/commit/3504ed01978e059f6cdc1610d91e6ce77b59cd2b",
+          "https://sqlite.org/bugs/forumpost/85a5ac063a",
+          "https://sqlite.org/src/info/c4b3ee0d69",
+          "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-use-after-free-via-fts5-auxiliary-function"
+        ],
+        "description": "SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension that allows attackers able to execute SQL statements to read freed heap memory via exhausted ORDER BY rank cursors. Attackers can call an auxiliary function such as highlight() with a column value equal to the exhausted cursor's ID, walking a stale position list to disclose heap contents or crash the process.",
+        "cvss": [
+          {
+            "source": "disclosure@vulncheck.com",
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "metrics": {
+              "baseScore": 4.8
+            },
+            "vendorMetadata": {}
+          },
+          {
+            "source": "disclosure@vulncheck.com",
+            "type": "Secondary",
+            "version": "3.1",
+            "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:L",
+            "metrics": {
+              "baseScore": 4.4,
+              "exploitabilityScore": 1.9,
+              "impactScore": 2.6
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-152923",
+            "epss": 0.00285,
+            "percentile": 0.22167,
+            "date": "2026-12-21"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-152923",
+            "cwe": "CWE-416",
+            "source": "disclosure@vulncheck.com",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [],
+          "state": ""
+        },
+        "advisories": [],
+        "risk": 0.1368
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:sqlite:sqlite:3.55.0:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "sqlite",
+              "version": "3.55.0-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-152923",
+            "versionConstraint": "<= 3.55.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:sqlite:sqlite:*:*:*:*:*:*:*:*"
+            ]
+          }
+        }
+      ],
+      "artifact": {
+        "id": "e0e5b79686802f55",
+        "name": "sqlite-libs",
+        "version": "3.55.0-r0",
+        "type": "apk",
+        "locations": [
+          {
+            "path": "/usr/lib/apk/db/installed",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "accessPath": "/usr/lib/apk/db/installed",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "",
+        "licenses": [
+          "blessing"
+        ],
+        "cpes": [
+          "cpe:2.3:a:sqlite-libs:sqlite-libs:3.55.0-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:sqlite-libs:sqlite_libs:3.55.0-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:sqlite_libs:sqlite-libs:3.55.0-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:sqlite_libs:sqlite_libs:3.55.0-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:sqlite:sqlite-libs:3.55.0-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:sqlite:sqlite_libs:3.55.0-r0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:apk/wolfi/sqlite-libs@3.55.0-r0?arch=x86_64&distro=wolfi-20230201&upstream=sqlite",
+        "upstreams": [
+          {
+            "name": "sqlite"
+          }
+        ],
+        "metadataType": "ApkMetadata",
+        "metadata": {
+          "files": [
+            {
+              "path": "/usr"
+            },
+            {
+              "path": "/usr/lib"
+            },
+            {
+              "path": "/usr/lib/libsqlite3.so.0"
+            },
+            {
+              "path": "/usr/lib/libsqlite3.so.3.55.0"
+            },
+            {
+              "path": "/var"
+            },
+            {
+              "path": "/var/lib"
+            },
+            {
+              "path": "/var/lib/db"
+            },
+            {
+              "path": "/var/lib/db/sbom"
+            },
+            {
+              "path": "/var/lib/db/sbom/sqlite-libs-3.55.0-r0.spdx.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerability": {
         "id": "CVE-2026-116566",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-116566",
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
           "https://github.com/python/cpython/commit/131a3a66c5f400b588f9fd2732a5ed4e89623ee3",
+          "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+          "https://github.com/python/cpython/commit/85736acae75467a6ec565f6b609147e8ae8655fc",
+          "https://github.com/python/cpython/commit/ce7576dd2e92016a16a4b3dd7be06b6131a67524",
+          "https://github.com/python/cpython/commit/e79b33bf3427390b8b1532463d18001a08f23c39",
           "https://github.com/python/cpython/issues/160898",
           "https://github.com/python/cpython/pull/160899",
           "https://mail.python.org/archives/list/security-announce@python.org/thread/HCHE62VYTPYI6WOPJQDWUBR4CINBPSM7/",
@@ -812,8 +969,8 @@
           {
             "cve": "CVE-2026-116566",
             "epss": 0.00258,
-            "percentile": 0.18224,
-            "date": "2026-12-20"
+            "percentile": 0.18212,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -884,7 +1041,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -996,8 +1153,8 @@
           {
             "cve": "CVE-2026-145112",
             "epss": 0.00388,
-            "percentile": 0.34838,
-            "date": "2026-12-20"
+            "percentile": 0.34834,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -1047,7 +1204,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1197,6 +1354,11 @@
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
+          "https://github.com/python/cpython/commit/2f0e294d85c905691e360586ebd1d1f7e7a1f5df",
+          "https://github.com/python/cpython/commit/712ab1d4abefde5a925d517a31453e1054cf325c",
+          "https://github.com/python/cpython/commit/71d4d3c4ae8de31da9e6373ae9fe4c7a7e02f113",
+          "https://github.com/python/cpython/commit/823087b4f5df6f6e6bf70bfd231fb5c5ecfc40b7",
+          "https://github.com/python/cpython/commit/ffe572873595c6d12c9d96a6a0b0363f497432c4",
           "https://github.com/python/cpython/issues/160369",
           "https://github.com/python/cpython/pull/160370",
           "https://mail.python.org/archives/list/security-announce@python.org/thread/LVAGFOFG26QVXEM6VXXPRMMOZBHM4CVB/"
@@ -1218,8 +1380,8 @@
           {
             "cve": "CVE-2026-115559",
             "epss": 0.00201,
-            "percentile": 0.10175,
-            "date": "2026-12-20"
+            "percentile": 0.10159,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -1290,7 +1452,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1401,8 +1563,8 @@
           {
             "cve": "CVE-2026-16052",
             "epss": 0.00376,
-            "percentile": 0.33409,
-            "date": "2026-12-20"
+            "percentile": 0.3341,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -1473,7 +1635,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1563,7 +1725,11 @@
         "namespace": "nvd:cpe",
         "severity": "Low",
         "urls": [
+          "https://github.com/python/cpython/commit/2b773edee99fcaa951b837e2dd75ddcd965b415f",
           "https://github.com/python/cpython/commit/2eb2af805c156ca52b316bb4ced5e0ab3971d0ae",
+          "https://github.com/python/cpython/commit/5398a0bf10293ffba423a69a9448d004cdb181d5",
+          "https://github.com/python/cpython/commit/5b9e3d044764cf59329fb8147177f54a88d1fb49",
+          "https://github.com/python/cpython/commit/950b3787b3a63e9d1175c456c22a63f0b0e5df0d",
           "https://github.com/python/cpython/commit/9f52b443c002cccfb54bda0706a9276b6b4a109d",
           "https://github.com/python/cpython/issues/150751",
           "https://github.com/python/cpython/pull/150752"
@@ -1585,8 +1751,8 @@
           {
             "cve": "CVE-2026-103995",
             "epss": 0.00388,
-            "percentile": 0.34834,
-            "date": "2026-12-20"
+            "percentile": 0.3483,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -1657,7 +1823,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1747,6 +1913,11 @@
         "namespace": "nvd:cpe",
         "severity": "Medium",
         "urls": [
+          "https://github.com/python/cpython/commit/57d1e4ca9b2dcc2966a4e07dec21444c63f9f125",
+          "https://github.com/python/cpython/commit/673607ef5362c62144fb7c3a78cf6d66dffd5bfb",
+          "https://github.com/python/cpython/commit/8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056",
+          "https://github.com/python/cpython/commit/cf8df7df7f0fe282d98828878547034230dd0c81",
+          "https://github.com/python/cpython/commit/e891a9117985888df3e5d48145cf07ddda098335",
           "https://github.com/python/cpython/issues/161705",
           "https://github.com/python/cpython/pull/161706",
           "https://mail.python.org/archives/list/security-announce@python.org/thread/ZKKA4Q7B35JEHSDIJNZ6TYKRDQJUHDAG/",
@@ -1769,8 +1940,8 @@
           {
             "cve": "CVE-2026-115791",
             "epss": 0.00161,
-            "percentile": 0.05212,
-            "date": "2026-12-20"
+            "percentile": 0.0521,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -1841,7 +2012,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1956,8 +2127,8 @@
           {
             "cve": "CVE-2026-19552",
             "epss": 0.00341,
-            "percentile": 0.29232,
-            "date": "2026-12-20"
+            "percentile": 0.29242,
+            "date": "2026-12-21"
           }
         ],
         "cwes": [
@@ -2028,7 +2199,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
+            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2115,29 +2286,29 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:6e9ee0477e55d7f8fc8c1f23b2d01659b7a8de628a228d97dc1dc3aa41e0488f",
-      "imageID": "sha256:1a40d84f37f5496eb91f1d5f5be44baa14bc31c92ccbb1cb53e8093b1a14d8ef",
-      "manifestDigest": "sha256:3d00414933657b4d25059c0402416ba4c819b4442d11515fe1c4991c50e6a623",
+      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:16c9323746ee6a6bdc40d746909e48196b83191a2ae841c4751849fad9c96fe9",
+      "imageID": "sha256:07805f1c536f72a067138c0a16ce7423a3eaa7f772db2d051862a0b025b61aab",
+      "manifestDigest": "sha256:20f177607f88a74d7448f9cf6321b3cc89656b7df5b82affc186969a56d96555",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
-      "imageSize": 581911592,
+      "imageSize": 581916222,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:02109a9221c58cb60778a886e932cbd81236277cdb34caf594b6c8abc053668e",
-          "size": 581911592
+          "digest": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+          "size": 581916222
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6MWE0MGQ4NGYzN2Y1NDk2ZWI5MWYxZDVmNWJlNDRiYWExNGJjMzFjOTJjY2JiMWNiNTNlODA5M2IxYTE0ZDhlZiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU4ODQ2OTIsImRpZ2VzdCI6InNoYTI1NjowMjEwOWE5MjIxYzU4Y2I2MDc3OGE4ODZlOTMyY2JkODEyMzYyNzdjZGIzNGNhZjU5NGI2YzhhYmMwNTM2NjhlIn1dfQ==",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTIxVDIyOjIyOjA1WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0yMVQyMjoyMjowNVoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjowMjEwOWE5MjIxYzU4Y2I2MDc3OGE4ODZlOTMyY2JkODEyMzYyNzdjZGIzNGNhZjU5NGI2YzhhYmMwNTM2NjhlIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0yMVQyMjoyMjowNVoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6MDc4MDVmMWM1MzZmNzJhMDY3MTM4YzBhMTZjZTc0MjNhM2VhYTdmNzcyZGIyZDA1MTg2MmEwYjAyNWI2MWFhYiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU5MDQ1MTEsImRpZ2VzdCI6InNoYTI1Njo1YmJmZjlmYzYxMDRkYWUyMGM3YjI0MDRhMTY4ZmVjODgzMTk1ZWYyMjQxYmIwOGI5OGYxYTAyZWJlNTcyYzVmIn1dfQ==",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTIyVDE4OjQ0OjE4WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0yMlQxODo0NDoxOFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1Njo1YmJmZjlmYzYxMDRkYWUyMGM3YjI0MDRhMTY4ZmVjODgzMTk1ZWYyMjQxYmIwOGI5OGYxYTAyZWJlNTcyYzVmIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0yMlQxODo0NDoxOFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
       "repoDigests": [
-        "ghcr.io/conduktor/base-monitoring@sha256:6e9ee0477e55d7f8fc8c1f23b2d01659b7a8de628a228d97dc1dc3aa41e0488f"
+        "ghcr.io/conduktor/base-monitoring@sha256:16c9323746ee6a6bdc40d746909e48196b83191a2ae841c4751849fad9c96fe9"
       ],
       "architecture": "amd64",
       "os": "linux",
       "labels": {
         "org.opencontainers.image.authors": "Conduktor <support@conduktor.io>",
-        "org.opencontainers.image.created": "2026-12-21T22:22:05Z",
+        "org.opencontainers.image.created": "2026-12-22T18:44:18Z",
         "org.opencontainers.image.description": "Minimal glibc/Wolfi base image with Conduktor's Prometheus and Cortex builds plus supervisord.",
         "org.opencontainers.image.licenses": "Apache-2.0",
         "org.opencontainers.image.source": "https://github.com/conduktor/container-images",
@@ -2158,7 +2329,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-I2VNfZ/output",
+      "file": "/tmp/grype-J0mDRY/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,

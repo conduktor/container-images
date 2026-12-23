@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 1 | 6 | 3 | 11 |
+| 0 | 1 | 7 | 3 | 12 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -22,6 +22,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-monitori
 | :yellow_circle: medium | [`CVE-2026-116566`](https://nvd.nist.gov/vuln/detail/CVE-2026-116566) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-124249`](https://nvd.nist.gov/vuln/detail/CVE-2026-124249) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-147483`](https://nvd.nist.gov/vuln/detail/CVE-2026-147483) | `python-3.13` | `3.13.18_git20261215-r0` | — |
+| :yellow_circle: medium | [`CVE-2026-152923`](https://nvd.nist.gov/vuln/detail/CVE-2026-152923) | `sqlite-libs` | `3.55.0-r0` | — |
 | :white_circle: low | [`CVE-2026-145112`](https://nvd.nist.gov/vuln/detail/CVE-2026-145112) | `glibc-2.44` | `2.44-r39` | — |
 | :white_circle: low | [`CVE-2026-103995`](https://nvd.nist.gov/vuln/detail/CVE-2026-103995) | `python-3.13` | `3.13.18_git20261215-r0` | — |
 | :white_circle: low | [`CVE-2026-16052`](https://nvd.nist.gov/vuln/detail/CVE-2026-16052) | `python-3.13` | `3.13.18_git20261215-r0` | — |
