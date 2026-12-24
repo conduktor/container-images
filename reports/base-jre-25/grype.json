@@ -2,229 +2,6 @@
   "matches": [
     {
       "vulnerability": {
-        "id": "CVE-2026-146837",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-146837",
-        "namespace": "nvd:cpe",
-        "severity": "High",
-        "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
-        ],
-        "description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "metrics": {
-              "baseScore": 7,
-              "exploitabilityScore": 1.1,
-              "impactScore": 5.9
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-146837",
-            "epss": 0.00357,
-            "percentile": 0.31113,
-            "date": "2026-12-21"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-146837",
-            "cwe": "CWE-23",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.25882499999999997
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r39"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-146837",
-            "versionConstraint": ">= 2.0, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "86b41239eeac005e",
-        "name": "glibc-2.44",
-        "version": "2.44-r39",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:7c967aa1c9fc35062920c3dd4e7229eaf70b3fc4d1614d9a89231e2e747c2e24",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r39:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r39?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r39.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
         "id": "CVE-2026-152923",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-152923",
         "namespace": "nvd:cpe",
@@ -266,8 +43,8 @@
           {
             "cve": "CVE-2026-152923",
             "epss": 0.00285,
-            "percentile": 0.22167,
-            "date": "2026-12-21"
+            "percentile": 0.22136,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -378,229 +155,6 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-145112",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-145112",
-        "namespace": "nvd:cpe",
-        "severity": "Low",
-        "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
-        ],
-        "description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "metrics": {
-              "baseScore": 3.7,
-              "exploitabilityScore": 2.3,
-              "impactScore": 1.5
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-145112",
-            "epss": 0.00388,
-            "percentile": 0.34834,
-            "date": "2026-12-21"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-145112",
-            "cwe": "CWE-415",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.12997999999999998
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r39"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-145112",
-            "versionConstraint": ">= 2.3, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "86b41239eeac005e",
-        "name": "glibc-2.44",
-        "version": "2.44-r39",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:7c967aa1c9fc35062920c3dd4e7229eaf70b3fc4d1614d9a89231e2e747c2e24",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r39:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r39?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r39.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
         "id": "CVE-2026-90781",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-90781",
         "namespace": "nvd:cpe",
@@ -641,8 +195,8 @@
           {
             "cve": "CVE-2026-90781",
             "epss": 0.00179,
-            "percentile": 0.07459,
-            "date": "2026-12-21"
+            "percentile": 0.07436,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -1059,8 +613,8 @@
           {
             "cve": "CVE-2026-96674",
             "epss": 0.00115,
-            "percentile": 0.0161,
-            "date": "2026-12-21"
+            "percentile": 0.01608,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -1475,8 +1029,8 @@
           {
             "cve": "CVE-2026-96675",
             "epss": 0.00111,
-            "percentile": 0.01349,
-            "date": "2026-12-21"
+            "percentile": 0.01346,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -1897,7 +1451,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-RGKEpQ/output",
+      "file": "/tmp/grype-FFmSgg/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,

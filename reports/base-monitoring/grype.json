@@ -31,8 +31,8 @@
           {
             "cve": "CVE-2026-147483",
             "epss": 0.00772,
-            "percentile": 0.57527,
-            "date": "2026-12-21"
+            "percentile": 0.5753,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -103,7 +103,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -188,229 +188,6 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-146837",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-146837",
-        "namespace": "nvd:cpe",
-        "severity": "High",
-        "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=35137",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0035;hb=HEAD"
-        ],
-        "description": "The catopen function in the GNU C Library version 2.0 and later accept LANG environment variable entries that contain '/' or that are equal to \"..\", unless the program is setuid or setgid (AT_SECURE).  An attacker who can set LANG in the environment of a program that uses catopen can make it load a message catalog (.mo file) from an arbitrary location in the file system. A crafted .mo file can crash the program through out-of-range offsets, or supply translations whose format directives do not match the arguments passed by the program.  That causes undefined behaviour in the printf family of functions and may allow arbitrary code execution with the privileges of the program.  The safety of message catalogs relies on them being installed in trusted, read-only locations, and the directory traversal bypasses this.  This is similar in impact as CVE-2026-84243.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-            "metrics": {
-              "baseScore": 7,
-              "exploitabilityScore": 1.1,
-              "impactScore": 5.9
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-146837",
-            "epss": 0.00357,
-            "percentile": 0.31113,
-            "date": "2026-12-21"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-146837",
-            "cwe": "CWE-23",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.25882499999999997
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r39"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-146837",
-            "versionConstraint": ">= 2.0, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "86b41239eeac005e",
-        "name": "glibc-2.44",
-        "version": "2.44-r39",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r39:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r39?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r39.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
         "id": "CVE-2025-15367",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2025-15367",
         "namespace": "nvd:cpe",
@@ -438,8 +215,8 @@
           {
             "cve": "CVE-2025-15367",
             "epss": 0.00404,
-            "percentile": 0.36548,
-            "date": "2026-12-21"
+            "percentile": 0.36521,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -510,7 +287,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -627,8 +404,8 @@
           {
             "cve": "CVE-2026-124249",
             "epss": 0.00306,
-            "percentile": 0.24778,
-            "date": "2026-12-21"
+            "percentile": 0.24747,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -699,7 +476,384 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
+            "accessPath": "/usr/lib/apk/db/installed",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "",
+        "licenses": [
+          "PSF-2.0"
+        ],
+        "cpes": [
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261215-r0?arch=x86_64&distro=wolfi-20230201",
+        "upstreams": [
+          {
+            "name": "python-3.13"
+          }
+        ],
+        "metadataType": "ApkMetadata",
+        "metadata": {
+          "files": [
+            {
+              "path": "/usr"
+            },
+            {
+              "path": "/usr/bin"
+            },
+            {
+              "path": "/usr/bin/pydoc3"
+            },
+            {
+              "path": "/usr/bin/python"
+            },
+            {
+              "path": "/usr/bin/python3"
+            },
+            {
+              "path": "/usr/lib"
+            },
+            {
+              "path": "/usr/lib/python3.13"
+            },
+            {
+              "path": "/var"
+            },
+            {
+              "path": "/var/lib"
+            },
+            {
+              "path": "/var/lib/db"
+            },
+            {
+              "path": "/var/lib/db/sbom"
+            },
+            {
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261215-r0.spdx.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-115559",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-115559",
+        "namespace": "nvd:cpe",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/python/cpython/commit/2f0e294d85c905691e360586ebd1d1f7e7a1f5df",
+          "https://github.com/python/cpython/commit/712ab1d4abefde5a925d517a31453e1054cf325c",
+          "https://github.com/python/cpython/commit/71d4d3c4ae8de31da9e6373ae9fe4c7a7e02f113",
+          "https://github.com/python/cpython/commit/823087b4f5df6f6e6bf70bfd231fb5c5ecfc40b7",
+          "https://github.com/python/cpython/commit/ffe572873595c6d12c9d96a6a0b0363f497432c4",
+          "https://github.com/python/cpython/issues/160369",
+          "https://github.com/python/cpython/pull/160370",
+          "https://mail.python.org/archives/list/security-announce@python.org/thread/LVAGFOFG26QVXEM6VXXPRMMOZBHM4CVB/"
+        ],
+        "description": "IMAP4.starttls() wraps the socket in TLS but leaves self._readbuf, imaplib's own read-ahead buffer, untouched. Any plaintext bytes that arrived in the same recv() as the tagged OK to STARTTLS are returned by readline() after the handshake, so the client treats them as the first responses on the protected channel. A network attacker who cannot break TLS can append forged lines after the server's OK, let the handshake complete with the real server and a valid certificate, and have the client accept the forged CAPABILITY and the forged tagged completion of the next command. This is the STARTTLS command/response injection class of CVE-2011-0411.",
+        "cvss": [
+          {
+            "source": "cna@python.org",
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "metrics": {
+              "baseScore": 6.3
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-115559",
+            "epss": 0.00298,
+            "percentile": 0.23669,
+            "date": "2026-12-22"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-115559",
+            "cwe": "CWE-319",
+            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [],
+          "state": "unknown"
+        },
+        "advisories": [],
+        "risk": 0.16836999999999996
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python:python:3.13.18_git20261215:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261215-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-115559",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+            ]
+          }
+        },
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261215-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-115559",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
+            ]
+          }
+        }
+      ],
+      "artifact": {
+        "id": "bd53153ce5d0b36f",
+        "name": "python-3.13",
+        "version": "3.13.18_git20261215-r0",
+        "type": "apk",
+        "locations": [
+          {
+            "path": "/usr/lib/apk/db/installed",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
+            "accessPath": "/usr/lib/apk/db/installed",
+            "annotations": {
+              "evidence": "primary"
+            }
+          }
+        ],
+        "language": "",
+        "licenses": [
+          "PSF-2.0"
+        ],
+        "cpes": [
+          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python-3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python_3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
+          "cpe:2.3:a:python:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*"
+        ],
+        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261215-r0?arch=x86_64&distro=wolfi-20230201",
+        "upstreams": [
+          {
+            "name": "python-3.13"
+          }
+        ],
+        "metadataType": "ApkMetadata",
+        "metadata": {
+          "files": [
+            {
+              "path": "/usr"
+            },
+            {
+              "path": "/usr/bin"
+            },
+            {
+              "path": "/usr/bin/pydoc3"
+            },
+            {
+              "path": "/usr/bin/python"
+            },
+            {
+              "path": "/usr/bin/python3"
+            },
+            {
+              "path": "/usr/lib"
+            },
+            {
+              "path": "/usr/lib/python3.13"
+            },
+            {
+              "path": "/var"
+            },
+            {
+              "path": "/var/lib"
+            },
+            {
+              "path": "/var/lib/db"
+            },
+            {
+              "path": "/var/lib/db/sbom"
+            },
+            {
+              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261215-r0.spdx.json"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "vulnerability": {
+        "id": "CVE-2026-116566",
+        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-116566",
+        "namespace": "nvd:cpe",
+        "severity": "Medium",
+        "urls": [
+          "https://github.com/python/cpython/commit/131a3a66c5f400b588f9fd2732a5ed4e89623ee3",
+          "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
+          "https://github.com/python/cpython/commit/85736acae75467a6ec565f6b609147e8ae8655fc",
+          "https://github.com/python/cpython/commit/ce7576dd2e92016a16a4b3dd7be06b6131a67524",
+          "https://github.com/python/cpython/commit/e79b33bf3427390b8b1532463d18001a08f23c39",
+          "https://github.com/python/cpython/issues/160898",
+          "https://github.com/python/cpython/pull/160899",
+          "https://mail.python.org/archives/list/security-announce@python.org/thread/HCHE62VYTPYI6WOPJQDWUBR4CINBPSM7/",
+          "http://www.openwall.com/lists/oss-security/2026/10/29/4"
+        ],
+        "description": "socket.getaddrinfo() previously accepted null bytes within *host* and *port* parameters which can cause the values to be silently truncated.",
+        "cvss": [
+          {
+            "source": "cna@python.org",
+            "type": "Secondary",
+            "version": "4.0",
+            "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "metrics": {
+              "baseScore": 5.3
+            },
+            "vendorMetadata": {}
+          }
+        ],
+        "epss": [
+          {
+            "cve": "CVE-2026-116566",
+            "epss": 0.003,
+            "percentile": 0.24065,
+            "date": "2026-12-22"
+          }
+        ],
+        "cwes": [
+          {
+            "cve": "CVE-2026-116566",
+            "cwe": "CWE-158",
+            "source": "cna@python.org",
+            "type": "Secondary"
+          }
+        ],
+        "fix": {
+          "versions": [],
+          "state": "unknown"
+        },
+        "advisories": [],
+        "risk": 0.15450000000000003
+      },
+      "relatedVulnerabilities": [],
+      "matchDetails": [
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python:python:3.13.18_git20261215:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261215-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-116566",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
+            ]
+          }
+        },
+        {
+          "type": "cpe-match",
+          "matcher": "apk-matcher",
+          "searchedBy": {
+            "namespace": "nvd:cpe",
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215:*:*:*:*:*:*:*"
+            ],
+            "package": {
+              "name": "python-3.13",
+              "version": "3.13.18_git20261215-r0"
+            }
+          },
+          "found": {
+            "vulnerabilityID": "CVE-2026-116566",
+            "versionConstraint": "< 3.16.0 (unknown)",
+            "cpes": [
+              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
+            ]
+          }
+        }
+      ],
+      "artifact": {
+        "id": "bd53153ce5d0b36f",
+        "name": "python-3.13",
+        "version": "3.13.18_git20261215-r0",
+        "type": "apk",
+        "locations": [
+          {
+            "path": "/usr/lib/apk/db/installed",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -825,8 +979,8 @@
           {
             "cve": "CVE-2026-152923",
             "epss": 0.00285,
-            "percentile": 0.22167,
-            "date": "2026-12-21"
+            "percentile": 0.22136,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -876,7 +1030,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -937,611 +1091,16 @@
     },
     {
       "vulnerability": {
-        "id": "CVE-2026-116566",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-116566",
-        "namespace": "nvd:cpe",
-        "severity": "Medium",
-        "urls": [
-          "https://github.com/python/cpython/commit/131a3a66c5f400b588f9fd2732a5ed4e89623ee3",
-          "https://github.com/python/cpython/commit/71a0b044789efe2583ff9b9e3d28528e9dd20f7f",
-          "https://github.com/python/cpython/commit/85736acae75467a6ec565f6b609147e8ae8655fc",
-          "https://github.com/python/cpython/commit/ce7576dd2e92016a16a4b3dd7be06b6131a67524",
-          "https://github.com/python/cpython/commit/e79b33bf3427390b8b1532463d18001a08f23c39",
-          "https://github.com/python/cpython/issues/160898",
-          "https://github.com/python/cpython/pull/160899",
-          "https://mail.python.org/archives/list/security-announce@python.org/thread/HCHE62VYTPYI6WOPJQDWUBR4CINBPSM7/",
-          "http://www.openwall.com/lists/oss-security/2026/10/29/4"
-        ],
-        "description": "socket.getaddrinfo() previously accepted null bytes within *host* and *port* parameters which can cause the values to be silently truncated.",
-        "cvss": [
-          {
-            "source": "cna@python.org",
-            "type": "Secondary",
-            "version": "4.0",
-            "vector": "CVSS:4.0/AV:A/AC:L/AT:P/PR:H/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-            "metrics": {
-              "baseScore": 5.3
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-116566",
-            "epss": 0.00258,
-            "percentile": 0.18212,
-            "date": "2026-12-21"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-116566",
-            "cwe": "CWE-158",
-            "source": "cna@python.org",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": "unknown"
-        },
-        "advisories": [],
-        "risk": 0.13287
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261215:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261215-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-116566",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        },
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261215-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-116566",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "bd53153ce5d0b36f",
-        "name": "python-3.13",
-        "version": "3.13.18_git20261215-r0",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "PSF-2.0"
-        ],
-        "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261215-r0?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "python-3.13"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/pydoc3"
-            },
-            {
-              "path": "/usr/bin/python"
-            },
-            {
-              "path": "/usr/bin/python3"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/python3.13"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261215-r0.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "CVE-2026-145112",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-145112",
-        "namespace": "nvd:cpe",
-        "severity": "Low",
-        "urls": [
-          "https://sourceware.org/bugzilla/show_bug.cgi?id=35136",
-          "https://sourceware.org/git/?p=glibc.git;a=blob_plain;f=advisories/GLIBC-SA-2026-0034;hb=HEAD"
-        ],
-        "description": "The regcomp and regexec functions in the GNU C Library version 2.3 onwards may read freed memory and free the same heap block twice when a memory allocation fails while a regular expression is compiled or matched.  This is similar in impact to CVE-2026-100290 but in a different internal function.",
-        "cvss": [
-          {
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary",
-            "version": "3.1",
-            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
-            "metrics": {
-              "baseScore": 3.7,
-              "exploitabilityScore": 2.3,
-              "impactScore": 1.5
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-145112",
-            "epss": 0.00388,
-            "percentile": 0.34834,
-            "date": "2026-12-21"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-145112",
-            "cwe": "CWE-415",
-            "source": "3ff69d7a-14f2-4f67-a097-88dee7810d18",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": ""
-        },
-        "advisories": [],
-        "risk": 0.12997999999999998
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:2.44:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "glibc-2.44",
-              "version": "2.44-r39"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-145112",
-            "versionConstraint": ">= 2.3, <= 2.44 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:gnu:glibc:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "86b41239eeac005e",
-        "name": "glibc-2.44",
-        "version": "2.44-r39",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "LGPL-2.1-or-later"
-        ],
-        "cpes": [
-          "cpe:2.3:a:glibc-2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc-2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc_2.44:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc-2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc_2.44:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:glibc:glibc:2.44-r39:*:*:*:*:*:*:*",
-          "cpe:2.3:a:gnu:glibc:2.44-r39:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/glibc-2.44@2.44-r39?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "glibc-2.44"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/etc"
-            },
-            {
-              "path": "/etc/rpc"
-            },
-            {
-              "path": "/etc/apk"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d"
-            },
-            {
-              "path": "/etc/apk/commit_hooks.d/ldconfig-commit.sh"
-            },
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/ld.so"
-            },
-            {
-              "path": "/usr/bin/ldconfig"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/libBrokenLocale.so.1"
-            },
-            {
-              "path": "/usr/lib/libanl.so.1"
-            },
-            {
-              "path": "/usr/lib/libc.so.6"
-            },
-            {
-              "path": "/usr/lib/libc_malloc_debug.so.0"
-            },
-            {
-              "path": "/usr/lib/libdl.so.2"
-            },
-            {
-              "path": "/usr/lib/libm.so.6"
-            },
-            {
-              "path": "/usr/lib/libmemusage.so"
-            },
-            {
-              "path": "/usr/lib/libmvec.so.1"
-            },
-            {
-              "path": "/usr/lib/libnsl.so.1"
-            },
-            {
-              "path": "/usr/lib/libnss_compat.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_dns.so.2"
-            },
-            {
-              "path": "/usr/lib/libnss_files.so.2"
-            },
-            {
-              "path": "/usr/lib/libpthread.so.0"
-            },
-            {
-              "path": "/usr/lib/libresolv.so.2"
-            },
-            {
-              "path": "/usr/lib/librt.so.1"
-            },
-            {
-              "path": "/usr/lib/libthread_db.so.1"
-            },
-            {
-              "path": "/usr/lib/libutil.so.1"
-            },
-            {
-              "path": "/usr/lib/audit"
-            },
-            {
-              "path": "/usr/lib/locale"
-            },
-            {
-              "path": "/usr/share"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/glibc-2.44-2.44-r39.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
-        "id": "CVE-2026-115559",
-        "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-115559",
-        "namespace": "nvd:cpe",
-        "severity": "Medium",
-        "urls": [
-          "https://github.com/python/cpython/commit/2f0e294d85c905691e360586ebd1d1f7e7a1f5df",
-          "https://github.com/python/cpython/commit/712ab1d4abefde5a925d517a31453e1054cf325c",
-          "https://github.com/python/cpython/commit/71d4d3c4ae8de31da9e6373ae9fe4c7a7e02f113",
-          "https://github.com/python/cpython/commit/823087b4f5df6f6e6bf70bfd231fb5c5ecfc40b7",
-          "https://github.com/python/cpython/commit/ffe572873595c6d12c9d96a6a0b0363f497432c4",
-          "https://github.com/python/cpython/issues/160369",
-          "https://github.com/python/cpython/pull/160370",
-          "https://mail.python.org/archives/list/security-announce@python.org/thread/LVAGFOFG26QVXEM6VXXPRMMOZBHM4CVB/"
-        ],
-        "description": "IMAP4.starttls() wraps the socket in TLS but leaves self._readbuf, imaplib's own read-ahead buffer, untouched. Any plaintext bytes that arrived in the same recv() as the tagged OK to STARTTLS are returned by readline() after the handshake, so the client treats them as the first responses on the protected channel. A network attacker who cannot break TLS can append forged lines after the server's OK, let the handshake complete with the real server and a valid certificate, and have the client accept the forged CAPABILITY and the forged tagged completion of the next command. This is the STARTTLS command/response injection class of CVE-2011-0411.",
-        "cvss": [
-          {
-            "source": "cna@python.org",
-            "type": "Secondary",
-            "version": "4.0",
-            "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-            "metrics": {
-              "baseScore": 6.3
-            },
-            "vendorMetadata": {}
-          }
-        ],
-        "epss": [
-          {
-            "cve": "CVE-2026-115559",
-            "epss": 0.00201,
-            "percentile": 0.10159,
-            "date": "2026-12-21"
-          }
-        ],
-        "cwes": [
-          {
-            "cve": "CVE-2026-115559",
-            "cwe": "CWE-319",
-            "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0",
-            "type": "Secondary"
-          }
-        ],
-        "fix": {
-          "versions": [],
-          "state": "unknown"
-        },
-        "advisories": [],
-        "risk": 0.113565
-      },
-      "relatedVulnerabilities": [],
-      "matchDetails": [
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python:python:3.13.18_git20261215:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261215-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-115559",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        },
-        {
-          "type": "cpe-match",
-          "matcher": "apk-matcher",
-          "searchedBy": {
-            "namespace": "nvd:cpe",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215:*:*:*:*:*:*:*"
-            ],
-            "package": {
-              "name": "python-3.13",
-              "version": "3.13.18_git20261215-r0"
-            }
-          },
-          "found": {
-            "vulnerabilityID": "CVE-2026-115559",
-            "versionConstraint": "< 3.16.0 (unknown)",
-            "cpes": [
-              "cpe:2.3:a:python_software_foundation:python:*:*:*:*:*:*:*:*"
-            ]
-          }
-        }
-      ],
-      "artifact": {
-        "id": "bd53153ce5d0b36f",
-        "name": "python-3.13",
-        "version": "3.13.18_git20261215-r0",
-        "type": "apk",
-        "locations": [
-          {
-            "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
-            "accessPath": "/usr/lib/apk/db/installed",
-            "annotations": {
-              "evidence": "primary"
-            }
-          }
-        ],
-        "language": "",
-        "licenses": [
-          "PSF-2.0"
-        ],
-        "cpes": [
-          "cpe:2.3:a:python-software-foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software-foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software_foundation:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_software:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python-3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python-3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python_3.13:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python_3.13:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*",
-          "cpe:2.3:a:python:python:3.13.18_git20261215-r0:*:*:*:*:*:*:*"
-        ],
-        "purl": "pkg:apk/wolfi/python-3.13@3.13.18_git20261215-r0?arch=x86_64&distro=wolfi-20230201",
-        "upstreams": [
-          {
-            "name": "python-3.13"
-          }
-        ],
-        "metadataType": "ApkMetadata",
-        "metadata": {
-          "files": [
-            {
-              "path": "/usr"
-            },
-            {
-              "path": "/usr/bin"
-            },
-            {
-              "path": "/usr/bin/pydoc3"
-            },
-            {
-              "path": "/usr/bin/python"
-            },
-            {
-              "path": "/usr/bin/python3"
-            },
-            {
-              "path": "/usr/lib"
-            },
-            {
-              "path": "/usr/lib/python3.13"
-            },
-            {
-              "path": "/var"
-            },
-            {
-              "path": "/var/lib"
-            },
-            {
-              "path": "/var/lib/db"
-            },
-            {
-              "path": "/var/lib/db/sbom"
-            },
-            {
-              "path": "/var/lib/db/sbom/python-3.13-3.13.18_git20261215-r0.spdx.json"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "vulnerability": {
         "id": "CVE-2026-16052",
         "dataSource": "https://nvd.nist.gov/vuln/detail/CVE-2026-16052",
         "namespace": "nvd:cpe",
         "severity": "Low",
         "urls": [
+          "https://github.com/python/cpython/commit/27026842f6774c167295f4b59972589f12ec5987",
+          "https://github.com/python/cpython/commit/3ac2ae9ee8c6095f2731f4cb02ec37804ff976b4",
+          "https://github.com/python/cpython/commit/48964cf2f96fa2aa047c8d010fc5da37cb03409b",
+          "https://github.com/python/cpython/commit/b502bf03a8ad97dd4a146c77b475073f6678b5ba",
+          "https://github.com/python/cpython/commit/f35432b25446370486b9c058eee1f5762f02373c",
           "https://github.com/python/cpython/issues/161707",
           "https://github.com/python/cpython/pull/161711",
           "https://mail.python.org/archives/list/security-announce@python.org/thread/IZL4QUFV7PKGT2JYSU2DCBMLTWYJDGKZ/"
@@ -1562,9 +1121,9 @@
         "epss": [
           {
             "cve": "CVE-2026-16052",
-            "epss": 0.00376,
-            "percentile": 0.3341,
-            "date": "2026-12-21"
+            "epss": 0.00443,
+            "percentile": 0.40059,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -1580,7 +1139,7 @@
           "state": "unknown"
         },
         "advisories": [],
-        "risk": 0.09963999999999999
+        "risk": 0.117395
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -1635,7 +1194,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1750,9 +1309,9 @@
         "epss": [
           {
             "cve": "CVE-2026-103995",
-            "epss": 0.00388,
-            "percentile": 0.3483,
-            "date": "2026-12-21"
+            "epss": 0.00444,
+            "percentile": 0.40166,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -1768,7 +1327,7 @@
           "state": "unknown"
         },
         "advisories": [],
-        "risk": 0.097
+        "risk": 0.11100000000000002
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -1823,7 +1382,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -1939,9 +1498,9 @@
         "epss": [
           {
             "cve": "CVE-2026-115791",
-            "epss": 0.00161,
-            "percentile": 0.0521,
-            "date": "2026-12-21"
+            "epss": 0.00169,
+            "percentile": 0.06245,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -1957,7 +1516,7 @@
           "state": "unknown"
         },
         "advisories": [],
-        "risk": 0.082915
+        "risk": 0.08703500000000002
       },
       "relatedVulnerabilities": [],
       "matchDetails": [
@@ -2012,7 +1571,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2127,8 +1686,8 @@
           {
             "cve": "CVE-2026-19552",
             "epss": 0.00341,
-            "percentile": 0.29242,
-            "date": "2026-12-21"
+            "percentile": 0.29204,
+            "date": "2026-12-22"
           }
         ],
         "cwes": [
@@ -2199,7 +1758,7 @@
         "locations": [
           {
             "path": "/usr/lib/apk/db/installed",
-            "layerID": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
+            "layerID": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
             "accessPath": "/usr/lib/apk/db/installed",
             "annotations": {
               "evidence": "primary"
@@ -2286,23 +1845,23 @@
   "source": {
     "type": "image",
     "target": {
-      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:16c9323746ee6a6bdc40d746909e48196b83191a2ae841c4751849fad9c96fe9",
-      "imageID": "sha256:07805f1c536f72a067138c0a16ce7423a3eaa7f772db2d051862a0b025b61aab",
-      "manifestDigest": "sha256:20f177607f88a74d7448f9cf6321b3cc89656b7df5b82affc186969a56d96555",
+      "userInput": "ghcr.io/conduktor/base-monitoring@sha256:f4fd7fa1e8bb89e5104ebf2652debdc285c2291a68f9a8bdfa0de3a30038033e",
+      "imageID": "sha256:86e059524377e3598b29c1f8488f7744c0569a761cf849fc5fc303529f60acc2",
+      "manifestDigest": "sha256:a1b9b9e8fb0e19b13e36148119dcac6b2ac4488150e700832c96d80b46d77e1c",
       "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
       "tags": [],
-      "imageSize": 581916222,
+      "imageSize": 581916304,
       "layers": [
         {
           "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-          "digest": "sha256:5bbff9fc6104dae20c7b2404a168fec883195ef2241bb08b98f1a02ebe572c5f",
-          "size": 581916222
+          "digest": "sha256:a014e79549b17a71bf7c0e1031ed1cf6fd33a562a08a2a8d5715521ef6a7a7c5",
+          "size": 581916304
         }
       ],
-      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6MDc4MDVmMWM1MzZmNzJhMDY3MTM4YzBhMTZjZTc0MjNhM2VhYTdmNzcyZGIyZDA1MTg2MmEwYjAyNWI2MWFhYiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU5MDQ1MTEsImRpZ2VzdCI6InNoYTI1Njo1YmJmZjlmYzYxMDRkYWUyMGM3YjI0MDRhMTY4ZmVjODgzMTk1ZWYyMjQxYmIwOGI5OGYxYTAyZWJlNTcyYzVmIn1dfQ==",
-      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTIyVDE4OjQ0OjE4WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0yMlQxODo0NDoxOFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1Njo1YmJmZjlmYzYxMDRkYWUyMGM3YjI0MDRhMTY4ZmVjODgzMTk1ZWYyMjQxYmIwOGI5OGYxYTAyZWJlNTcyYzVmIl19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0yMlQxODo0NDoxOFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
+      "manifest": "eyJzY2hlbWFWZXJzaW9uIjoyLCJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZG9ja2VyLmRpc3RyaWJ1dGlvbi5tYW5pZmVzdC52Mitqc29uIiwiY29uZmlnIjp7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuY29udGFpbmVyLmltYWdlLnYxK2pzb24iLCJzaXplIjoxMTczLCJkaWdlc3QiOiJzaGEyNTY6ODZlMDU5NTI0Mzc3ZTM1OThiMjljMWY4NDg4Zjc3NDRjMDU2OWE3NjFjZjg0OWZjNWZjMzAzNTI5ZjYwYWNjMiJ9LCJsYXllcnMiOlt7Im1lZGlhVHlwZSI6ImFwcGxpY2F0aW9uL3ZuZC5kb2NrZXIuaW1hZ2Uucm9vdGZzLmRpZmYudGFyLmd6aXAiLCJzaXplIjoyMTU5MDQ2ODksImRpZ2VzdCI6InNoYTI1NjphMDE0ZTc5NTQ5YjE3YTcxYmY3YzBlMTAzMWVkMWNmNmZkMzNhNTYyYTA4YTJhOGQ1NzE1NTIxZWY2YTdhN2M1In1dfQ==",
+      "config": "eyJhcmNoaXRlY3R1cmUiOiJhbWQ2NCIsImF1dGhvciI6ImdpdGh1Yi5jb20vY2hhaW5ndWFyZC1kZXYvYXBrbyIsImNyZWF0ZWQiOiIyMDI2LTEyLTIyVDE4OjQ0OjE4WiIsImhpc3RvcnkiOlt7ImF1dGhvciI6ImFwa28iLCJjcmVhdGVkIjoiMjAyNi0xMi0yMlQxODo0NDoxOFoiLCJjcmVhdGVkX2J5IjoiYXBrbyIsImNvbW1lbnQiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSBieSBDb25kdWt0b3IifV0sIm9zIjoibGludXgiLCJyb290ZnMiOnsidHlwZSI6ImxheWVycyIsImRpZmZfaWRzIjpbInNoYTI1NjphMDE0ZTc5NTQ5YjE3YTcxYmY3YzBlMTAzMWVkMWNmNmZkMzNhNTYyYTA4YTJhOGQ1NzE1NTIxZWY2YTdhN2M1Il19LCJjb25maWciOnsiQ21kIjpbIi9iaW4vYmFzaCJdLCJFbnYiOlsiTEFORz1DLlVURi04IiwiTUlHUkFUSU9OU19ESVI9L29wdC9tb25pdG9yaW5nL2NvcnRleC9taWdyYXRpb25zIiwiUEFUSD0vb3B0L21vbml0b3JpbmcvcHJvbWV0aGV1czovb3B0L21vbml0b3JpbmcvY29ydGV4Oi91c3Ivc2Jpbjovc2JpbjovdXNyL2JpbjovYmluIiwiU1NMX0NFUlRfRklMRT0vZXRjL3NzbC9jZXJ0cy9jYS1jZXJ0aWZpY2F0ZXMuY3J0IiwiVFo9VVRDIl0sIkxhYmVscyI6eyJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuYXV0aG9ycyI6IkNvbmR1a3RvciBcdTAwM2NzdXBwb3J0QGNvbmR1a3Rvci5pb1x1MDAzZSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5jcmVhdGVkIjoiMjAyNi0xMi0yMlQxODo0NDoxOFoiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UuZGVzY3JpcHRpb24iOiJNaW5pbWFsIGdsaWJjL1dvbGZpIGJhc2UgaW1hZ2Ugd2l0aCBDb25kdWt0b3IncyBQcm9tZXRoZXVzIGFuZCBDb3J0ZXggYnVpbGRzIHBsdXMgc3VwZXJ2aXNvcmQuIiwib3JnLm9wZW5jb250YWluZXJzLmltYWdlLmxpY2Vuc2VzIjoiQXBhY2hlLTIuMCIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS5zb3VyY2UiOiJodHRwczovL2dpdGh1Yi5jb20vY29uZHVrdG9yL2NvbnRhaW5lci1pbWFnZXMiLCJvcmcub3BlbmNvbnRhaW5lcnMuaW1hZ2UudGl0bGUiOiJDb25kdWt0b3IgbW9uaXRvcmluZyBiYXNlIGltYWdlIChXb2xmaS9hcGtvKSIsIm9yZy5vcGVuY29udGFpbmVycy5pbWFnZS52ZW5kb3IiOiJDb25kdWt0b3IifX19",
       "repoDigests": [
-        "ghcr.io/conduktor/base-monitoring@sha256:16c9323746ee6a6bdc40d746909e48196b83191a2ae841c4751849fad9c96fe9"
+        "ghcr.io/conduktor/base-monitoring@sha256:f4fd7fa1e8bb89e5104ebf2652debdc285c2291a68f9a8bdfa0de3a30038033e"
       ],
       "architecture": "amd64",
       "os": "linux",
@@ -2329,7 +1888,7 @@
       "output": [
         "json"
       ],
-      "file": "/tmp/grype-J0mDRY/output",
+      "file": "/tmp/grype-6SeHTX/output",
       "pretty": false,
       "distro": "",
       "add-cpes-if-none": false,
