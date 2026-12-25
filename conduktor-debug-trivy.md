@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 39 | 37 | 3 | 79 |
+| 0 | 40 | 37 | 3 | 80 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -39,6 +39,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`CVE-2026-56741`](https://avd.aquasec.com/nvd/cve-2026-56741) | `org.jline:jline-remote-telnet` | `3.30.4` | `4.2.1, 4.0.16, 3.30.14` |
 | :orange_circle: high | [`CVE-2026-108106`](https://avd.aquasec.com/nvd/cve-2026-108106) | `org.xerial.snappy:snappy-java` | `1.1.10.7` | `1.1.10.9` |
 | :orange_circle: high | [`CVE-2026-93451`](https://avd.aquasec.com/nvd/cve-2026-93451) | `org.xerial.snappy:snappy-java` | `1.1.10.7` | `1.1.10.9` |
+| :orange_circle: high | [`CVE-2026-93452`](https://avd.aquasec.com/nvd/cve-2026-93452) | `org.xerial.snappy:snappy-java` | `1.1.10.7` | `1.1.10.9` |
 | :orange_circle: high | [`CVE-2026-111943`](https://avd.aquasec.com/nvd/cve-2026-111943) | `stdlib` | `v1.25.12` | `1.26.10, 1.27.3` |
 | :orange_circle: high | [`CVE-2026-33818`](https://avd.aquasec.com/nvd/cve-2026-33818) | `stdlib` | `v1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :orange_circle: high | [`CVE-2026-39821`](https://avd.aquasec.com/nvd/cve-2026-39821) | `stdlib` | `v1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |

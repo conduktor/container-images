@@ -11,11 +11,15 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/base-jre-25/t
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 0 | 4 | 0 | 4 |
+| 0 | 2 | 6 | 0 | 8 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
+| :orange_circle: high | [`CVE-2026-154739`](https://nvd.nist.gov/vuln/detail/CVE-2026-154739) | `sqlite-libs` | `3.55.0-r0` | — |
+| :orange_circle: high | [`CVE-2026-154740`](https://nvd.nist.gov/vuln/detail/CVE-2026-154740) | `sqlite-libs` | `3.55.0-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-90781`](https://nvd.nist.gov/vuln/detail/CVE-2026-90781) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96674`](https://nvd.nist.gov/vuln/detail/CVE-2026-96674) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-96675`](https://nvd.nist.gov/vuln/detail/CVE-2026-96675) | `alsa-lib` | `1.2.16.1-r6` | — |
 | :yellow_circle: medium | [`CVE-2026-152923`](https://nvd.nist.gov/vuln/detail/CVE-2026-152923) | `sqlite-libs` | `3.55.0-r0` | — |
+| :yellow_circle: medium | [`CVE-2026-154741`](https://nvd.nist.gov/vuln/detail/CVE-2026-154741) | `sqlite-libs` | `3.55.0-r0` | — |
+| :yellow_circle: medium | [`CVE-2026-154742`](https://nvd.nist.gov/vuln/detail/CVE-2026-154742) | `sqlite-libs` | `3.55.0-r0` | — |

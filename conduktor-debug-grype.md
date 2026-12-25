@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 4 | 124 | 60 | 10 | 276 |
+| 4 | 127 | 62 | 10 | 281 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -96,7 +96,10 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`CVE-2026-6464`](https://images.chainguard.dev/security/CVE-2026-6464) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :orange_circle: high | [`CVE-2026-6471`](https://images.chainguard.dev/security/CVE-2026-6471) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :orange_circle: high | [`GHSA-gwq9-9ffj-mvrv`](https://github.com/advisories/GHSA-gwq9-9ffj-mvrv) | `snappy-java` | `1.1.10.7` | `1.1.10.9` |
+| :orange_circle: high | [`GHSA-pm27-vjq7-f5fv`](https://github.com/advisories/GHSA-pm27-vjq7-f5fv) | `snappy-java` | `1.1.10.7` | `1.1.10.9` |
 | :orange_circle: high | [`GHSA-q233-g92q-qxp6`](https://github.com/advisories/GHSA-q233-g92q-qxp6) | `snappy-java` | `1.1.10.7` | `1.1.10.9` |
+| :orange_circle: high | [`CVE-2026-154739`](https://nvd.nist.gov/vuln/detail/CVE-2026-154739) | `sqlite-libs` | `3.55.0-r0` | — |
+| :orange_circle: high | [`CVE-2026-154740`](https://nvd.nist.gov/vuln/detail/CVE-2026-154740) | `sqlite-libs` | `3.55.0-r0` | — |
 | :orange_circle: high | [`CVE-2026-33818`](https://nvd.nist.gov/vuln/detail/CVE-2026-33818) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :orange_circle: high | [`CVE-2026-46600`](https://nvd.nist.gov/vuln/detail/CVE-2026-46600) | `stdlib` | `go1.25.12` | `1.26.6, 1.27.0-rc.3` |
 | :orange_circle: high | [`CVE-2026-56853`](https://nvd.nist.gov/vuln/detail/CVE-2026-56853) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
@@ -189,6 +192,8 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`CVE-2026-6470`](https://images.chainguard.dev/security/CVE-2026-6470) | `postgresql-17-client-base` | `17.10-r1` | `17.11-r0` |
 | :yellow_circle: medium | [`GHSA-xqrx-qh46-34m7`](https://github.com/advisories/GHSA-xqrx-qh46-34m7) | `snappy-java` | `1.1.10.7` | `1.1.10.9` |
 | :yellow_circle: medium | [`CVE-2026-152923`](https://nvd.nist.gov/vuln/detail/CVE-2026-152923) | `sqlite-libs` | `3.55.0-r0` | — |
+| :yellow_circle: medium | [`CVE-2026-154741`](https://nvd.nist.gov/vuln/detail/CVE-2026-154741) | `sqlite-libs` | `3.55.0-r0` | — |
+| :yellow_circle: medium | [`CVE-2026-154742`](https://nvd.nist.gov/vuln/detail/CVE-2026-154742) | `sqlite-libs` | `3.55.0-r0` | — |
 | :yellow_circle: medium | [`CVE-2026-111943`](https://nvd.nist.gov/vuln/detail/CVE-2026-111943) | `stdlib` | `go1.25.12` | `1.26.10, 1.27.3` |
 | :yellow_circle: medium | [`CVE-2026-56858`](https://nvd.nist.gov/vuln/detail/CVE-2026-56858) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
 | :yellow_circle: medium | [`CVE-2026-56860`](https://nvd.nist.gov/vuln/detail/CVE-2026-56860) | `stdlib` | `go1.25.12` | `1.25.13, 1.26.6, 1.27.0-rc.3` |
