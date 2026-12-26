@@ -78,8 +78,8 @@
           "ID": "busybox@1.38.0-r4",
           "Name": "busybox",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/busybox@1.38.0-r4?arch=x86_64&origin=busybox",
-            "UID": "2e300b465472f269"
+            "PURL": "pkg:apk/wolfi/busybox@1.38.0-r4?arch=x86_64&distro=20230201",
+            "UID": "6b3907fda0a6e8e"
           },
           "Version": "1.38.0-r4",
           "Arch": "x86_64",
@@ -88,36 +88,50 @@
           "Licenses": [
             "GPL-2.0-only"
           ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r39",
+            "ld-linux-2.44@2.44-r39",
+            "libcrypt1-2.44@2.44-r39",
+            "wolfi-baselayout@20230201-r31"
+          ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:8e12110af709116037b08daba0089613821e5081",
           "InstalledFiles": [
             "etc/securetty",
             "etc/busybox-paths.d/busybox",
             "usr/bin/busybox",
             "var/lib/db/sbom/busybox-1.38.0-r4.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "ca-certificates-bundle@20261118-r0",
           "Name": "ca-certificates-bundle",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=x86_64&origin=ca-certificates",
-            "UID": "94d1d7fd6f352b89"
+            "PURL": "pkg:apk/wolfi/ca-certificates-bundle@20261118-r0?arch=x86_64&distro=20230201",
+            "UID": "9bce30994dea346a"
           },
           "Version": "20261118-r0",
           "Arch": "x86_64",
-          "SrcName": "ca-certificates-bundle",
+          "SrcName": "ca-certificates",
           "SrcVersion": "20261118-r0",
           "Licenses": [
-            "(MPL-2.0 AND MIT)"
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r31"
           ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:3013d13e4f6f59c65c8b61c55a805fe701630a78",
           "InstalledFiles": [
             "etc/pki/tls/certs/ca-bundle.crt",
             "etc/ssl/cert.pem",
@@ -125,14 +139,14 @@
             "etc/ssl/certs/ca-certificates.crt",
             "var/lib/db/sbom/ca-certificates-bundle-20261118-r0.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "glibc-2.44@2.44-r39",
           "Name": "glibc-2.44",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/glibc-2.44@2.44-r39?arch=x86_64&distro=wolfi",
-            "UID": "1088334eb9c4a409"
+            "PURL": "pkg:apk/wolfi/glibc-2.44@2.44-r39?arch=x86_64&distro=20230201",
+            "UID": "3ac3007d00116037"
           },
           "Version": "2.44-r39",
           "Arch": "x86_64",
@@ -141,10 +155,18 @@
           "Licenses": [
             "LGPL-2.1-or-later"
           ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44-locale-posix@2.44-r39",
+            "ld-linux-2.44@2.44-r39",
+            "libgcc@16.2.0-r5",
+            "wolfi-baselayout@20230201-r31"
+          ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:ea8a25bdc9107039e396760898943104d0f19c94",
           "InstalledFiles": [
             "etc/rpc",
             "etc/apk/commit_hooks.d/ldconfig-commit.sh",
@@ -169,26 +191,31 @@
             "usr/lib/libutil.so.1",
             "var/lib/db/sbom/glibc-2.44-2.44-r39.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "glibc-2.44-locale-posix@2.44-r39",
           "Name": "glibc-2.44-locale-posix",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r39?arch=x86_64&distro=wolfi",
-            "UID": "a9e5012fe011bded"
+            "PURL": "pkg:apk/wolfi/glibc-2.44-locale-posix@2.44-r39?arch=x86_64&distro=20230201",
+            "UID": "fcde77cc229e681d"
           },
           "Version": "2.44-r39",
           "Arch": "x86_64",
-          "SrcName": "glibc-2.44-locale-posix",
+          "SrcName": "glibc-2.44",
           "SrcVersion": "2.44-r39",
           "Licenses": [
             "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r31"
           ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:4141dfb2ddb1b411a7e7c039533ee1b9e9241b1b",
           "InstalledFiles": [
             "usr/lib/locale/C.utf8/LC_ADDRESS",
             "usr/lib/locale/C.utf8/LC_COLLATE",
@@ -204,113 +231,135 @@
             "usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
             "var/lib/db/sbom/glibc-2.44-locale-posix-2.44-r39.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "ld-linux-2.44@2.44-r39",
           "Name": "ld-linux-2.44",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/ld-linux-2.44@2.44-r39?arch=x86_64&distro=wolfi",
-            "UID": "7ccd0b21121b5c1e"
+            "PURL": "pkg:apk/wolfi/ld-linux-2.44@2.44-r39?arch=x86_64&distro=20230201",
+            "UID": "76b42d9f5dc80adc"
           },
           "Version": "2.44-r39",
           "Arch": "x86_64",
-          "SrcName": "ld-linux-2.44",
+          "SrcName": "glibc-2.44",
           "SrcVersion": "2.44-r39",
           "Licenses": [
             "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r39",
+            "wolfi-baselayout@20230201-r31"
           ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:12d672c8efd29a9f9b3c2ba991911a6ef53ce4c3",
           "InstalledFiles": [
             "etc/ld.so.conf",
             "etc/ld.so.conf.d/libc.conf",
             "usr/lib/ld-linux-x86-64.so.2",
             "var/lib/db/sbom/ld-linux-2.44-2.44-r39.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "libcrypt1-2.44@2.44-r39",
           "Name": "libcrypt1-2.44",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/libcrypt1-2.44@2.44-r39?arch=x86_64&distro=wolfi",
-            "UID": "1b8e4d412d20c65"
+            "PURL": "pkg:apk/wolfi/libcrypt1-2.44@2.44-r39?arch=x86_64&distro=20230201",
+            "UID": "7e8daba6742e7ad1"
           },
           "Version": "2.44-r39",
           "Arch": "x86_64",
-          "SrcName": "libcrypt1-2.44",
+          "SrcName": "glibc-2.44",
           "SrcVersion": "2.44-r39",
           "Licenses": [
             "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r39",
+            "libxcrypt@4.5.2-r8",
+            "wolfi-baselayout@20230201-r31"
           ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:3ccdc32a9cefe8c439b05b7883bccbf46ce55035",
           "InstalledFiles": [
             "var/lib/db/sbom/libcrypt1-2.44-2.44-r39.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "libgcc@16.2.0-r5",
           "Name": "libgcc",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=wolfi",
-            "UID": "6826147ddc526e22"
+            "PURL": "pkg:apk/wolfi/libgcc@16.2.0-r5?arch=x86_64&distro=20230201",
+            "UID": "dc989e2013103351"
           },
           "Version": "16.2.0-r5",
           "Arch": "x86_64",
-          "SrcName": "libgcc",
+          "SrcName": "gcc",
           "SrcVersion": "16.2.0-r5",
           "Licenses": [
             "GPL-3.0-or-later WITH GCC-exception-3.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-2.44@2.44-r39",
+            "ld-linux-2.44@2.44-r39"
           ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:bbe3ccec4b4ead2f0141aac776c079edb80bfeaa",
           "InstalledFiles": [
             "usr/lib/libgcc_s.so.1",
             "usr/lib/libgcc_s_asneeded.so",
             "var/lib/db/sbom/libgcc-16.2.0-r5.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "libxcrypt@4.5.2-r8",
           "Name": "libxcrypt",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/libxcrypt@4.5.2-r8?arch=x86_64&origin=libxcrypt",
-            "UID": "c5a54bde6a10ad8e"
+            "PURL": "pkg:apk/wolfi/libxcrypt@4.5.2-r8?arch=x86_64&distro=20230201",
+            "UID": "2b51baad33e7edb0"
           },
           "Version": "4.5.2-r8",
           "Arch": "x86_64",
           "SrcName": "libxcrypt",
           "SrcVersion": "4.5.2-r8",
           "Licenses": [
-            "(GPL-2.0-or-later AND LGPL-2.1-or-later)"
+            "GPL-2.0-or-later",
+            "LGPL-2.1-or-later"
           ],
+          "Maintainer": "wolfi",
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:fbc2ecc11a9fc780baa9bf0d9ce7f08632923567",
           "InstalledFiles": [
             "usr/lib/libcrypt.so.1",
             "usr/lib/libcrypt.so.1.1.0",
             "var/lib/db/sbom/libxcrypt-4.5.2-r8.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "tzdata@2026f-r1",
           "Name": "tzdata",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/tzdata@2026f-r1?arch=x86_64&origin=tzdata",
-            "UID": "5e8838c1b12363f9"
+            "PURL": "pkg:apk/wolfi/tzdata@2026f-r1?arch=x86_64&distro=20230201",
+            "UID": "12e310ae8784d818"
           },
           "Version": "2026f-r1",
           "Arch": "x86_64",
@@ -319,10 +368,12 @@
           "Licenses": [
             "CC-PDDC"
           ],
+          "Maintainer": "wolfi",
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:71dac6bfab3eaa7f6523ee39472ba7ff3302824f",
           "InstalledFiles": [
             "usr/share/zoneinfo/CET",
             "usr/share/zoneinfo/CST6CDT",
@@ -1527,14 +1578,14 @@
             "usr/share/zoneinfo/right/US/Samoa",
             "var/lib/db/sbom/tzdata-2026f-r1.spdx.json"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         },
         {
           "ID": "wolfi-baselayout@20230201-r31",
           "Name": "wolfi-baselayout",
           "Identifier": {
-            "PURL": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=wolfi",
-            "UID": "10218178a63d4127"
+            "PURL": "pkg:apk/wolfi/wolfi-baselayout@20230201-r31?arch=x86_64&distro=20230201",
+            "UID": "2c8e4a9fb6249239"
           },
           "Version": "20230201-r31",
           "Arch": "x86_64",
@@ -1543,10 +1594,15 @@
           "Licenses": [
             "MIT"
           ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "ca-certificates-bundle@20261118-r0"
+          ],
           "Layer": {
             "Digest": "sha256:a4b2fed54d2e1006b006d6ec9ca019ecce143f1461fe04fc202ab9784a364a3e",
             "DiffID": "sha256:8a02b704a5498209372c117f64c2e8f462be9db07130924bda45536f0aca0e55"
           },
+          "Digest": "sha1:5b87dfefc8736ed0e7e89f492514706e32a6291e",
           "InstalledFiles": [
             "bin",
             "lib",
@@ -1575,7 +1631,7 @@
             "var/lib/db/sbom/wolfi-baselayout-20230201-r31.spdx.json",
             "var/spool/mail"
           ],
-          "AnalyzedBy": "sbom"
+          "AnalyzedBy": "apk"
         }
       ]
     }
