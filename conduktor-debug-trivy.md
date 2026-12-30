@@ -11,7 +11,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 
 | Critical | High | Medium | Low | Total |
 |---------:|-----:|-------:|----:|------:|
-| 0 | 88 | 58 | 9 | 155 |
+| 0 | 87 | 59 | 9 | 155 |
 
 | Severity | ID | Package | Installed | Fixed in |
 |----------|----|---------|-----------|----------|
@@ -22,7 +22,6 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :orange_circle: high | [`CVE-2026-91776`](https://avd.aquasec.com/nvd/cve-2026-91776) | `com.fasterxml.jackson.core:jackson-databind` | `2.21.5` | `2.18.11, 2.21.7, 2.22.3` |
 | :orange_circle: high | [`CVE-2026-91777`](https://avd.aquasec.com/nvd/cve-2026-91777) | `com.fasterxml.jackson.core:jackson-databind` | `2.21.5` | `2.21.7, 2.18.11, 2.22.3` |
 | :orange_circle: high | [`CVE-2026-116587`](https://avd.aquasec.com/nvd/cve-2026-116587) | `github.com/go-jose/go-jose/v4` | `v4.1.4` | `4.1.6` |
-| :orange_circle: high | [`CVE-2026-56854`](https://avd.aquasec.com/nvd/cve-2026-56854) | `golang.org/x/crypto` | `v0.52.0` | `0.55.0` |
 | :orange_circle: high | [`CVE-2026-39821`](https://avd.aquasec.com/nvd/cve-2026-39821) | `golang.org/x/net` | `v0.55.0` | `0.57.0` |
 | :orange_circle: high | [`CVE-2026-46600`](https://avd.aquasec.com/nvd/cve-2026-46600) | `golang.org/x/net` | `v0.55.0` | `0.56.0` |
 | :orange_circle: high | [`CVE-2026-78661`](https://avd.aquasec.com/nvd/cve-2026-78661) | `golang.org/x/net` | `v0.55.0` | `0.62.0` |
@@ -113,6 +112,7 @@ Same run, raw and at paths that never change: [Trivy JSON](reports/conduktor-deb
 | :yellow_circle: medium | [`CVE-2026-116586`](https://avd.aquasec.com/nvd/cve-2026-116586) | `github.com/go-jose/go-jose/v4` | `v4.1.4` | `4.1.5` |
 | :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/sdk` | `v1.43.0` | `1.47.0` |
 | :yellow_circle: medium | [`CVE-2026-128085`](https://avd.aquasec.com/nvd/cve-2026-128085) | `go.opentelemetry.io/otel/trace` | `v1.43.0` | `1.47.0` |
+| :yellow_circle: medium | [`CVE-2026-56854`](https://avd.aquasec.com/nvd/cve-2026-56854) | `golang.org/x/crypto` | `v0.52.0` | `0.55.0` |
 | :yellow_circle: medium | [`CVE-2026-56855`](https://avd.aquasec.com/nvd/cve-2026-56855) | `golang.org/x/crypto` | `v0.52.0` | `0.56.0` |
 | :yellow_circle: medium | [`CVE-2026-78662`](https://avd.aquasec.com/nvd/cve-2026-78662) | `golang.org/x/crypto` | `v0.52.0` | `0.56.0` |
 | :yellow_circle: medium | [`CVE-2026-78659`](https://avd.aquasec.com/nvd/cve-2026-78659) | `golang.org/x/net` | `v0.55.0` | `0.60.0` |
